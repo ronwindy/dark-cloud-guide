@@ -9,12 +9,70 @@ const groups = getToc();
 
 <BaseLayout>
   <div class="max-w-4xl mx-auto space-y-8">
-    <header class="text-center space-y-4">
-      <img src={`${baseUrl}/logo.png`} alt={project.game} class="mx-auto h-24 w-auto object-contain" />
-      <h1 class="page-title" data-title={project.defaultTitle}>{project.defaultTitle}</h1>
-      <div class="page-title-rule mx-auto" aria-hidden="true"><span></span></div>
-      <p class="text-sm text-slate-400">By AdrenalineSL &amp; Azaroth, version 2.0 (8/14/02)</p>
-      <a class="progress-resume" data-progress-resume href={`${baseUrl}/`} hidden>Continue reading</a>
+    <header class="hero">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="hero-star" viewBox="0 0 24 24"><path d="M12 1C12.6 8 16 11.4 23 12C16 12.6 12.6 16 12 23C11.4 16 8 12.6 1 12C8 11.4 11.4 8 12 1Z" /></symbol>
+          <symbol id="hero-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" /></symbol>
+          <symbol id="hero-bracket-top" viewBox="0 0 48 48" fill="none" stroke-linecap="round">
+            <path d="M1 44V5Q1 1 5 1H44" stroke="#e6c872" stroke-width="1.8" />
+            <path d="M8 36V14Q8 8 14 8H36" stroke="#c49e45" stroke-width="1" opacity=".7" />
+            <circle cx="14" cy="14" r="1.6" fill="#f6e7b4" stroke="none" />
+          </symbol>
+          <symbol id="hero-bracket-bottom" viewBox="0 0 48 48" fill="none" stroke-linecap="round">
+            <path d="M1 4V34Q1 47 14 47H44" stroke="#e6c872" stroke-width="1.8" />
+            <path d="M8 12V32Q8 40 16 40H36" stroke="#c49e45" stroke-width="1" opacity=".7" />
+            <circle cx="14" cy="34" r="1.6" fill="#f6e7b4" stroke="none" />
+          </symbol>
+          <symbol id="hero-scroll" viewBox="0 0 150 16" fill="none" stroke="#e6c872" stroke-width="1.5">
+            <path d="M2 8h70c12 0 10-6 18-6s8 6 0 6M148 8" />
+            <circle cx="108" cy="8" r="2" fill="#e6c872" stroke="none" />
+            <circle cx="130" cy="8" r="1.4" fill="#c49e45" stroke="none" />
+          </symbol>
+        </defs>
+      </svg>
+
+      <div class="hero-card">
+        <span class="hero-hairline" aria-hidden="true"></span>
+        <span class="hero-halo" aria-hidden="true"></span>
+        <span class="hero-stars" aria-hidden="true"></span>
+
+        <svg class="hero-spark hero-spark--tl" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
+        <svg class="hero-spark hero-spark--tr" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
+        <svg class="hero-spark hero-spark--bl" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
+        <svg class="hero-spark hero-spark--br" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
+        <svg class="hero-side hero-side--l" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-moon" /></svg>
+        <svg class="hero-side hero-side--r" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-moon" /></svg>
+
+        <svg class="hero-bracket hero-bracket--tl" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-top" /></svg>
+        <svg class="hero-bracket hero-bracket--tr" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-top" /></svg>
+        <svg class="hero-bracket hero-bracket--bl" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-bottom" /></svg>
+        <svg class="hero-bracket hero-bracket--br" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-bottom" /></svg>
+
+        <svg class="hero-scroll hero-scroll--l" viewBox="0 0 150 16" aria-hidden="true"><use href="#hero-scroll" /></svg>
+        <svg class="hero-scroll hero-scroll--r" viewBox="0 0 150 16" aria-hidden="true"><use href="#hero-scroll" /></svg>
+        <svg class="hero-scroll hero-scroll--b" viewBox="0 0 150 16" aria-hidden="true"><use href="#hero-scroll" /></svg>
+
+        <span class="hero-medallion" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#hero-moon" /></svg>
+        </span>
+
+        <h1 class="hero-logo"><img src={`${baseUrl}/logo.png`} alt={project.defaultTitle} /></h1>
+        <p class="hero-tagline">An unofficial strategy guide</p>
+        <p class="hero-credit">
+          <span>By AdrenalineSL &amp; Azaroth</span><span class="hero-dot" aria-hidden="true">✦</span><span>version 2.0</span><span class="hero-dot" aria-hidden="true">✦</span><span>14 Aug 2002</span>
+        </p>
+
+        <a class="progress-resume" data-progress-resume href={`${baseUrl}/`} hidden>
+          <span class="progress-resume__text">
+            <span class="progress-resume__eyebrow">Continue where you left off</span>
+            <span class="progress-resume__title" data-resume-title>Continue reading</span>
+          </span>
+          <span class="progress-resume__go">Resume
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </a>
+      </div>
     </header>
 
     {groups.map((g) => (

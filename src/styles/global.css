@@ -377,20 +377,145 @@ nav.crumb-nav a.crumb-chip:hover { color: #f6e7b4; border-color: rgba(230, 200, 
   nav.crumb-nav a.crumb-chip { min-height: 2.75rem; padding: 0 0.9rem 0 0.7rem; }
 }
 
-/* Home page "Continue reading" button. */
-.progress-resume {
-  display: inline-block;
-  padding: 0.45rem 1rem;
-  font-size: 0.9rem;
-  color: #f6e7b4;
-  background: rgba(196, 158, 69, 0.1);
-  border: 1px solid rgba(196, 158, 69, 0.5);
-  border-radius: 0.25rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+/* Home page hero: the logo in a gold cartouche (double frame, corner sparkles and brackets,
+   a crescent medallion on the top edge, a faint starfield) over the night background. */
+.hero { padding-top: 2.25rem; }
+.hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3.5rem 3rem 2.25rem;
+  text-align: center;
+  border-radius: 6px 6px 22px 22px;
+  background: rgba(18, 15, 40, 0.74);
+  border: 2px solid #c49e45;
+  box-shadow: 0 0 0 1px rgba(246, 231, 180, 0.25), 0 0 40px rgba(230, 200, 114, 0.22), 0 0 90px rgba(109, 79, 194, 0.4);
 }
-.progress-resume:hover { background: rgba(196, 158, 69, 0.22); }
+.hero-card > * { position: relative; }
+.hero-card > svg,
+.hero-card > .hero-hairline,
+.hero-card > .hero-halo,
+.hero-card > .hero-stars,
+.hero-card > .hero-medallion { position: absolute; pointer-events: none; }
+.hero-hairline { inset: 7px; border-radius: 2px 2px 13px 13px; border: 1px solid rgba(196, 158, 69, 0.3); }
+.hero-halo { inset: -5px; border-radius: 9px 9px 25px 25px; border: 1px solid rgba(196, 158, 69, 0.18); }
+.hero-stars {
+  inset: 0;
+  border-radius: 3px 3px 22px 22px;
+  opacity: 0.38;
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.95) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 63% 71%, rgba(246, 231, 180, 0.9) 1px, transparent 1.6px),
+    radial-gradient(circle at 38% 9%, rgba(205, 195, 240, 0.8) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 84% 38%, rgba(255, 255, 255, 0.85) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 27% 83%, rgba(246, 231, 180, 0.7) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 91% 88%, rgba(205, 195, 240, 0.75) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 52% 44%, rgba(255, 255, 255, 0.6) 0.6px, transparent 1.2px);
+  background-size: 97px 83px, 131px 109px, 173px 151px, 211px 127px, 157px 193px, 239px 167px, 113px 139px;
+}
+
+/* Corner sparkles and side crescents: pale gold with a dark outline that breaks the frame cleanly. */
+.hero-spark,
+.hero-side {
+  fill: #f6e7b4;
+  stroke: #120f28;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 4px rgba(230, 200, 114, 0.75));
+}
+.hero-spark { width: 30px; height: 30px; }
+.hero-spark--tl { top: -15px; left: -15px; }
+.hero-spark--tr { top: -15px; right: -15px; }
+.hero-spark--bl { bottom: -15px; left: -15px; }
+.hero-spark--br { bottom: -15px; right: -15px; }
+.hero-side { width: 22px; height: 22px; top: 50%; margin-top: -11px; }
+.hero-side--l { left: -12px; }
+.hero-side--r { right: -12px; transform: scaleX(-1); }
+
+.hero-bracket { width: 48px; height: 48px; }
+.hero-bracket--tl { top: 6px; left: 6px; }
+.hero-bracket--tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.hero-bracket--bl { bottom: 6px; left: 6px; }
+.hero-bracket--br { bottom: 6px; right: 6px; transform: scaleX(-1); }
+
+.hero-scroll { width: 150px; height: 16px; }
+.hero-scroll--l { top: 14px; left: 50%; margin-left: -215px; }
+.hero-scroll--r { top: 14px; left: 50%; margin-left: 65px; transform: scaleX(-1); }
+.hero-scroll--b { bottom: 16px; left: 50%; width: 120px; height: 14px; margin-left: -60px; }
+
+.hero-medallion {
+  top: -30px;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #120f28;
+  border: 1.5px solid #c49e45;
+  box-shadow: 0 0 22px rgba(230, 200, 114, 0.4);
+}
+.hero-medallion svg { width: 30px; height: 30px; fill: #e6c872; }
+
+.hero-logo { margin: 0; }
+.hero-logo img { display: block; height: 7rem; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 20px rgba(139, 111, 216, 0.65)); }
+.hero-tagline {
+  margin: 0;
+  padding-left: 0.42em;
+  font-family: Cinzel, 'Trajan Pro', Georgia, serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #e6c872;
+}
+.hero-credit { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0.6rem; font-size: 0.875rem; color: #9a93bd; }
+.hero-dot { color: #c49e45; }
+
+/* "Continue where you left off" banner (shown once there is a last-read page). */
+.progress-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.875rem 1.625rem;
+  min-height: 2.75rem;
+  text-align: left;
+  color: #f6e7b4;
+  background: linear-gradient(90deg, rgba(83, 56, 160, 0.55), rgba(26, 23, 54, 0.9) 60%);
+  border: 1.5px solid #c49e45;
+  border-radius: 10px;
+  box-shadow: 0 0 26px rgba(139, 111, 216, 0.35);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.progress-resume:hover { border-color: #e6c872; box-shadow: 0 0 34px rgba(139, 111, 216, 0.55); }
 .progress-resume[hidden] { display: none; }
+.progress-resume__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.progress-resume__eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #c49e45; }
+.progress-resume__title { font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-size: 1.5rem; line-height: 1.2; color: #f6e7b4; }
+.progress-resume__go { display: inline-flex; align-items: center; gap: 0.5rem; flex-shrink: 0; font-size: 0.875rem; color: #e6c872; }
+
+@media (max-width: 640px) {
+  .hero { padding-top: 1.75rem; }
+  .hero-card { padding: 3.25rem 1.25rem 1.75rem; }
+  .hero-scroll--l, .hero-scroll--r, .hero-side { display: none; }
+  .hero-logo img { height: 5.5rem; }
+  .hero-tagline { font-size: 0.7rem; letter-spacing: 0.3em; }
+  .progress-resume { padding: 0.75rem 1rem; }
+  .progress-resume__title { font-size: 1.2rem; }
+  .progress-resume__eyebrow { font-size: 0.62rem; letter-spacing: 0.14em; }
+  .progress-resume__go { font-size: 0; gap: 0; }
+}
 
 /* Page footer: <> Previous )( tick )( Next <>
    Banners point outward and have a curved notch hugging the round "mark as read" medallion.
