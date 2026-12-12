@@ -2,6 +2,7 @@
 import Navigation from '../components/Navigation.astro';
 import MobileNavDrawer from '../components/MobileNavDrawer.astro';
 import SidebarNav from '../components/SidebarNav.astro';
+import SearchPalette from '../components/SearchPalette.astro';
 import { ArrowUp } from '@lucide/astro';
 import '../styles/global.css';
 import project from '../../project.config.json';
@@ -148,7 +149,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       }
     </style>
   </head>
-  <body class="bg-void text-slate-100 flex flex-col min-h-dvh relative selection:bg-violet-500/40 selection:text-lavender-200">
+  <body data-current-id={currentId || undefined} class="bg-void text-slate-100 flex flex-col min-h-dvh relative selection:bg-violet-500/40 selection:text-lavender-200">
     <!-- Site background: night-village art under a dark violet overlay. Fixed on desktop; on small/touch
          screens it is a static header-height backdrop using the smaller JPG (see global.css). -->
     <div
@@ -162,6 +163,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <Navigation />
     <MobileNavDrawer currentId={currentId} />
+    <SearchPalette />
 
     <div class="flex-grow flex min-h-dvh w-full relative">
       {showSidebar && (
@@ -263,20 +265,37 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
     </script>
 
     <script is:inline>
-      // Reading progress: per-page "read" marks and the last page opened, kept in this browser only.
+      // Reading progress, kept in this browser only:
+      //   dark-cloud-progress-v1 = { done: {id: 1}, last: 'id', pos: {id: 0..1} }
+      // `pos` is the scroll position as a fraction of the scrollable height (tracked pages only).
+      // Older saved data without `pos` stays valid. State is re-read before every write so
+      // several tabs do not clobber each other.
       (function () {
         var KEY = 'dark-cloud-progress-v1';
-        var state = { done: {}, last: '' };
-        try { var raw = JSON.parse(localStorage.getItem(KEY) || '{}'); if (raw && raw.done) state = { done: raw.done, last: raw.last || '' }; } catch (e) {}
-        function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+        function load() {
+          var s = { done: {}, last: '', pos: {} };
+          try {
+            var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+            if (raw && typeof raw === 'object') {
+              if (raw.done && typeof raw.done === 'object') s.done = raw.done;
+              if (typeof raw.last === 'string') s.last = raw.last;
+              if (raw.pos && typeof raw.pos === 'object') s.pos = raw.pos;
+            }
+          } catch (e) {}
+          return s;
+        }
+        function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+        var state = load();
         var current = document.querySelector('#desktop-sidebar [data-active="true"] a[data-page-id]');
-        if (current) { state.last = current.getAttribute('data-page-id'); save(); }
+        var trackedId = current ? current.getAttribute('data-page-id') : '';
+        if (trackedId) { state.last = trackedId; save(state); }
 
         function paint() {
           document.querySelectorAll('a[data-page-id]').forEach(function (a) { a.toggleAttribute('data-done', !!state.done[a.getAttribute('data-page-id')]); });
           document.querySelectorAll('[data-progress-resume]').forEach(function (a) {
             var target = document.querySelector('a[data-page-id="' + state.last + '"]');
-            if (state.last && target) { a.href = target.href; a.hidden = false; var t = a.querySelector('[data-resume-title]'); if (t) t.textContent = target.textContent.trim(); } else { a.hidden = true; }
+            // "#resume" marks resume intent; the restore code below reacts to it and then clears it.
+            if (state.last && target) { a.href = target.href.split('#')[0] + '#resume'; a.hidden = false; var t = a.querySelector('[data-resume-title]'); if (t) t.textContent = target.textContent.trim(); } else { a.hidden = true; }
           });
           document.querySelectorAll('[data-mark-read]').forEach(function (b) {
             var on = !!state.done[b.getAttribute('data-mark-read')];
@@ -289,12 +308,65 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
         document.querySelectorAll('[data-mark-read]').forEach(function (b) {
           b.addEventListener('click', function () {
             var id = b.getAttribute('data-mark-read');
+            state = load();
             if (state.done[id]) delete state.done[id]; else state.done[id] = 1;
-            save(); paint();
+            save(state); paint();
             b.classList.remove('is-popping'); void b.offsetWidth; b.classList.add('is-popping');
           });
         });
         paint();
+
+        // ---- Scroll position (tracked pages only) ----
+        if (!trackedId) return;
+        var root = document.documentElement;
+        function maxScroll() { return Math.max(0, root.scrollHeight - window.innerHeight); }
+        var canSave = true;
+        var timer = 0;
+        function savePos() {
+          timer = 0;
+          if (!canSave) return;
+          var max = maxScroll();
+          if (max < 1) return;
+          var f = Math.min(1, Math.max(0, window.scrollY / max));
+          var s = load();
+          s.pos[trackedId] = Math.round(f * 1000) / 1000;
+          s.last = trackedId;
+          state.pos = s.pos;
+          save(s);
+        }
+        addEventListener('scroll', function () { if (!timer) timer = setTimeout(savePos, 400); }, { passive: true });
+        addEventListener('pagehide', savePos);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') savePos(); });
+
+        // Restore only when the page was opened through a "Continue reading" link (#resume).
+        var cancelled = false;
+        function cancel() { cancelled = true; }
+        function restore() {
+          if (cancelled) return;
+          var f = Number(load().pos[trackedId]);
+          var max = maxScroll();
+          if (!(f >= 0.02) || max < 200) return; // near the top, or a short page: stay at the top
+          var prev = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo(0, Math.round(Math.min(1, f) * max));
+          root.style.scrollBehavior = prev;
+        }
+        function startResume() {
+          if (location.hash !== '#resume') return;
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          cancelled = false;
+          canSave = false; // do not overwrite the saved spot while layout is still settling
+          ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, cancel, { once: true, passive: true }); });
+          var done = function () { setTimeout(function () { restore(); canSave = true; }, 150); };
+          restore();
+          var after = function () {
+            restore();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(done, done); else done();
+          };
+          if (document.readyState === 'complete') after(); else addEventListener('load', after, { once: true });
+        }
+        startResume();
+        addEventListener('hashchange', startResume); // "Continue reading" chosen while already on that page
       })();
     </script>
   </body>

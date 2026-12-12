@@ -1,5 +1,5 @@
 ---
-import { Menu } from '@lucide/astro';
+import { Menu, Search } from '@lucide/astro';
 import project from '../../project.config.json';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -17,14 +17,24 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       <Menu class="w-6 h-6" />
     </button>
 
-    <!-- Right: Brand Logo -->
-    <a href={`${baseUrl}/`} class="flex items-center group py-1">
-      <img
-        src={`${baseUrl}/logo.png`}
-        alt={project.defaultTitle}
-        class="mobile-header__logo h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-      />
-    </a>
+    <!-- Right: search + brand logo -->
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-qs-open
+        class="mobile-header__menu mobile-header__search p-2.5 rounded-lg text-slate-200 hover:text-moon-300 transition-colors focus:outline-none focus:ring-1 focus:ring-moon-500"
+        aria-label="Search pages"
+      >
+        <Search class="w-6 h-6" aria-hidden="true" />
+      </button>
+      <a href={`${baseUrl}/`} class="flex items-center group py-1">
+        <img
+          src={`${baseUrl}/logo.png`}
+          alt={project.defaultTitle}
+          class="mobile-header__logo h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+        />
+      </a>
+    </div>
   </div>
 
   <!-- Gold divider with centre ornament -->

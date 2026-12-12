@@ -1,0 +1,312 @@
+---
+// Quick page search: a command palette over page titles and group names (no page text).
+// Rows are rendered once here; the script filters, highlights and reorders them in place.
+import { getToc, isTracked } from '../lib/guideData';
+import { navGroupIcon, navPageIcon } from '../lib/navIcons';
+import { Search, X, CornerDownLeft, BookOpen, Clock } from '@lucide/astro';
+import '../styles/search.css';
+
+const groups = getToc();
+const total = groups.reduce((n, g) => n + g.entries.length, 0);
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<dialog id="quick-search" class="qs" aria-label="Search pages" data-total={total}>
+  <div class="qs-input-row">
+    <Search class="qs-input-icon" size={20} aria-hidden="true" />
+    <label class="qs-sr" for="qs-input">Search page titles and groups</label>
+    <input
+      id="qs-input"
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="qs-list"
+      aria-autocomplete="list"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      enterkeyhint="go"
+      placeholder="Search pages…"
+    />
+    <button type="button" class="qs-clear" aria-label="Clear search" hidden><X size={18} aria-hidden="true" /></button>
+    <kbd class="qs-esc">Esc</kbd>
+    <button type="button" class="qs-cancel" data-qs-close>Cancel</button>
+  </div>
+  <div class="qs-rule" aria-hidden="true"></div>
+
+  <div class="qs-list" id="qs-list" role="listbox" aria-label="Pages">
+    <div class="qs-recent" data-qs-recent>
+      <section class="qs-group" role="group" aria-label="Continue reading" data-qs-continue hidden>
+        <div class="qs-group-head"><BookOpen size={14} aria-hidden="true" /><span class="qs-group-label">Continue reading</span></div>
+        <div class="qs-rows"></div>
+      </section>
+      <section class="qs-group" role="group" aria-label="Recent" data-qs-history hidden>
+        <div class="qs-group-head"><Clock size={14} aria-hidden="true" /><span class="qs-group-label">Recent</span></div>
+        <div class="qs-rows"></div>
+      </section>
+      <p class="qs-hint" data-qs-hint hidden>Type to find a page by its title or group.</p>
+    </div>
+
+    <div class="qs-results" data-qs-results hidden>
+      {groups.map((g) => {
+        const GroupIcon = navGroupIcon(g.group);
+        return (
+          <section class="qs-group" role="group" aria-label={g.group} data-qs-group>
+            <div class="qs-group-head"><GroupIcon size={14} aria-hidden="true" /><span class="qs-group-label" data-label={g.group}>{g.group}</span></div>
+            {g.entries.map((entry) => {
+              const EntryIcon = navPageIcon(entry.id, g.group);
+              return (
+                <a
+                  class="qs-row"
+                  role="option"
+                  aria-selected="false"
+                  id={`qs-p-${entry.id}`}
+                  href={`${baseUrl}/guide/${entry.id}`}
+                  data-id={entry.id}
+                  data-title={entry.title}
+                  data-group={g.group}
+                  data-tracked={isTracked(entry) ? '' : undefined}
+                >
+                  <EntryIcon class="qs-row-icon" size={18} aria-hidden="true" />
+                  <span class="qs-row-title">{entry.title}</span>
+                  <span class="qs-row-crumb"></span>
+                  <CornerDownLeft class="qs-row-enter" size={15} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </section>
+        );
+      })}
+    </div>
+
+    <div class="qs-empty" data-qs-empty hidden>
+      <p>No page or group matches “<span data-qs-empty-q></span>”.</p>
+      <p class="qs-empty-sub">Search covers page titles and group names.</p>
+    </div>
+  </div>
+
+  <div class="qs-foot">
+    <span class="qs-key"><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span class="qs-key"><kbd>Enter</kbd> Open</span>
+    <span class="qs-key"><kbd>Esc</kbd> Close</span>
+    <span class="qs-count" data-qs-count>{total} pages</span>
+  </div>
+  <p class="qs-sr" role="status" aria-live="polite" data-qs-status></p>
+</dialog>
+
+<!-- Floating open buttons. Mobile: sits beside .float-menu once the header auto-hides.
+     Desktop: only while the sidebar is collapsed (the sidebar carries its own search button). -->
+<button type="button" class="qs-float qs-float--mobile" data-qs-open aria-label="Search pages" title="Search pages">
+  <Search size={20} aria-hidden="true" />
+</button>
+<button type="button" class="qs-float qs-float--desktop" data-qs-open aria-label="Search pages (Ctrl K)" title="Search pages (Ctrl K)">
+  <Search size={20} aria-hidden="true" />
+</button>
+
+<script>
+  const RECENT_KEY = 'dark-cloud-recent-v1';
+  const PROGRESS_KEY = 'dark-cloud-progress-v1';
+
+  const dialog = document.getElementById('quick-search') as HTMLDialogElement | null;
+  if (dialog) {
+    const input = dialog.querySelector<HTMLInputElement>('#qs-input')!;
+    const clearBtn = dialog.querySelector<HTMLButtonElement>('.qs-clear')!;
+    const list = dialog.querySelector<HTMLElement>('.qs-list')!;
+    const recentBox = dialog.querySelector<HTMLElement>('[data-qs-recent]')!;
+    const resultsBox = dialog.querySelector<HTMLElement>('[data-qs-results]')!;
+    const emptyBox = dialog.querySelector<HTMLElement>('[data-qs-empty]')!;
+    const emptyQ = dialog.querySelector<HTMLElement>('[data-qs-empty-q]')!;
+    const countEl = dialog.querySelector<HTMLElement>('[data-qs-count]')!;
+    const statusEl = dialog.querySelector<HTMLElement>('[data-qs-status]')!;
+    const total = Number(dialog.dataset.total || 0);
+    const groups = Array.from(resultsBox.querySelectorAll<HTMLElement>('[data-qs-group]'));
+    const rowById = new Map<string, HTMLAnchorElement>();
+    resultsBox.querySelectorAll<HTMLAnchorElement>('.qs-row').forEach((r) => rowById.set(r.dataset.id!, r));
+
+    let visible: HTMLAnchorElement[] = [];
+    let active = 0;
+
+    const readJson = (key: string) => {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
+    };
+    const currentId = document.body.dataset.currentId || '';
+
+    // Remember this page as recently opened (newest first, a few kept).
+    if (currentId && rowById.has(currentId)) {
+      const stored = readJson(RECENT_KEY);
+      const recent: string[] = (Array.isArray(stored) ? stored : []).filter((id: unknown) => typeof id === 'string' && id !== currentId);
+      recent.unshift(currentId);
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent.slice(0, 8))); } catch {}
+    }
+
+    /** Writes text into el, wrapping every matched word in <mark>. */
+    function setText(el: HTMLElement, text: string, words: string[] = []) {
+      el.textContent = '';
+      const lower = text.toLowerCase();
+      const ranges: Array<[number, number]> = [];
+      for (const w of words) {
+        const at = lower.indexOf(w);
+        if (at >= 0) ranges.push([at, at + w.length]);
+      }
+      if (!ranges.length) { el.textContent = text; return; }
+      ranges.sort((a, b) => a[0] - b[0]);
+      const merged: Array<[number, number]> = [];
+      for (const r of ranges) {
+        const last = merged[merged.length - 1];
+        if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]); else merged.push([r[0], r[1]]);
+      }
+      let pos = 0;
+      for (const [s, e] of merged) {
+        if (s > pos) el.append(text.slice(pos, s));
+        const mark = document.createElement('mark');
+        mark.textContent = text.slice(s, e);
+        el.append(mark);
+        pos = e;
+      }
+      if (pos < text.length) el.append(text.slice(pos));
+    }
+
+    function cloneRow(id: string, prefix: string, crumb: string, resume = false) {
+      const src = rowById.get(id);
+      if (!src) return null;
+      const row = src.cloneNode(true) as HTMLAnchorElement;
+      row.id = `${prefix}-${id}`;
+      row.hidden = false;
+      row.setAttribute('aria-selected', 'false');
+      if (resume) row.href = `${src.href}#resume`;
+      row.querySelector<HTMLElement>('.qs-row-crumb')!.textContent = crumb;
+      return row;
+    }
+
+    function buildRecent() {
+      const contSec = recentBox.querySelector<HTMLElement>('[data-qs-continue]')!;
+      const histSec = recentBox.querySelector<HTMLElement>('[data-qs-history]')!;
+      const contRows = contSec.querySelector<HTMLElement>('.qs-rows')!;
+      const histRows = histSec.querySelector<HTMLElement>('.qs-rows')!;
+      contRows.textContent = '';
+      histRows.textContent = '';
+
+      const progress = readJson(PROGRESS_KEY);
+      const last: string = progress && typeof progress.last === 'string' ? progress.last : '';
+      const frac = Number(progress?.pos?.[last]);
+      const pct = frac >= 0.02 ? ` · ${Math.min(100, Math.round(frac * 100))}%` : '';
+      const cont = last && rowById.has(last) ? cloneRow(last, 'qs-c', `${rowById.get(last)!.dataset.group}${pct}`, true) : null;
+      if (cont) contRows.append(cont);
+      contSec.hidden = !cont;
+
+      const stored = readJson(RECENT_KEY);
+      const ids: string[] = (Array.isArray(stored) ? stored : [])
+        .filter((id: unknown): id is string => typeof id === 'string' && id !== currentId && rowById.has(id))
+        .slice(0, 6);
+      ids.forEach((id) => {
+        const row = cloneRow(id, 'qs-h', rowById.get(id)!.dataset.group || '');
+        if (row) histRows.append(row);
+      });
+      histSec.hidden = !histRows.children.length;
+      recentBox.querySelector<HTMLElement>('[data-qs-hint]')!.hidden = !!cont || !!histRows.children.length;
+    }
+
+    function render() {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      clearBtn.hidden = !input.value;
+      if (!words.length) {
+        recentBox.hidden = false;
+        resultsBox.hidden = true;
+        emptyBox.hidden = true;
+        visible = Array.from(recentBox.querySelectorAll<HTMLAnchorElement>('.qs-row'));
+        countEl.textContent = `${total} pages`;
+        statusEl.textContent = '';
+      } else {
+        recentBox.hidden = true;
+        for (const group of groups) {
+          const label = group.querySelector<HTMLElement>('.qs-group-label')!;
+          const groupText = label.dataset.label || '';
+          const groupLower = groupText.toLowerCase();
+          setText(label, groupText, words.filter((w) => groupLower.includes(w)));
+          let shown = 0;
+          group.querySelectorAll<HTMLAnchorElement>('.qs-row').forEach((row) => {
+            const title = row.dataset.title || '';
+            const hay = `${title} ${groupText}`.toLowerCase();
+            const show = words.every((w) => hay.includes(w));
+            row.hidden = !show;
+            if (show) shown++;
+            setText(row.querySelector<HTMLElement>('.qs-row-title')!, title, show ? words : []);
+          });
+          group.hidden = !shown;
+        }
+        visible = Array.from(resultsBox.querySelectorAll<HTMLAnchorElement>('.qs-row:not([hidden])'));
+        resultsBox.hidden = !visible.length;
+        emptyBox.hidden = !!visible.length;
+        emptyQ.textContent = input.value.trim();
+        const msg = visible.length ? `${visible.length} ${visible.length === 1 ? 'page' : 'pages'}` : 'No matches';
+        countEl.textContent = msg;
+        statusEl.textContent = msg;
+      }
+      setActive(0, false);
+      list.scrollTop = 0;
+    }
+
+    function setActive(i: number, scroll = true) {
+      dialog!.querySelectorAll('.qs-row[aria-selected="true"]').forEach((r) => r.setAttribute('aria-selected', 'false'));
+      if (!visible.length) { input.removeAttribute('aria-activedescendant'); return; }
+      active = (i + visible.length) % visible.length;
+      const row = visible[active];
+      row.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', row.id);
+      if (scroll) row.scrollIntoView({ block: 'nearest' });
+    }
+
+    function open() {
+      if (dialog!.open) return;
+      buildRecent();
+      input.value = '';
+      render();
+      dialog!.showModal();
+      document.documentElement.setAttribute('data-qs-open', '');
+      input.focus();
+    }
+    function close() { if (dialog!.open) dialog!.close(); }
+
+    dialog.addEventListener('close', () => document.documentElement.removeAttribute('data-qs-open'));
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', (e) => {
+      if (e.isComposing) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Enter') {
+        const row = visible[active];
+        if (row) { e.preventDefault(); row.click(); }
+      }
+    });
+    clearBtn.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+    // Hover picks the row under the pointer (mousemove, so keyboard scrolling does not steal the selection).
+    list.addEventListener('mousemove', (e) => {
+      const row = (e.target as Element).closest?.('.qs-row') as HTMLAnchorElement | null;
+      const i = row ? visible.indexOf(row) : -1;
+      if (i >= 0 && i !== active) setActive(i, false);
+    });
+    // Following a row closes the palette (matters for same-page links such as "Continue reading").
+    list.addEventListener('click', (e) => { if ((e.target as Element).closest?.('.qs-row')) close(); });
+    dialog.querySelectorAll('[data-qs-close]').forEach((b) => b.addEventListener('click', close));
+    // A click on the dimmed backdrop closes.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+
+    document.querySelectorAll('[data-qs-open]').forEach((b) => b.addEventListener('click', open));
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    if (isMac) document.querySelectorAll('[data-qs-shortcut]').forEach((k) => { k.textContent = '⌘ K'; });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) close(); else open();
+        return;
+      }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !dialog.open) {
+        const t = e.target as HTMLElement;
+        if (t.closest?.('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+</script>

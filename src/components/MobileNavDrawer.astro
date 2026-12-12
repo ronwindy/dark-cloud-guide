@@ -1,6 +1,6 @@
 ---
 import SidebarNav from './SidebarNav.astro';
-import { X, Menu } from '@lucide/astro';
+import { X, Menu, Search } from '@lucide/astro';
 import project from '../../project.config.json';
 
 interface Props {
@@ -52,6 +52,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       aria-label="Close navigation menu"
     >
       <X class="w-5 h-5" />
+    </button>
+  </div>
+
+  <div class="px-3 pt-3">
+    <button type="button" data-qs-open class="qs-trigger qs-trigger--drawer">
+      <Search size={18} aria-hidden="true" /><span>Search pages…</span>
     </button>
   </div>
 
