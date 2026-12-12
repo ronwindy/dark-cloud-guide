@@ -52,12 +52,25 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       })();
     </script>
     <style is:global>
-      .sidebar-aside {
-        transition: width 0.25s ease;
+      /* Transitions are enabled only after load (html.sidebar-anim) so the page never animates on first paint. */
+      html.sidebar-anim .sidebar-aside {
+        transition: width 0.28s ease, border-right-width 0.28s ease;
       }
       html[data-sidebar='collapsed'] .sidebar-aside {
         width: 0;
         border-right-width: 0;
+      }
+      /* Inner content slides left and fades as the width closes, and back in as it opens. */
+      .sidebar-inner {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      html.sidebar-anim .sidebar-inner {
+        transition: opacity 0.28s ease, transform 0.28s ease;
+      }
+      html[data-sidebar='collapsed'] .sidebar-inner {
+        opacity: 0;
+        transform: translateX(-1.5rem);
       }
       .sidebar-toggle {
         position: absolute;
@@ -89,7 +102,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
         transform: rotate(180deg);
       }
       @media (prefers-reduced-motion: reduce) {
-        .sidebar-aside,
+        html.sidebar-anim .sidebar-aside,
+        html.sidebar-anim .sidebar-inner,
         .sidebar-toggle svg {
           transition: none;
         }
@@ -153,7 +167,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       {showSidebar && (
         <div class="sidebar-shell hidden lg:block flex-shrink-0 sticky top-0 h-screen z-30">
           <aside id="desktop-sidebar" class="sidebar-aside h-full lg:w-72 xl:w-80 ink-sidebar relative border-r border-slate-800/80 overflow-hidden">
-            <div class="flex flex-col h-full w-72 xl:w-80">
+            <div class="sidebar-inner flex flex-col h-full w-72 xl:w-80">
               <SidebarNav currentId={currentId} />
             </div>
           </aside>
@@ -243,6 +257,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
           sync();
         });
         sync();
+        // Enable the open/close transitions only once the page has painted in its saved state.
+        requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('sidebar-anim'); }); });
       })();
     </script>
 

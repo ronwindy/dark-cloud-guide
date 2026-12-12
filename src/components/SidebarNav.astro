@@ -1,7 +1,8 @@
 ---
 import { getToc, isTracked } from '../lib/guideData';
 import SidebarEntry from './SidebarEntry.astro';
-import { BookOpen, ScrollText, Gamepad2, Map as MapIcon, House, Swords, Skull, Crown, Package, Lightbulb, Flag, Fish, CircleHelp, ChevronRight } from '@lucide/astro';
+import { ChevronRight } from '@lucide/astro';
+import { navGroupIcon, navPageIcon } from '../lib/navIcons';
 import project from '../../project.config.json';
 
 interface Props {
@@ -12,39 +13,6 @@ interface Props {
 const { currentId = '', isMobileDrawer = false } = Astro.props;
 const groups = getToc();
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-// Keyword map on the group name; the first match wins.
-const GROUP_ICON_RULES: Array<[RegExp, any]> = [
-  [/prologue/, ScrollText],
-  [/controls/, Gamepad2],
-  [/story/, BookOpen],
-  [/walkthrough/, MapIcon],
-  [/rebuilding/, House],
-  [/weapons/, Swords],
-  [/bestiary/, Skull],
-  [/boss/, Crown],
-  [/item/, Package],
-  [/misc/, Lightbulb],
-  [/outro/, Flag],
-];
-
-function getGroupIcon(name: string) {
-  const n = name.toLowerCase();
-  for (const [re, icon] of GROUP_ICON_RULES) if (re.test(n)) return icon;
-  return BookOpen;
-}
-
-// Keyword map: first match on "<id> <title>" wins; otherwise the group's icon.
-const ENTRY_ICON_RULES: Array<[RegExp, any]> = [
-  [/fishing/, Fish],
-  [/faq|frequently asked/, CircleHelp],
-];
-
-function getEntryIcon(id: string, title: string, groupIcon: any) {
-  const hay = `${id} ${title}`.toLowerCase();
-  for (const [re, icon] of ENTRY_ICON_RULES) if (re.test(hay)) return icon;
-  return groupIcon;
-}
 ---
 
 <div class={`flex flex-col h-full w-full min-h-0 ${isMobileDrawer ? '' : 'select-none'}`}>
@@ -75,7 +43,7 @@ function getEntryIcon(id: string, title: string, groupIcon: any) {
   <!-- Chapters Scroll Area -->
   <div class="flex-1 min-h-0 overflow-y-auto p-3 space-y-2.5 text-sm text-slate-300 custom-scrollbar overscroll-contain" id={isMobileDrawer ? 'mobile-sidebar-list' : 'sidebar-list'}>
     {groups.map((cat, idx) => {
-      const GroupIcon = getGroupIcon(cat.group);
+      const GroupIcon = navGroupIcon(cat.group);
       const hasActiveEntry = cat.entries.some((entry) => entry.id === currentId);
       const isOpenByDefault = hasActiveEntry || (!currentId && idx === 0);
 
@@ -86,7 +54,7 @@ function getEntryIcon(id: string, title: string, groupIcon: any) {
             title={cat.group}
           >
             <div class="flex items-center gap-2.5 min-w-0">
-              <GroupIcon class="w-4 h-4 text-moon-300 flex-shrink-0" />
+              <GroupIcon class="w-4 h-4 text-moon-300 flex-shrink-0" aria-hidden="true" />
               <span class="sidebar-group-name truncate">{cat.group}</span>
             </div>
             <ChevronRight class="sidebar-chevron w-3.5 h-3.5 text-slate-400 transition-transform duration-200 group-open:rotate-90 flex-shrink-0" />
@@ -100,7 +68,7 @@ function getEntryIcon(id: string, title: string, groupIcon: any) {
                   <SidebarEntry
                     href={`${baseUrl}/guide/${entry.id}`}
                     title={entry.title}
-                    icon={getEntryIcon(entry.id, entry.title, GroupIcon)}
+                    icon={navPageIcon(entry.id, cat.group)}
                     isActive={isActive}
                     pageId={isTracked(entry) ? entry.id : undefined}
                   />

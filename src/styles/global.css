@@ -718,3 +718,14 @@ a.block[data-page-id][data-done] > span::after {
   line-height: 1;
   text-shadow: 0 0 6px rgba(230, 200, 114, 0.5);
 }
+
+/* Nav icons (sidebar rows, home contents): small and muted, brighter on hover/active. */
+.sidebar-link-icon { width: 0.875rem; height: 0.875rem; flex-shrink: 0; color: rgba(196, 158, 69, 0.72); transition: color 0.15s ease; }
+.sidebar-link:hover .sidebar-link-icon { color: #e6c872; }
+.sidebar-link--active .sidebar-link-icon { color: #e6c872; }
+.toc-link { display: inline-flex; align-items: baseline; gap: 0.5rem; }
+.toc-link-icon { width: 0.9rem; height: 0.9rem; flex-shrink: 0; align-self: center; color: rgba(196, 158, 69, 0.72); transition: color 0.15s ease; }
+.toc-link:hover .toc-link-icon, .toc-link:focus-visible .toc-link-icon { color: #e6c872; }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-link-icon, .toc-link-icon { transition: none; }
+}
