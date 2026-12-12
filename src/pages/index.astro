@@ -1,103 +1,79 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import project from '../../project.config.json';
-import { getToc, isTracked } from '../lib/guideData';
-import { navGroupIcon, navPageIcon } from '../lib/navIcons';
+import { getPages } from '../lib/guideData';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
-const groups = getToc();
+const pages = getPages();
+
+/** Section tiles, in display order. `group` is the sidebar group name in manifest.json. */
+const TILES = [
+  { group: 'Walkthrough', desc: 'Norune to the Gallery of Time, plus the Demon Shaft' },
+  { group: 'Rebuilding the Villages', desc: 'Where every house and villager goes' },
+  { group: 'All Things Weapons', desc: 'Stats, evolutions, flowcharts, attachments' },
+  { group: 'Bestiary', desc: 'Every monster from Alexander to Yammich' },
+  { group: 'Controls & Gameplay', desc: 'Exploring, battling and fishing' },
+  { group: 'Boss Strategies', desc: 'How to bring down each boss' },
+  { group: 'Item List', desc: 'Everything you can pick up' },
+  { group: 'Miscellaneous', desc: 'Tips, tricks and questions' },
+];
+
+const pageUrl = (id: string) => `${baseUrl}/guide/${id}`;
+const inGroup = (group: string) => pages.filter((p) => p.group === group);
+
+const tiles = TILES.map((t) => ({ ...t, entries: inGroup(t.group) })).filter((t) => t.entries.length);
+// Groups without a tile are linked from the line under the grid.
+const otherGroups = [...new Set(pages.map((p) => p.group))].filter((g) => !TILES.some((t) => t.group === g));
+const firstChapter = inGroup('Walkthrough')[0];
 ---
 
-<BaseLayout>
-  <div class="max-w-4xl mx-auto space-y-8">
-    <header class="hero">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-          <symbol id="hero-star" viewBox="0 0 24 24"><path d="M12 1C12.6 8 16 11.4 23 12C16 12.6 12.6 16 12 23C11.4 16 8 12.6 1 12C8 11.4 11.4 8 12 1Z" /></symbol>
-          <symbol id="hero-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" /></symbol>
-          <symbol id="hero-bracket-top" viewBox="0 0 48 48" fill="none" stroke-linecap="round">
-            <path d="M1 44V5Q1 1 5 1H44" stroke="#e6c872" stroke-width="1.8" />
-            <path d="M8 36V14Q8 8 14 8H36" stroke="#c49e45" stroke-width="1" opacity=".7" />
-            <circle cx="14" cy="14" r="1.6" fill="#f6e7b4" stroke="none" />
-          </symbol>
-          <symbol id="hero-bracket-bottom" viewBox="0 0 48 48" fill="none" stroke-linecap="round">
-            <path d="M1 4V34Q1 47 14 47H44" stroke="#e6c872" stroke-width="1.8" />
-            <path d="M8 12V32Q8 40 16 40H36" stroke="#c49e45" stroke-width="1" opacity=".7" />
-            <circle cx="14" cy="34" r="1.6" fill="#f6e7b4" stroke="none" />
-          </symbol>
-          <symbol id="hero-scroll" viewBox="0 0 150 16" fill="none" stroke="#e6c872" stroke-width="1.5">
-            <path d="M2 8h70c12 0 10-6 18-6s8 6 0 6M148 8" />
-            <circle cx="108" cy="8" r="2" fill="#e6c872" stroke="none" />
-            <circle cx="130" cy="8" r="1.4" fill="#c49e45" stroke="none" />
-          </symbol>
-        </defs>
-      </svg>
-
-      <div class="hero-card">
-        <span class="hero-hairline" aria-hidden="true"></span>
-        <span class="hero-halo" aria-hidden="true"></span>
-        <span class="hero-stars" aria-hidden="true"></span>
-
-        <svg class="hero-spark hero-spark--tl" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
-        <svg class="hero-spark hero-spark--tr" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
-        <svg class="hero-spark hero-spark--bl" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
-        <svg class="hero-spark hero-spark--br" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-star" /></svg>
-        <svg class="hero-side hero-side--l" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-moon" /></svg>
-        <svg class="hero-side hero-side--r" viewBox="-3 -3 30 30" aria-hidden="true"><use href="#hero-moon" /></svg>
-
-        <svg class="hero-bracket hero-bracket--tl" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-top" /></svg>
-        <svg class="hero-bracket hero-bracket--tr" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-top" /></svg>
-        <svg class="hero-bracket hero-bracket--bl" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-bottom" /></svg>
-        <svg class="hero-bracket hero-bracket--br" viewBox="0 0 48 48" aria-hidden="true"><use href="#hero-bracket-bottom" /></svg>
-
-        <svg class="hero-scroll hero-scroll--l" viewBox="0 0 150 16" aria-hidden="true"><use href="#hero-scroll" /></svg>
-        <svg class="hero-scroll hero-scroll--r" viewBox="0 0 150 16" aria-hidden="true"><use href="#hero-scroll" /></svg>
-        <svg class="hero-scroll hero-scroll--b" viewBox="0 0 150 16" aria-hidden="true"><use href="#hero-scroll" /></svg>
-
-        <span class="hero-medallion" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#hero-moon" /></svg>
-        </span>
-
-        <h1 class="hero-logo"><img src={`${baseUrl}/logo.png`} alt={project.defaultTitle} /></h1>
-        <p class="hero-tagline">An unofficial strategy guide</p>
-        <p class="hero-credit">
-          <span>By AdrenalineSL &amp; Azaroth</span><span class="hero-dot" aria-hidden="true">✦</span><span>version 2.0</span><span class="hero-dot" aria-hidden="true">✦</span><span>14 Aug 2002</span>
-        </p>
-
-        <a class="progress-resume" data-progress-resume href={`${baseUrl}/`} hidden>
-          <span class="progress-resume__text">
-            <span class="progress-resume__eyebrow">Continue where you left off</span>
-            <span class="progress-resume__title" data-resume-title>Continue reading</span>
-          </span>
-          <span class="progress-resume__go">Resume
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </span>
-        </a>
+<BaseLayout isHome>
+  <header
+    class="title-screen"
+    style={`--art: url(${baseUrl}/background.jpg); --art-small: url(${baseUrl}/background-mobile.jpg);`}
+  >
+    <div class="title-screen__row">
+      <div class="title-screen__brand">
+        <h1><img src={`${baseUrl}/logo.png`} alt={project.defaultTitle} width="800" height="266" /></h1>
+        <p class="title-screen__tagline">An unofficial strategy guide</p>
+        <p class="title-screen__credit">AdrenalineSL &amp; Azaroth · v2.0 · 14 Aug 2002</p>
       </div>
-    </header>
 
-    {groups.map((g) => {
-      const GroupIcon = navGroupIcon(g.group);
-      return (
-      <section>
-        <h2 class="flex items-center gap-2.5 text-lg font-serif font-medium uppercase tracking-wider text-moon-400 border-b border-slate-800/80 pb-2 mb-3">
-          <GroupIcon class="w-5 h-5 flex-shrink-0 text-moon-300" aria-hidden="true" />
-          <span>{g.group}</span>
-        </h2>
-        <ul class="space-y-1">
-          {g.entries.map((entry) => {
-            const EntryIcon = navPageIcon(entry.id, g.group);
-            return (
-              <li>
-                <a class="toc-link hover:text-moon-300 text-slate-300" href={`${baseUrl}/guide/${entry.id}`} data-page-id={isTracked(entry) ? entry.id : undefined}>
-                  <EntryIcon class="toc-link-icon" aria-hidden="true" />{entry.title}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-      );
-    })}
-  </div>
+      <nav class="title-menu" aria-label="Start">
+        <a class="title-menu__item title-menu__continue" data-progress-resume href={`${baseUrl}/`} hidden>
+          <span class="title-menu__eyebrow">Continue</span>
+          <span class="title-menu__page" data-resume-title>Continue reading</span>
+        </a>
+        {firstChapter && <a class="title-menu__item" href={pageUrl(firstChapter.id)}>New journey: Chapter One</a>}
+        <a class="title-menu__item" href="#sections">All sections</a>
+        <button type="button" class="title-menu__item" data-qs-open>
+          <span>Search</span>
+          <kbd data-qs-shortcut>Ctrl K</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="paths" id="sections" aria-labelledby="paths-title">
+    <h2 class="paths__title" id="paths-title">Choose your path</h2>
+    <ul class="paths__grid">
+      {tiles.map((t) => (
+        <li>
+          <a class="path-tile" href={pageUrl(t.entries[0].id)}>
+            <span class="path-tile__name">{t.group}</span>
+            <span class="path-tile__desc">{t.desc}</span>
+            <span class="path-tile__count">{t.entries.length} {t.entries.length === 1 ? 'page' : 'pages'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="paths__more">
+      {otherGroups.map((g, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">·</span>}
+          <a href={pageUrl(inGroup(g)[0].id)}>{g}</a>
+        </>
+      ))}
+    </p>
+  </section>
 </BaseLayout>

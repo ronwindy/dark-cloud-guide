@@ -7,14 +7,14 @@ Re-presents the unofficial _Dark Cloud_ (PS2) strategy guide by AdrenalineSL & A
 - `src/data/pages/<id>.txt` — **the content.** Created once from the original by a throwaway splitter; from then on these files are hand-edited freely (no extract/verify pipeline, nothing regenerates them). Only the dashed sub-header that repeated each page's title was dropped; the boxed section banners ("01. C O N T R O L S & G A M E P L A Y" etc.) stay at the top of the first page of each section.
 - `src/data/manifest.json` — page order, titles, sidebar groups. Edit by hand when adding, moving or renaming pages. Each page is `{ id, title, group, file }`. Sidebar groups are consecutive runs of the same `group` name.
 - `src/lib/guideData.ts` — reads the manifest and page files; `renderText` HTML-escapes the text and hides leading/trailing blank lines.
-- `src/pages/index.astro` (contents), `src/pages/guide/[id].astro` (every page, built to `guide/<id>.html`), `src/layouts/BaseLayout.astro`, `src/components/{Navigation,SidebarNav,SidebarEntry,MobileNavDrawer}.astro`, `src/styles/global.css`, `tailwind.config.mjs`.
+- `src/pages/index.astro` (title screen and section tiles; tile list and descriptions are at the top of the file), `src/pages/guide/[id].astro` (every page, built to `guide/<id>.html`), `src/layouts/BaseLayout.astro`, `src/components/{Navigation,SidebarNav,SidebarEntry,MobileNavDrawer}.astro`, `src/styles/global.css`, `tailwind.config.mjs`.
 - `project.config.json` — site URL, base path, titles and descriptions. `astro.config.mjs` reads it. Look and feel: `DESIGN.md`.
 - `public/` — `logo.png`, `background.jpg` (+ `background-mobile.jpg`), `favicon-32.png`, `favicon-512.png`, `apple-touch-icon.png`; all optimised copies of `raw-sources/art/`.
 
 ## Features
 Night-only theme (deep indigo/violet ink, lavender-silver headings, moon-gold ornaments; see `DESIGN.md`) with the night-village background and Dark Cloud logo; collapsible sidebar and mobile drawer; prev/next links; per-page "Mark as read", sidebar checkmarks and "Continue reading" on the home page (Walkthrough group only, see `isTracked` in `guideData.ts`; localStorage only; keys `dark-cloud-sidebar-state`, `dark-cloud-progress-v1` = `{done, last, pos:{id: 0..1 scroll fraction}}`, `dark-cloud-recent-v1` = recent page ids, sessionStorage `dark-cloud-sidebar-cat-<n>`); "Continue reading" links end in `#resume`, which restores `pos` once and is then cleared; quick page search palette (`SearchPalette.astro`, `search.css`: Ctrl/Cmd+K or `/`, titles and groups only; open buttons in sidebar, mobile header, drawer and floating beside `.float-menu`); back-to-top button (`BaseLayout.astro`).
 
-## Mobile (primary use: iPhone 13, Safari, mostly landscape ~844x390)
+## Small screens (primary use is desktop browsers; phones are secondary, with no specific device or orientation to design for)
 - Below 1024px the ASCII `<pre>` font is computed (`clamp` in `global.css`) so the longest source line (77 cols) fits without sideways scroll.
 - The mobile header auto-hides on scroll down (`html[data-header-hidden]`, script in `BaseLayout.astro`); a floating menu button (`.float-menu`, in `MobileNavDrawer.astro`) opens the drawer meanwhile.
 - `viewport-fit=cover` + `env(safe-area-inset-*)` padding, `min-h-dvh`, `text-size-adjust: 100%`; 44px tap targets on coarse pointers.
