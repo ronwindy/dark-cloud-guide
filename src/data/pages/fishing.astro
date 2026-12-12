@@ -1,0 +1,102 @@
+---
+import {
+  CircleAlert, Eye, Fish, FishingHook, Hourglass, House, Lightbulb, LogOut, Menu, Moon, Move, Pause, Search,
+  Signpost, MapPin, Trophy, Worm,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import PadButton from '../../components/ig/PadButton.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const tips = [
+  { icon: Moon, title: 'Best time' },
+  { icon: Trophy, title: 'Points' },
+  { icon: CircleAlert, title: 'Don’t dawdle' },
+];
+---
+
+<div class="ig">
+  <Section title="Getting Started" id="toc-getting-started" icon={Signpost}>
+    <div class="ig-panel ig-card">
+      <figure class="ig-fishing-shot">
+        <img
+          src={`${baseUrl}/fishing-pond.jpg`}
+          alt="Toan fishing from the bank of a pond: the float and line in the water, a fish swimming below"
+          width="960"
+          height="540"
+        />
+        <figcaption>
+          Toan fishing. Image from the video
+          <a href="https://www.youtube.com/watch?v=VmIClkQwOzY">Fishing Mini-Game In Dark Cloud (PS2, 2000)</a>.
+        </figcaption>
+      </figure>
+      <ol class="ig-flow">
+        <li><span class="ig-chip"><Search aria-hidden="true" />Find a decent pond and spot</span></li>
+        <li><span class="ig-chip"><Signpost aria-hidden="true" />Examine the fishing sign</span></li>
+        <li><span class="ig-chip"><Menu aria-hidden="true" />Select “Fish”</span></li>
+        <li><span class="ig-chip"><span><Term name="Toan" /> holds the rod</span></span></li>
+        <li><span class="ig-chip"><MapPin aria-hidden="true" />Choose a spot</span></li>
+      </ol>
+    </div>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Menu aria-hidden="true" />The options box</h3>
+      <ul class="ig-fishing-options">
+        <li><PadButton button="cross" /><span class="sr-only">Cross (X):</span><span>Cast</span></li>
+        <li><PadButton button="square" /><span class="sr-only">Square:</span><span>Change Bait</span></li>
+        <li><span class="ig-fishing-quit"><LogOut aria-hidden="true" /></span><span>Quit</span></li>
+      </ul>
+      <p>The box also tells you what your <strong>current bait</strong> is.</p>
+    </div>
+  </Section>
+
+  <Section title="The Catch" id="toc-the-catch" icon={Fish}>
+    <ol class="ig-steps">
+      <li class="ig-panel">
+        <h3><Eye aria-hidden="true" />Read the pond</h3>
+        <p>Look into the water: you can vaguely tell there are fish in there.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Worm aria-hidden="true" />Bait, then cast</h3>
+        <p>Attach the bait to the hook <strong>first</strong>, then cast the line into the spot with the <strong>most fish</strong>.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Move aria-hidden="true" />Attract them</h3>
+        <p>Move around a little bit to attract the fish.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Hourglass aria-hidden="true" />Wait for a nibble</h3>
+        <p>Hold on to the rod until you feel a nibble. You can see it on the screen, or even feel it.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Pause aria-hidden="true" />Stay neutral</h3>
+        <p>A fish is interested: stay neutral until you’re sure it is hooked. Rotate the camera for a better view.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><FishingHook aria-hidden="true" />Reel in and land it</h3>
+        <p class="ig-press">
+          Attempt to reel in the line and the fish should grab on to it. Mash <PadButton button="cross" /><span class="sr-only">Cross (X)</span> to
+          successfully catch it.
+        </p>
+      </li>
+    </ol>
+  </Section>
+
+  <Section title="Fisherman’s Tips" id="toc-tips" icon={Lightbulb}>
+    <div class="ig-grid">
+      {tips.map(({ icon: Icon, title }, i) => (
+        <div class="ig-panel ig-card">
+          <div class="ig-card-head"><span class="ig-badge"><Icon aria-hidden="true" /></span><h3 class="ig-label">{title}</h3></div>
+          {i === 0 && <p>Fish at <strong>night</strong> and in the <strong>morning</strong>. That’s when the fishies get hungry.</p>}
+          {i === 1 && <p>Your points are evaluated depending on <strong>how big the fish is</strong>.</p>}
+          {i === 2 && <p>You can <strong>lose the bait</strong> if you let it dawdle for too long.</p>}
+        </div>
+      ))}
+    </div>
+    <Callout title="Your first catch" icon={House}>
+      <Term name="Toan">Toan’s</Term> first fishing experience is in <Term name="Norune" />, when you rebuild the pond.
+      <Term name="Prickly" /> bait works well there. Give it a try and master it.
+    </Callout>
+  </Section>
+</div>

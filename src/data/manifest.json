@@ -59,7 +59,11 @@
       "id": "fishing",
       "title": "Fishing",
       "group": "Controls & Gameplay",
-      "file": "fishing.txt"
+      "file": "fishing.astro",
+      "lead": {
+        "text": "For players having trouble learning the ways of the fishermen.",
+        "icon": "fish"
+      }
     },
     {
       "id": "story",

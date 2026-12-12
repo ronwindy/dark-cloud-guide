@@ -32,7 +32,7 @@ const duelButtons = [
   <Section title="Meters" id="toc-meters" icon={Heart}>
     <div class="ig-grid">
       <div class="ig-panel ig-card">
-        <div class="ig-battle-head"><span class="ig-badge"><Heart aria-hidden="true" /></span><h3 class="ig-label">Life Meter</h3></div>
+        <div class="ig-card-head"><span class="ig-badge"><Heart aria-hidden="true" /></span><h3 class="ig-label">Life Meter</h3></div>
         <div class="ig-battle-gauge" role="img" aria-label="Life gauge"><span class="ig-battle-life"></span></div>
         <ul class="ig-list">
           <li><span>The <strong>most essential</strong> stat to watch: always remain vigilant.</span></li>
@@ -44,7 +44,7 @@ const duelButtons = [
         </ul>
       </div>
       <div class="ig-panel ig-card">
-        <div class="ig-battle-head"><span class="ig-badge"><Sword aria-hidden="true" /></span><h3 class="ig-label">Weapon Hit Points (WHP)</h3></div>
+        <div class="ig-card-head"><span class="ig-badge"><Sword aria-hidden="true" /></span><h3 class="ig-label">Weapon Hit Points (WHP)</h3></div>
         <div class="ig-battle-gauge" role="img" aria-label="Weapon hit points gauge"><span class="ig-battle-whp"></span></div>
         <ul class="ig-list">
           <li><span>Marked by a sword. How long a weapon lasts depends on how you maintain it.</span></li>
@@ -55,7 +55,7 @@ const duelButtons = [
         </ul>
       </div>
       <div class="ig-panel ig-card">
-        <div class="ig-battle-head"><span class="ig-badge"><ArrowUp aria-hidden="true" /></span><h3 class="ig-label">Absorption Meter (ABS)</h3></div>
+        <div class="ig-card-head"><span class="ig-badge"><ArrowUp aria-hidden="true" /></span><h3 class="ig-label">Absorption Meter (ABS)</h3></div>
         <div class="ig-battle-gauge" role="img" aria-label="Full ABS gauge"><span class="ig-battle-abs"></span></div>
         <ul class="ig-list">
           <li><span>Vital to upgrading your weapon, if you want it upgraded.</span></li>
@@ -64,7 +64,7 @@ const duelButtons = [
         </ul>
       </div>
       <div class="ig-panel ig-card">
-        <div class="ig-battle-head"><span class="ig-badge"><Droplet aria-hidden="true" /></span><h3 class="ig-label">Thirst Meter</h3></div>
+        <div class="ig-card-head"><span class="ig-badge"><Droplet aria-hidden="true" /></span><h3 class="ig-label">Thirst Meter</h3></div>
         <div class="ig-battle-drops" role="img" aria-label="Row of water droplets, the last ones fading">
           {[1, 1, 1, 1, 1, 0.55, 0.3, 0.15].map((opacity) => <Droplet fill="currentColor" style={`opacity:${opacity}`} aria-hidden="true" />)}
         </div>
@@ -77,7 +77,7 @@ const duelButtons = [
         </ul>
       </div>
       <div class="ig-panel ig-card">
-        <div class="ig-battle-head"><span class="ig-badge"><Zap aria-hidden="true" /></span><h3 class="ig-label">Speed Meter</h3></div>
+        <div class="ig-card-head"><span class="ig-badge"><Zap aria-hidden="true" /></span><h3 class="ig-label">Speed Meter</h3></div>
         <div class="ig-battle-gauge" role="img" aria-label="Speed gauge"><span class="ig-battle-speed"></span></div>
         <ul class="ig-list">
           <li><span>Shown at the lower left corner of the screen.</span></li>
