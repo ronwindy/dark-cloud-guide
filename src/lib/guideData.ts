@@ -17,6 +17,9 @@ export interface TocGroup {
 
 const DATA_DIR = path.resolve(process.cwd(), 'src/data');
 
+/** Only pages in this sidebar group get read marks, checkmarks and "Continue reading". */
+export const isTracked = (page: PageEntry): boolean => page.group === 'Walkthrough';
+
 /** Pages in reading order, as listed (and hand-editable) in src/data/manifest.json. */
 export function getPages(): PageEntry[] {
   return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'manifest.json'), 'utf-8')).pages;

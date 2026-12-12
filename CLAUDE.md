@@ -12,7 +12,7 @@ Re-presents the unofficial _Dark Cloud_ (PS2) strategy guide by AdrenalineSL & A
 - `public/` — `logo.png`, `background.jpg` (+ `background-mobile.jpg`), `favicon-32.png`, `favicon-512.png`, `apple-touch-icon.png`; all optimised copies of `raw-sources/art/`.
 
 ## Features
-Night-only theme (deep indigo/violet ink, lavender-silver headings, moon-gold ornaments; see `DESIGN.md`) with the night-village background and Dark Cloud logo; collapsible sidebar and mobile drawer; prev/next links; per-page "Mark as read", sidebar checkmarks and "Continue reading" on the home page (localStorage only; keys `dark-cloud-sidebar-state`, `dark-cloud-progress-v1`, sessionStorage `dark-cloud-sidebar-cat-<n>`).
+Night-only theme (deep indigo/violet ink, lavender-silver headings, moon-gold ornaments; see `DESIGN.md`) with the night-village background and Dark Cloud logo; collapsible sidebar and mobile drawer; prev/next links; per-page "Mark as read", sidebar checkmarks and "Continue reading" on the home page (Walkthrough group only, see `isTracked` in `guideData.ts`; localStorage only; keys `dark-cloud-sidebar-state`, `dark-cloud-progress-v1`, sessionStorage `dark-cloud-sidebar-cat-<n>`).
 
 ## Mobile (primary use: iPhone 13, Safari, mostly landscape ~844x390)
 - Below 1024px the ASCII `<pre>` font is computed (`clamp` in `global.css`) so the longest source line (77 cols) fits without sideways scroll.

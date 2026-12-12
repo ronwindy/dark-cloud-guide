@@ -1,5 +1,5 @@
 ---
-import { getToc } from '../lib/guideData';
+import { getToc, isTracked } from '../lib/guideData';
 import SidebarEntry from './SidebarEntry.astro';
 import { BookOpen, ScrollText, Gamepad2, Map as MapIcon, House, Swords, Skull, Crown, Package, Lightbulb, Flag, Fish, CircleHelp, ChevronRight } from '@lucide/astro';
 import project from '../../project.config.json';
@@ -102,7 +102,7 @@ function getEntryIcon(id: string, title: string, groupIcon: any) {
                     title={entry.title}
                     icon={getEntryIcon(entry.id, entry.title, GroupIcon)}
                     isActive={isActive}
-                    pageId={entry.id}
+                    pageId={isTracked(entry) ? entry.id : undefined}
                   />
                 </li>
               );

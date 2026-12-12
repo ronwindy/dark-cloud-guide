@@ -320,7 +320,7 @@
 
 /* Touch screens: comfortable tap targets (about 44px). */
 @media (pointer: coarse) {
-  a.block[data-page-id] { min-height: 2.75rem; display: flex; align-items: center; }
+  a.sidebar-link { min-height: 2.75rem; display: flex; align-items: center; }
   .sidebar-category > summary { min-height: 2.75rem; }
   .progress-resume { min-height: 2.75rem; }
   nav[aria-label='Breadcrumb'] a,
@@ -665,7 +665,9 @@ nav.crumb-nav a.crumb-chip:hover { color: #f6e7b4; border-color: rgba(230, 200, 
   transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .mark-read__icon { width: 55%; height: 55%; stroke-width: 2.75; }
-.mark-read:hover { color: #e6c872; border-color: #e6c872; }
+button.mark-read:hover { color: #e6c872; border-color: #e6c872; }
+/* Untracked pages: a plain moon keeps the banners' notches filled. */
+.mark-read--idle { cursor: default; }
 .mark-read:focus-visible { outline: 2px solid #e6c872; outline-offset: 3px; }
 .mark-read[aria-pressed='true'] {
   color: #34d399;
