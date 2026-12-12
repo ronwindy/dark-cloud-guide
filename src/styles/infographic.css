@@ -1,0 +1,220 @@
+/* Infographic pages (converted from the ASCII text). Look: DESIGN.md, "Infographic kit".
+   Shared pieces first, then page-specific ig-<page>-* blocks. */
+
+.ig {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.ig-section { display: flex; flex-direction: column; gap: 0.9rem; }
+
+.ig-h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.2;
+  color: #f6e7b4;
+  scroll-margin-top: 4.5rem;
+}
+.ig-h2::after {
+  content: "";
+  flex: 1;
+  min-width: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230, 200, 114, 0.55), rgba(230, 200, 114, 0));
+}
+
+.ig-panel {
+  border: 1px solid rgba(230, 200, 114, 0.3);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(45, 31, 94, 0.62), rgba(14, 10, 34, 0.94));
+}
+
+.ig-label {
+  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e6c872;
+}
+
+.ig-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgba(230, 200, 114, 0.5);
+  border-radius: 10px;
+  background: rgba(13, 10, 31, 0.8);
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-size: 1.05rem;
+  color: #f6e7b4;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ig-btn:hover { border-color: #e6c872; background: rgba(58, 39, 118, 0.9); }
+
+.ig-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(177, 162, 230, 0.35);
+  border-radius: 999px;
+  background: rgba(83, 56, 160, 0.25);
+  font-size: 0.875rem;
+  color: #e4def8;
+}
+a.ig-chip:hover { border-color: #e6c872; }
+@media (pointer: coarse) {
+  a.ig-chip { min-height: 2.75rem; }
+}
+
+/* Plain list with gold diamond bullets. */
+.ig-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.ig-list li { display: flex; gap: 0.65rem; }
+.ig-list li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.6em;
+  transform: rotate(45deg);
+  background: #e6c872;
+}
+
+/* ---------- Welcome ---------- */
+
+/* Title card: key art on the left fading into ink, a faint night-sky pattern behind the text. */
+.ig-welcome-hero {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 32.5rem;
+  overflow: hidden;
+  background: #0e0a22;
+}
+.ig-welcome-art {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -32%;
+  width: 90%;
+  background:
+    linear-gradient(90deg, rgba(14, 10, 34, 0.2) 40%, rgba(14, 10, 34, 0.45) 68%, rgba(14, 10, 34, 0.74) 85%, #0e0a22 99%),
+    var(--art) center 20% / cover no-repeat;
+}
+.ig-welcome-pattern {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 68%;
+  opacity: 0.4;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M48 0 96 48 48 96 0 48Z' fill='none' stroke='%23e6c872' stroke-opacity='.13'/%3E%3Cpath d='M48 38C49 45 51 47 58 48C51 49 49 51 48 58C47 51 45 49 38 48C45 47 47 45 48 38Z' fill='%23e6c872' fill-opacity='.28'/%3E%3Cg fill='%23b1a2e6' fill-opacity='.55'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='96' cy='0' r='2'/%3E%3Ccircle cx='0' cy='96' r='2'/%3E%3Ccircle cx='96' cy='96' r='2'/%3E%3C/g%3E%3Ccircle cx='24' cy='50' r='1' fill='%23fff' fill-opacity='.45'/%3E%3Ccircle cx='70' cy='24' r='1' fill='%23fff' fill-opacity='.35'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 70% 65% at 62% 45%, rgba(109, 79, 194, 0.34), transparent 75%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+.ig-welcome-text {
+  position: relative;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
+}
+.ig-welcome-text p { margin: 0; }
+.ig-welcome-logo { display: block; width: min(23rem, 100%); height: auto; }
+.ig-welcome-title {
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.3;
+  color: #f6e7b4;
+}
+.ig-welcome-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+
+@container (max-width: 44rem) {
+  .ig-welcome-hero { min-height: 0; }
+  .ig-welcome-art {
+    left: 0;
+    width: 100%;
+    bottom: auto;
+    height: 25rem;
+    background:
+      linear-gradient(180deg, rgba(14, 10, 34, 0.2), rgba(14, 10, 34, 0.6) 60%, #0e0a22),
+      var(--art) 93% top / cover no-repeat;
+  }
+  .ig-welcome-pattern {
+    width: 100%;
+    top: 14rem;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%);
+    mask-image: linear-gradient(180deg, transparent, #000 30%);
+  }
+  .ig-welcome-text { width: 100%; padding-top: 12rem; }
+}
+
+/* "What's inside" icon cards. */
+.ig-welcome-intro { margin: 0; color: #bdb6dc; }
+.ig-welcome-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 0.6rem;
+}
+.ig-welcome-features li { display: flex; align-items: flex-start; gap: 0.85rem; padding: 1rem; }
+.ig-welcome-icon {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.45rem;
+  border-radius: 10px;
+  background: rgba(83, 56, 160, 0.45);
+  color: #f6e7b4;
+}
+
+/* Table of contents: numbered section cards. */
+.ig-welcome-toc {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: 0.6rem;
+}
+.ig-welcome-toc > li { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem 1.1rem; }
+.ig-welcome-toc h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: #f3eefc;
+}
+.ig-welcome-num { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 1.55rem; color: #c49e45; }
+.ig-welcome-pages { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.ig-welcome-new { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; }
+.ig-welcome-version { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; margin: 0; }
+.ig-welcome-version strong {
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: #f6e7b4;
+}

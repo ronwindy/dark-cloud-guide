@@ -1,0 +1,96 @@
+---
+import Section from '../../components/ig/Section.astro';
+import {
+  BookOpen, ChartColumn, Crown, House, Map, ScrollText, ShoppingBag, Skull, Sparkles, Sword, UserCheck,
+} from '@lucide/astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const features = [
+  { icon: BookOpen, text: 'Complete know-it-all basics section for dummies' },
+  { icon: Map, text: 'A full walkthrough that can lead you from point A to Z' },
+  { icon: House, text: 'Georama help when you are stumped with that 89%' },
+  { icon: UserCheck, text: "Help fulfilling all villagers' requests and getting 100% in all categories" },
+  { icon: ScrollText, text: 'Story and character information' },
+  { icon: Sword, text: 'Everything, and I mean everything, about weapons' },
+  { icon: ChartColumn, text: 'Weapon stats, weapon abilities, you name it' },
+  { icon: Skull, text: 'Complete Bestiary with battle strategies' },
+  { icon: ShoppingBag, text: 'Complete item lists and their uses' },
+  { icon: Crown, text: '"Fool-proof" strategies for all bosses' },
+  { icon: Sparkles, text: 'Extra random stuff about Dark Cloud' },
+];
+
+/* The original table of contents, each entry pointing at the first page that holds it. */
+const contents: { title: string; pages: [string, string][] }[] = [
+  { title: 'Controls & Gameplay', pages: [['Controls', 'controls'], ['Dark Cloud Concepts', 'concepts'], ['Exploration Mode', 'exploration'], ['Battle Mode', 'battle'], ['Fishing', 'fishing']] },
+  { title: 'Dark Story', pages: [['Characters', 'characters']] },
+  { title: 'Walkthrough', pages: [['Chapter One', 'ch1'], ['Chapter Two', 'ch2'], ['Chapter Three', 'ch3'], ['Chapter Four', 'ch4'], ['Chapter Five', 'ch5'], ['Chapter Six', 'ch6'], ['Demon Shaft', 'demon']] },
+  { title: 'Rebuilding the Villages', pages: [['Norune Village', 'norune1'], ['Matataki Village', 'matataki1'], ['Queens', 'queens1'], ['Muska Lacka', 'muska'], ['Moon Factory', 'moonfac1'], ['Gallery of Time', 'gallery']] },
+  { title: 'All Things Weapons', pages: [['Weapon Stats', 'wtoan'], ['Weapon Evolutions', 'wevo'], ['Weapon Flowcharts', 'wflow1'], ['Weapon Abilities', 'wabil'], ['Secret Weapons', 'wsecret'], ['Attachments', 'wattach'], ['Weapon-Building Hints', 'whints']] },
+  { title: 'Bestiary', pages: [['Bestiary', 'bestiary1']] },
+  { title: 'Boss Strategies', pages: [['Boss Strategies', 'bosses']] },
+  { title: 'Item List', pages: [['Item List', 'items']] },
+  { title: 'Miscellaneous', pages: [['Tips & Tricks', 'tips1'], ['Frequently Asked Questions', 'faq']] },
+  { title: 'Outro', pages: [['Special Thanks', 'outro'], ['Contributor Credits', 'outro'], ['Legal Junk', 'outro'], ['Shameless Self-Promotion', 'outro']] },
+];
+---
+
+<div class="ig">
+  <div class="ig-panel ig-welcome-hero" style={`--art:url('${baseUrl}/welcome-hero.jpg')`}>
+    <div class="ig-welcome-art" aria-hidden="true"></div>
+    <div class="ig-welcome-pattern" aria-hidden="true"></div>
+    <div class="ig-welcome-text">
+      <p class="ig-label">Sony Entertainment of America Presents</p>
+      <img class="ig-welcome-logo" src={`${baseUrl}/logo.png`} alt="Dark Cloud™" />
+      <p class="ig-label">For PlayStation®2</p>
+      <p class="ig-welcome-title">The Ultimate Unofficial Dark Cloud Strategy Guide</p>
+      <p>Written by <strong>AdrenalineSL &amp; Azaroth</strong><br />Version 2.0 · Released August 14, 2002</p>
+      <div class="ig-welcome-links">
+        <a class="ig-btn" href="http://www.azaroth.com" rel="noopener">azaroth.com</a>
+        <a class="ig-btn" href="http://www.gamefaqs.com" rel="noopener">Latest versions at GameFAQs</a>
+      </div>
+    </div>
+  </div>
+
+  <Section title="What's Inside">
+    <p class="ig-welcome-intro">
+      Version 2.0 of Adrenaline's and Azaroth's Dark Cloud Walkthrough and Strategy Guide. This complete
+      FAQ/walkthrough explicitly includes:
+    </p>
+    <ul class="ig-welcome-features">
+      {features.map(({ icon: Icon, text }) => (
+        <li class="ig-panel">
+          <Icon class="ig-welcome-icon" aria-hidden="true" />
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Table of Contents">
+    <ol class="ig-welcome-toc">
+      {contents.map((section, i) => (
+        <li class="ig-panel">
+          <h3><span class="ig-welcome-num">{String(i + 1).padStart(2, '0')}</span>{section.title}</h3>
+          <div class="ig-welcome-pages">
+            {section.pages.map(([label, id]) => <a class="ig-chip" href={`${baseUrl}/guide/${id}`}>{label}</a>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section title="What's New">
+    <div class="ig-panel ig-welcome-new">
+      <p class="ig-welcome-version"><strong>Version 2.0</strong><span class="ig-label">August 14, 2002</span></p>
+      <ul class="ig-list">
+        <li>After some contemplation, my new e-mail address is not added to this guide. All the help I can offer is found here.</li>
+        <li>If you can't get the help you need, consult the message board, please!</li>
+        <li>No need to try my old address: I hardly use it anymore.</li>
+        <li>Azaroth hasn't been online for months, for those who have tried endlessly to contact him.</li>
+        <li>The format was fiddled with. Nothing was added, some things were taken out, and old updates were deleted.</li>
+        <li>There's nothing more I can really add, so I hope I don't need to update anymore. Good day, good night and good game.</li>
+      </ul>
+    </div>
+  </Section>
+</div>

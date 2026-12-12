@@ -4,7 +4,7 @@
       "id": "welcome",
       "title": "Welcome & Overview",
       "group": "Prologue",
-      "file": "welcome.txt"
+      "file": "welcome.astro"
     },
     {
       "id": "controls",

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import project from '../../../project.config.json';
 import { getPages, readPageFile, renderText, getNeighbours, isTracked } from '../../lib/guideData';
 import { Check, ChevronLeft, ChevronRight, Moon, Sparkle } from '@lucide/astro';
+import '../../styles/infographic.css';
 
 export function getStaticPaths() {
   return getPages().map((page) => ({ params: { id: page.id }, props: { page } }));
@@ -11,7 +12,10 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const { prev, next } = getNeighbours(page.id);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
-const html = renderText(readPageFile(page.file));
+/* Converted pages are .astro components; the rest are plain text shown in a <pre>. */
+const infographics = import.meta.glob<{ default: any }>('../../data/pages/*.astro', { eager: true });
+const Infographic = page.file.endsWith('.astro') ? infographics[`../../data/pages/${page.file}`].default : null;
+const html = Infographic ? '' : renderText(readPageFile(page.file));
 const href = (id: string) => `${baseUrl}/guide/${id}`;
 ---
 
@@ -39,7 +43,7 @@ const href = (id: string) => `${baseUrl}/guide/${id}`;
     </header>
 
     <div class="guide-body">
-      <pre class="guide-text font-source-art custom-scrollbar" set:html={html} />
+      {Infographic ? <Infographic /> : <pre class="guide-text font-source-art custom-scrollbar" set:html={html} />}
     </div>
 
     <nav class="pager" aria-label="Previous and next page">

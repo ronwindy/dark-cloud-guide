@@ -1,0 +1,13 @@
+---
+/* Infographic section: gold Almendra SC heading with a fading rule, then its content. */
+interface Props {
+  title: string;
+  id?: string;
+}
+const { title, id } = Astro.props;
+---
+
+<section class="ig-section">
+  <h2 class="ig-h2" id={id}>{title}</h2>
+  <slot />
+</section>
