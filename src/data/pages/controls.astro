@@ -1,6 +1,7 @@
 ---
 import Section from '../../components/ig/Section.astro';
 import PadButton from '../../components/ig/PadButton.astro';
+import { Gamepad2 } from '@lucide/astro';
 
 /* In the order of the original list; `at` places the card around the drawing on wide screens. */
 const controls: { at: string; badge: string; name: string; actions: string[] }[] = [
@@ -22,7 +23,7 @@ const controls: { at: string; badge: string; name: string; actions: string[] }[]
 <div class="ig">
   <p class="ig-label ig-eyebrow">Section 01 · Controls &amp; Gameplay</p>
 
-  <Section title="Controller Layout">
+  <Section title="Controller Layout" icon={Gamepad2}>
     <div class="ig-controls">
       <div class="ig-controls-stage">
         <div class="ig-controls-art">
