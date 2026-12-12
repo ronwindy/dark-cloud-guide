@@ -318,6 +318,19 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-card h3,
 .ig-card p { margin: 0; }
 
+/* Icon in a violet square. */
+.ig-badge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 10px;
+  background: rgba(83, 56, 160, 0.45);
+  color: #f6e7b4;
+}
+
 /* Labels and chips with a leading icon. */
 .ig h3.ig-label { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
 .ig-label svg { flex: none; width: 1.05rem; height: 1.05rem; }
@@ -488,17 +501,6 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-exploration-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 0.75rem; }
 .ig-exploration-sources { margin: 0; padding: 0; list-style: none; }
 .ig-exploration-sources li { align-items: center; text-align: center; }
-.ig-exploration-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 10px;
-  background: rgba(83, 56, 160, 0.45);
-  color: #f6e7b4;
-}
-
 .ig-exploration-map { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
 .ig-exploration-map svg { display: block; width: 100%; height: auto; }
 .ig-exploration-map figcaption { text-align: center; font-size: 0.82rem; color: #a39cc6; }
@@ -514,3 +516,47 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-exploration-legend li > svg { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 8px; background: #0b0919; }
 .ig-exploration-legend div { display: flex; flex-direction: column; line-height: 1.4; }
 .ig-exploration-legend span { color: #bdb6dc; }
+
+/* ---------- Battle ---------- */
+
+.ig-battle-head { display: flex; align-items: center; gap: 0.75rem; }
+.ig-battle-gauge { height: 0.9rem; overflow: hidden; border: 1px solid rgba(230, 200, 114, 0.5); border-radius: 999px; background: #0b0919; }
+.ig-battle-gauge span { display: block; height: 100%; }
+.ig-battle-life { width: 72%; background: linear-gradient(90deg, #c2354a, #ff6f7d); }
+.ig-battle-whp { width: 45%; background: linear-gradient(90deg, #96742c, #f6e7b4); }
+.ig-battle-abs { width: 100%; background: linear-gradient(90deg, #5338a0, #c39bff); }
+.ig-battle-speed { width: 30%; background: linear-gradient(90deg, #1f8f7a, #6ff0cf); }
+.ig-battle-drops { display: flex; gap: 0.25rem; color: #4f8dff; }
+.ig-battle-drops svg { width: 1.25rem; height: 1.25rem; }
+.ig .ig-battle-note { font-size: 0.82rem; color: #a39cc6; }
+
+.ig-battle-slots { display: flex; justify-content: center; gap: 0.6rem; }
+.ig-battle-slots span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid rgba(177, 162, 230, 0.45);
+  border-radius: 8px;
+  background: #0b0919;
+  color: #f6e7b4;
+}
+.ig-battle-slots span[data-on] { border-color: #e6c872; box-shadow: 0 0 14px rgba(230, 200, 114, 0.45); }
+.ig-battle-slots svg { width: 1.9rem; height: 1.9rem; }
+.ig-battle-keys { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+
+.ig-battle-roster { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: 0.75rem; }
+.ig-battle-roster li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0.75rem; text-align: center; }
+.ig-battle-roster h3 { margin: 0; font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-weight: 400; font-size: 1.25rem; line-height: 1.2; color: #f6e7b4; }
+.ig-battle-roster p { margin: 0; line-height: 1.45; color: #eeeaf8; }
+
+.ig-battle-switch { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem; padding: 1.25rem; color: #d9d4ee; }
+.ig-battle-switch > svg { flex: none; width: 12rem; max-width: 100%; height: auto; }
+.ig-battle-switch > div { flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.ig-battle-switch p { margin: 0; }
+.ig-battle-zones { border-color: rgba(240, 118, 111, 0.55); }
+
+.ig-battle-duel { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.ig-battle-duel svg { display: block; width: 100%; max-width: 40rem; height: auto; margin: 0 auto; }
+.ig-battle-duel figcaption { text-align: center; font-size: 0.82rem; color: #a39cc6; }

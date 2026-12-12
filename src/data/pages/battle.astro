@@ -1,0 +1,235 @@
+---
+import {
+  ArrowUp, Backpack, CircleExclamationPoint, Droplet, Flame, FlaskRound, Gamepad2, Heart, Menu, Redo2,
+  Search, Sword, Swords, Target, TriangleAlert, Undo2, User, Users, Wrench, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import PadButton from '../../components/ig/PadButton.astro';
+
+const roster = [
+  { name: 'Toan', attack: 'Jump Slash and Windmill Slash' },
+  { name: 'Goro', attack: 'Spin Smash' },
+  { name: 'Ungaga', attack: 'Tornado Spin' },
+  { name: 'Ruby', attack: 'Charge Magic Bolt' },
+  { name: 'Xiao', attack: 'Power Shot', note: 'Hold the button down' },
+];
+
+/* Ally circle: five spots, the top one selected. */
+const spots = [[95, 29], [158, 75], [134, 148], [56, 148], [32, 75]];
+
+/* Duel screen: button replicas on the blue bar, drawn around (0,0). */
+const duelButtons = [
+  { x: 87, shape: '<path d="M-7.5-7.5l15 15M7.5-7.5l-15 15" stroke="#8ab0ff" stroke-width="3.3" stroke-linecap="round"/>' },
+  { x: 260, shape: '<circle r="9.75" fill="none" stroke="#f0766f" stroke-width="3"/>' },
+  { x: 400, shape: '<path d="M0-9.75l10.5 18h-21z" fill="none" stroke="#4fd1a5" stroke-width="3" stroke-linejoin="round"/>' },
+  { x: 540, shape: '<rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#e59ad8" stroke-width="3"/>' },
+];
+---
+
+<div class="ig">
+  <Section title="Meters" id="toc-meters" icon={Heart}>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <div class="ig-battle-head"><span class="ig-badge"><Heart aria-hidden="true" /></span><h3 class="ig-label">Life Meter</h3></div>
+        <div class="ig-battle-gauge" role="img" aria-label="Life gauge"><span class="ig-battle-life"></span></div>
+        <ul class="ig-list">
+          <li><span>The <strong>most essential</strong> stat to watch: always remain vigilant.</span></li>
+          <li><span>Marked by a heart; the top meter of all.</span></li>
+          <li><span>Shows how much damage <Term name="Toan" /> or an ally can sustain. Higher means better chances of survival.</span></li>
+          <li><span>Each ally has their own, possibly of a different length.</span></li>
+          <li><span>At <strong>0</strong> the character is K.O.ed and cannot act.</span></li>
+          <li><span>Restore it with curative items, or nice refreshing water from a local gutter.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <div class="ig-battle-head"><span class="ig-badge"><Sword aria-hidden="true" /></span><h3 class="ig-label">Weapon Hit Points (WHP)</h3></div>
+        <div class="ig-battle-gauge" role="img" aria-label="Weapon hit points gauge"><span class="ig-battle-whp"></span></div>
+        <ul class="ig-list">
+          <li><span>Marked by a sword. How long a weapon lasts depends on how you maintain it.</span></li>
+          <li><span>Every strike, with a slingshot or a huge club, wears down its efficiency and WHP.</span></li>
+          <li><span>At zero the weapon <strong>breaks and disappears</strong> from your inventory, wasting the effort spent strengthening it.</span></li>
+          <li><span>A character's default weapon always remains, however badly you abuse it.</span></li>
+          <li><span>The Repair option keeps the edge, but you need <Term name="Repair Powder" /> first.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <div class="ig-battle-head"><span class="ig-badge"><ArrowUp aria-hidden="true" /></span><h3 class="ig-label">Absorption Meter (ABS)</h3></div>
+        <div class="ig-battle-gauge" role="img" aria-label="Full ABS gauge"><span class="ig-battle-abs"></span></div>
+        <ul class="ig-list">
+          <li><span>Vital to upgrading your weapon, if you want it upgraded.</span></li>
+          <li><span>It grows as you keep using the same weapon without wearing it out.</span></li>
+          <li><span>When the meter is full, select <strong>UPGRADE</strong> in the weapon menu.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <div class="ig-battle-head"><span class="ig-badge"><Droplet aria-hidden="true" /></span><h3 class="ig-label">Thirst Meter</h3></div>
+        <div class="ig-battle-drops" role="img" aria-label="Row of water droplets, the last ones fading">
+          {[1, 1, 1, 1, 1, 0.55, 0.3, 0.15].map((opacity) => <Droplet fill="currentColor" style={`opacity:${opacity}`} aria-hidden="true" />)}
+        </div>
+        <ul class="ig-list">
+          <li><span>Watch it along with HP: both work in much the same way.</span></li>
+          <li><span>A line of water droplets that fade as you grow parched.</span></li>
+          <li><span>Depletion affects HP: a dehydrated warrior's HP starts to <strong>decrease</strong>.</span></li>
+          <li><span>Near the end of your water supply, head to (or hunt for) a river, stream, gutter, puddle, etc.</span></li>
+          <li><span>Water is vital to life. Period.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <div class="ig-battle-head"><span class="ig-badge"><Zap aria-hidden="true" /></span><h3 class="ig-label">Speed Meter</h3></div>
+        <div class="ig-battle-gauge" role="img" aria-label="Speed gauge"><span class="ig-battle-speed"></span></div>
+        <ul class="ig-list">
+          <li><span>Shown at the lower left corner of the screen.</span></li>
+          <li><span>Not reaction time: how quickly the character swings the weapon.</span></li>
+          <li><span>More speed means more combos, which are devastating when used correctly.</span></li>
+          <li><span>If empty, wait patiently while it slowly refills.</span></li>
+          <li><span>Raised by certain attachments, and changes dramatically as the weapon grows stronger. Stronger is better.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Wrench aria-hidden="true" />Keep in stock</h3>
+        <p>Have <Term name="Repair Powder" /> in abundance! Extras of everything don't hurt.</p>
+        <p class="ig-battle-note">The gauges here are illustrative, not screenshots from the game.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Items" id="toc-items" icon={Backpack}>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Backpack aria-hidden="true" />Active Item Slots</h3>
+      <div class="ig-battle-slots" role="img" aria-label="Three item squares, one selected">
+        <span><FlaskRound aria-hidden="true" /></span>
+        <span data-on><Droplet aria-hidden="true" /></span>
+        <span><Wrench aria-hidden="true" /></span>
+      </div>
+      <p>The three squares at the top of the screen. Set items there for instant use without opening the inventory, from offensive items to auxiliary ones. Go figure.</p>
+      <div class="ig-battle-keys">
+        <span class="ig-press">Use: <PadButton button="square" /><span class="sr-only">Square</span></span>
+        <span class="ig-press">Move between items: <PadButton button="dpad" /><span class="sr-only">Direction buttons</span></span>
+      </div>
+    </div>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Redo2 aria-hidden="true" />Throwing</h3>
+      <p>Like the Throw command in Final Fantasy: helpful, or sometimes rueful. Put the item in an Active Item Slot first. Only throw items you have a surplus of, unless it's useless, in which case, uh, use it.</p>
+    </div>
+    <div class="ig-grid ig-grid--wide">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Target aria-hidden="true" />Auto-throw</h3>
+        <ol class="ig-flow">
+          <li><span class="ig-chip">Lock on to your target</span></li>
+          <li><span class="ig-chip">Select the item</span></li>
+          <li class="ig-press">Press <PadButton button="square" /><span class="sr-only">Square</span></li>
+        </ol>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Search aria-hidden="true" />Manual aim (trickier)</h3>
+        <ol class="ig-flow">
+          <li><span class="ig-chip">Select an item</span></li>
+          <li class="ig-press">Hold <PadButton button="square" /><span class="sr-only">Square</span></li>
+          <li><span class="ig-chip"><Target aria-hidden="true" />Aim with the cross-hair</span></li>
+          <li><span class="ig-chip"><Redo2 aria-hidden="true" />Release to throw</span></li>
+        </ol>
+      </div>
+    </div>
+    <Callout kind="reward" title="A nice exchange">
+      Hit a monster with a thrown item and it might drop attachments that help you defeat monsters of the same attribute later.
+    </Callout>
+  </Section>
+
+  <Section title="Attacks" id="toc-attacks" icon={Swords}>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Swords aria-hidden="true" />Charge attacks</h3>
+      <p>Primary attacks do moderate damage. Every character can also unleash charge attacks: the name isn't catchy, but they are <strong>exceptionally powerful</strong>.</p>
+      <ol class="ig-flow">
+        <li class="ig-press">Hold <PadButton button="cross" /><span class="sr-only">Cross (X)</span></li>
+        <li><span class="ig-chip"><Flame aria-hidden="true" />Character basks in red light</span></li>
+        <li><span class="ig-chip"><Undo2 aria-hidden="true" />Release</span></li>
+        <li><span class="ig-chip"><Zap aria-hidden="true" />Frenzy of attacks</span></li>
+      </ol>
+    </div>
+    <ul class="ig-battle-roster">
+      {roster.map(({ name, attack, note }) => (
+        <li class="ig-panel">
+          <span class="ig-badge"><User aria-hidden="true" /></span>
+          <h3>{name}</h3>
+          <p>{attack}</p>
+          {note && <p class="ig-battle-note">{note}</p>}
+        </li>
+      ))}
+    </ul>
+    <Callout title="Damage">
+      Depending on your recklessness you take little or no damage, or major wallops. Whenever you or a monster gets hit, the damage is shown in a red light with the HP lost.
+    </Callout>
+  </Section>
+
+  <Section title="Allies" id="toc-allies" icon={Users}>
+    <div class="ig-panel ig-battle-switch">
+      <svg viewBox="0 0 190 190" role="img" aria-label="Party members arranged in a circle, one selected">
+        <circle cx="95" cy="95" r="66" fill="none" stroke="#8b6fd8" stroke-width="2" stroke-dasharray="4 7" />
+        {spots.map(([x, y], i) => (
+          <g>
+            <circle cx={x} cy={y} r="22" fill="#241862" stroke={i === 0 ? '#e6c872' : '#8b6fd8'} stroke-width={i === 0 ? 3 : 1.5} />
+            <User x={x - 12} y={y - 12} width="24" height="24" color="#f6e7b4" />
+          </g>
+        ))}
+      </svg>
+      <div>
+        <h3 class="ig-label"><Users aria-hidden="true" />Switching allies</h3>
+        <p>Grueling tasks need team work; a one-man party makes it impossible. Be a team player!</p>
+        <ol class="ig-flow">
+          <li class="ig-press">Press <PadButton button="SELECT" /><span class="sr-only">SELECT</span></li>
+          <li><span class="ig-chip"><Users aria-hidden="true" />A circle of party members appears</span></li>
+          <li class="ig-press">Choose <PadButton button="dpad" /><span class="sr-only">with the Direction buttons</span></li>
+          <li class="ig-press">Confirm <PadButton button="cross" /><span class="sr-only">Cross (X)</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="ig-panel ig-card ig-battle-zones">
+      <h3 class="ig-label"><TriangleAlert aria-hidden="true" />Limited Zones</h3>
+      <p>Some areas forbid using any other ally. These Limited Zones are randomly placed on dungeon floors and put morbid restrictions on the player, silly ones such as:</p>
+      <ul class="ig-chips">
+        <li class="ig-chip"><ArrowUp aria-hidden="true" />Using a weapon can reduce ABS instead</li>
+        <li class="ig-chip"><Droplet aria-hidden="true" />Getting thirsty quicker</li>
+      </ul>
+      <p>Simply put: they aren't fun.</p>
+    </div>
+  </Section>
+
+  <Section title="Duels" id="toc-duels" icon={CircleExclamationPoint}>
+    <p>Enemies throughout the game will challenge you to a simple duel. You don't have complete control of your character: it takes precisely timed buttons rather than brute force and strategy, kind of like Squall's Renzokuken in Final Fantasy VIII.</p>
+    <div class="ig-panel ig-card">
+      <figure class="ig-battle-duel">
+        <svg viewBox="0 0 640 360" role="img" aria-label="Duel screen: exclamation mark overhead, a blue bar at the bottom with a white block on the left and button icons scrolling in from the right">
+          <rect width="640" height="360" rx="10" fill="#120f28" />
+          <ellipse cx="320" cy="232" rx="190" ry="26" fill="#2d1f5e" />
+          <g fill="#3a2776" stroke="#8b6fd8" stroke-width="2">
+            <circle cx="250" cy="150" r="20" /><path d="M220 232c0-70 60-70 60 0z" />
+            <circle cx="395" cy="140" r="28" /><path d="M350 232c0-90 90-90 90 0z" />
+          </g>
+          <circle cx="250" cy="88" r="24" fill="#3a2776" stroke="#e6c872" stroke-width="3" />
+          <text x="250" y="99" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="32" fill="#f6e7b4">!</text>
+          <rect x="24" y="274" width="592" height="56" rx="8" fill="#1d3f9e" stroke="#8ab0ff" stroke-width="2" />
+          <rect x="64" y="276" width="46" height="52" rx="4" fill="#fff" opacity=".85" />
+          {duelButtons.map(({ x, shape }) => (
+            <g transform={`translate(${x} 302)`}>
+              <circle r="21" fill="#0b0919" stroke="#b1a2e6" stroke-width="1.5" />
+              <g set:html={shape} />
+            </g>
+          ))}
+          <path d="M225 255h-80M158 246l-14 9 14 9" stroke="#f6e7b4" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+        <figcaption>An illustrative duel screen, not one from the game.</figcaption>
+      </figure>
+      <ol class="ig-steps">
+        <li class="ig-panel"><h3><CircleExclamationPoint aria-hidden="true" />The warning</h3><p>A ("!") icon appears overhead when a duel is about to start.</p></li>
+        <li class="ig-panel"><h3><Menu aria-hidden="true" />The bar</h3><p>A blue bar appears at the bottom, with a scrolling white block on the left side of the screen.</p></li>
+        <li class="ig-panel"><h3><Gamepad2 aria-hidden="true" />Buttons arrive</h3><p>Controller button replicas appear on the right and work their way left.</p></li>
+        <li class="ig-panel"><h3><Target aria-hidden="true" />Time it</h3><p>As a button overlaps the white block, press the button shown on screen.</p></li>
+      </ol>
+    </div>
+    <Callout kind="reward" title="Practice pays">
+      It takes a little practice to master. Winning duels awards you nice items.
+    </Callout>
+  </Section>
+</div>

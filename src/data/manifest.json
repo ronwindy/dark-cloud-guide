@@ -45,7 +45,15 @@
       "id": "battle",
       "title": "Battle Mode",
       "group": "Controls & Gameplay",
-      "file": "battle.txt"
+      "file": "battle.astro",
+      "lead": { "icon": "swords", "text": "Meters, items, attacks, allies and duels: what to watch in a fight." },
+      "toc": [
+        { "id": "toc-meters", "title": "Meters", "icon": "heart" },
+        { "id": "toc-items", "title": "Items", "icon": "backpack" },
+        { "id": "toc-attacks", "title": "Attacks", "icon": "swords" },
+        { "id": "toc-allies", "title": "Allies", "icon": "users" },
+        { "id": "toc-duels", "title": "Duels", "icon": "alert" }
+      ]
     },
     {
       "id": "fishing",

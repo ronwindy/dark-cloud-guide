@@ -1,13 +1,13 @@
 ---
 /* Gold-edged box for a note or a tip. */
-import { Info, Lightbulb } from '@lucide/astro';
+import { Gift, Info, Lightbulb } from '@lucide/astro';
 
 interface Props {
-  kind?: 'note' | 'tip';
+  kind?: 'note' | 'tip' | 'reward';
   title: string;
 }
 const { kind = 'note', title } = Astro.props;
-const Icon = kind === 'tip' ? Lightbulb : Info;
+const Icon = { note: Info, tip: Lightbulb, reward: Gift }[kind];
 ---
 
 <aside class="ig-callout">
