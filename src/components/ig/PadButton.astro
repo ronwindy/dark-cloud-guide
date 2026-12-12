@@ -1,13 +1,13 @@
 ---
-/* Round badge for a controller button: the four PlayStation shapes, Start, the D-pad, or a short
-   text label (L1, R2, L, R...). Decorative: the button's name is written next to it. */
+/* Round badge for a controller button: the four PlayStation shapes, Start, the D-pad (or D-pad left), or a
+   text label (L1, R2, L, R, SELECT...). Decorative: the button's name is written next to it. */
 interface Props {
   button: string;
 }
 const { button } = Astro.props;
 ---
 
-<span class="ig-pad" aria-hidden="true">
+<span class={button.length > 2 && !['triangle', 'circle', 'cross', 'square', 'start', 'dpad', 'left'].includes(button) ? 'ig-pad ig-pad--wide' : 'ig-pad'} aria-hidden="true">
   {button === 'triangle' ? (
     <svg viewBox="0 0 18 18" fill="none" stroke="#4fd1a5" stroke-width="2" stroke-linejoin="round"><path d="M9 2.5l7 12H2z" /></svg>
   ) : button === 'circle' ? (
@@ -20,6 +20,8 @@ const { button } = Astro.props;
     <svg viewBox="0 0 18 18" fill="currentColor"><path d="M4 3.5l11 5.5-11 5.5z" /></svg>
   ) : button === 'dpad' ? (
     <svg viewBox="0 0 18 18" fill="currentColor"><path d="M6.5 1h5v5.5H17v5h-5.5V17h-5v-5.5H1v-5h5.5z" /></svg>
+  ) : button === 'left' ? (
+    <svg viewBox="0 0 18 18"><path d="M6.5 1h5v5.5H17v5h-5.5V17h-5v-5.5H1v-5h5.5z" fill="#4a4570" /><path d="M1 6.5h5.5v5H1z" fill="#f6e7b4" /></svg>
   ) : (
     button
   )}

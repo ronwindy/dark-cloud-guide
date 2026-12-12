@@ -1,13 +1,18 @@
 ---
-/* Infographic section: gold Almendra SC heading with a fading rule, then its content. */
+/* Infographic section: icon, gold Almendra SC heading with a fading rule, then its content. */
 interface Props {
   title: string;
   id?: string;
+  /** A Lucide icon component, unique among the page's headings. */
+  icon?: any;
 }
-const { title, id } = Astro.props;
+const { title, id, icon: Icon } = Astro.props;
 ---
 
 <section class="ig-section">
-  <h2 class="ig-h2" id={id}>{title}</h2>
+  <h2 class="ig-h2" id={id}>
+    {Icon && <Icon class="ig-h2-icon" aria-hidden="true" />}
+    {title}
+  </h2>
   <slot />
 </section>

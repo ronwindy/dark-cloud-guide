@@ -1,0 +1,193 @@
+---
+import {
+  Backpack, Bridge, Castle, CircleExclamationPoint, Clock, Compass, Ellipsis, Eye,
+  Fence, Footprints, Gamepad2, Gem, Gift, Hammer, Heart, House, MapPin, Menu, MessageCircle, Moon, Orbit, Repeat,
+  Road, Search, Settings, Sun, Sunrise, ToggleRight, TreePine, Undo2, Users, WavesHorizontal, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import PadButton from '../../components/ig/PadButton.astro';
+
+const contents = [
+  { icon: Users, label: 'People missing from villages' },
+  { icon: TreePine, label: 'Trees' },
+  { icon: Fence, label: 'Fences' },
+  { icon: Road, label: 'Roads' },
+  { icon: Bridge, label: 'Bridges' },
+  { icon: WavesHorizontal, label: 'Rivers' },
+  { icon: Ellipsis, label: 'etc.' },
+];
+const loop = [
+  { icon: Compass, label: 'Explore' },
+  { icon: MessageCircle, label: 'Talk' },
+  { icon: Users, label: 'Save People' },
+  { icon: Heart, label: 'Get the girl' },
+];
+const phases = [
+  { icon: Sunrise, label: 'Morning' },
+  { icon: Sun, label: 'Noon' },
+  { icon: Moon, label: 'Night' },
+];
+---
+
+<div class="ig">
+  <p class="ig-label ig-eyebrow">Section 01 · Controls &amp; Gameplay</p>
+  <p class="ig-intro">
+    <Gamepad2 aria-hidden="true" />
+    The authors compare Dark Cloud with many games, mostly the Final Fantasy series and Zelda.
+  </p>
+
+  <Section title="Dungeons" id="toc-dungeons" icon={Castle}>
+    <div class="ig-grid ig-grid--wide">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Repeat aria-hidden="true" />Without dungeons</h3>
+        <ol class="ig-flow">
+          {loop.map(({ icon: Icon, label }) => <li><span class="ig-chip"><Icon aria-hidden="true" />{label}</span></li>)}
+        </ol>
+        <p>A humdrum, repetitive pattern. For players like the authors, dungeons are indispensable: they would be dying of boredom otherwise.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Castle aria-hidden="true" />In Dark Cloud</h3>
+        <p>The <Term name="Dark Genie" /> has turned once peaceful environments into vast dungeons congested with monsters, looking for a buffoon to stumble onto them unarmed.</p>
+        <p>Dungeons are especially essential here: they contain the valuable <a href="#toc-atla"><Term name="Atla" /></a>.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Atla" id="toc-atla" icon={Orbit}>
+    <div class="ig-panel ig-concepts-atla">
+      <svg viewBox="0 0 150 150" aria-hidden="true">
+        <defs>
+          <radialGradient id="ig-concepts-orb" cx=".38" cy=".34" r=".75">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset=".3" stop-color="#cdc3f0" />
+            <stop offset=".7" stop-color="#6d4fc2" />
+            <stop offset="1" stop-color="#1b1145" />
+          </radialGradient>
+        </defs>
+        <circle cx="75" cy="75" r="68" fill="#6d4fc2" opacity=".18" />
+        <circle cx="75" cy="75" r="50" fill="url(#ig-concepts-orb)" stroke="#e6c872" stroke-width="1.5" />
+        <ellipse cx="75" cy="75" rx="70" ry="20" fill="none" stroke="#e6c872" stroke-opacity=".65" transform="rotate(-22 75 75)" />
+        <path d="M122 24c.5 7 3 9.500 10 10-7 .5-9.500 3-10 10-.5-7-3-9.500-10-10 7-.5 9.500-3 10-10z" fill="#f6e7b4" />
+      </svg>
+      <div>
+        <p>Round, magical spheres that hold the pieces of your homeland. In the split second of the total destruction of <Term name="Toan">Toan's</Term> home, the <Term name="Spirit King" /> safely tucked them away in them.</p>
+        <p>Each <Term name="Atla" /> contains a piece of the lost <Term name="Western Continent" />. Diligently find them all to restore order back into the world.</p>
+        <h3 class="ig-label"><Backpack aria-hidden="true" />An Atla can contain people and foundation parts</h3>
+        <ul class="ig-chips">
+          {contents.map(({ icon: Icon, label }) => <li class="ig-chip"><Icon aria-hidden="true" />{label}</li>)}
+        </ul>
+      </div>
+    </div>
+    <Callout title="You can't just pick one up">
+      You need a special device to obtain an <Term name="Atla" />, and it also helps you find it. It is given to you by the man himself (the authors won't delve into that).
+    </Callout>
+  </Section>
+
+  <Section title={'The ("!") Alert'} id="toc-the-alert" icon={CircleExclamationPoint}>
+    <div class="ig-panel ig-card">
+      <div class="ig-concepts-alert">
+        <span class="ig-concepts-bang" aria-hidden="true">!</span>
+        <p>Think of it as a treasure detector. It was undoubtedly culled from Final Fantasy IX's ("!") action and works generally the same. It may be one of the features added into this version (if not, no hate mail).</p>
+      </div>
+      <ol class="ig-flow">
+        <li><span class="ig-chip"><Search aria-hidden="true" /><span><Term name="Toan" /> is in front of a treasure (or whatever)</span></span></li>
+        <li><span class="ig-chip"><CircleExclamationPoint aria-hidden="true" />("!") appears</span></li>
+        <li class="ig-press">Press <PadButton button="cross" /><span class="sr-only">Cross</span></li>
+        <li><span class="ig-chip"><Backpack aria-hidden="true" />Treasure goes into his inventory</span></li>
+      </ol>
+    </div>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Gem aria-hidden="true" />It can mean: treasure</h3>
+        <p>You have found treasure. This also works with <Term name="Atla" />.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Zap aria-hidden="true" />Or: an event</h3>
+        <p><Term name="Toan" /> has to do a task or use an item to trigger the next event.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Allies" id="toc-allies" icon={Users}>
+    <div class="ig-grid ig-grid--wide">
+      <div class="ig-panel ig-card">
+        <p>You will make new friends and have them join your party, but only <strong>one character</strong> may appear on the screen at once. You can switch characters in and out of action.</p>
+        <p>Allies have special skills that help you progress in your epic quest to save the world, so use all of them to get the real gist of the game.</p>
+      </div>
+      <div class="ig-panel ig-card ig-concepts-switch">
+        <h3 class="ig-label"><Repeat aria-hidden="true" />Switch allies</h3>
+        <p class="ig-concepts-combo" aria-hidden="true"><PadButton button="left" /><span>+</span><PadButton button="SELECT" /></p>
+        <p>Hold Directional Left and Select at the same time.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Time" id="toc-time" icon={Clock}>
+    <div class="ig-panel ig-card">
+      <p>Arguably the same feature as in Zelda: Majora's Mask, where it was borrowed from. The world <strong>gradually changes</strong> with the time of day. Lounge around and time flies by; before you know it, it may be nightfall.</p>
+      <ul class="ig-concepts-phases">
+        {phases.map(({ icon: Icon, label }) => <li><Icon aria-hidden="true" />{label}</li>)}
+      </ul>
+      <p>People interact differently at certain times of the day, as in Zelda: MM. Talk to them at the right time and they might give you <strong class="ig-mark"><Gift aria-hidden="true" />presents</strong>, or just talk to you.</p>
+    </div>
+    <Callout kind="tip" title="The tough part">
+      Working out at what time of day people will interact with you the way you want them to. Morning? Noon? Night? Never? That is the true meaning of exploration.
+    </Callout>
+  </Section>
+
+  <Section title="Person Left Arrow" id="toc-person-left-arrow" icon={MessageCircle}>
+    <p>Another concept also present in Zelda: MM, a game rather akin to Dark Cloud.</p>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card ig-concepts-stage">
+        <div>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 4h18v17h9L22 40 4 21h9z" fill="#4f8dff" stroke="#cfe0ff" stroke-width="2" stroke-linejoin="round" /></svg>
+        </div>
+        <h3 class="ig-label"><MapPin aria-hidden="true" />In the distance</h3>
+        <p>A blue arrow shows there is a person over there who can be spoken to.</p>
+      </div>
+      <div class="ig-panel ig-card ig-concepts-stage">
+        <div><span class="ig-concepts-name">Person's name</span></div>
+        <h3 class="ig-label"><Footprints aria-hidden="true" />As you approach</h3>
+        <p>The alert changes to the name of the person.</p>
+      </div>
+    </div>
+    <Callout title="Find it annoying?">
+      You can turn it off via the <span class="ig-mark"><Settings aria-hidden="true" />Options menu</span>.
+    </Callout>
+  </Section>
+
+  <Section title="Georama Mode" id="toc-georama-mode" icon={Hammer}>
+    <p>Pretty simple, with in-game tutorials if you really need help. The only thing to work out is how to place the houses and so on so everyone is happy.</p>
+    <ol class="ig-steps">
+      <li class="ig-panel">
+        <h3><Orbit aria-hidden="true" />Collect Atla</h3>
+        <p>Once you have collected enough <Term name="Atla" /> in dungeons to rebuild <em>something</em>, you can use this mode.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><ToggleRight aria-hidden="true" />Toggle Georama mode</h3>
+        <p class="ig-press">Press <PadButton button="SELECT" /><span class="sr-only">Select</span></p>
+      </li>
+      <li class="ig-panel">
+        <h3><Menu aria-hidden="true" />Open the menu</h3>
+        <p class="ig-press">Press <PadButton button="triangle" /><span class="sr-only">Triangle</span> and start assembling pieces of the world.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><House aria-hidden="true" />Place objects</h3>
+        <p>Select the object you would like to plant into the ground, and make sure you have the proper foundations for it.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Eye aria-hidden="true" />Get the bird's eye view</h3>
+        <p class="ig-press">Press <PadButton button="cross" /><span class="sr-only">Cross</span> for a view of the land. Experiment with the buttons.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Undo2 aria-hidden="true" />Fix mistakes</h3>
+        <p>You can always level the villages and rebuild them. Remember to keep everyone happy.</p>
+      </li>
+    </ol>
+    <Callout kind="tip" title="Tip">
+      Wander through town chatting with everyone to find out what they want in their house, their landmark, and everything else you need to know about their ideal house.
+    </Callout>
+  </Section>
+</div>

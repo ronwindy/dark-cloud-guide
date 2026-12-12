@@ -16,7 +16,16 @@
       "id": "concepts",
       "title": "Dark Cloud Concepts",
       "group": "Controls & Gameplay",
-      "file": "concepts.txt"
+      "file": "concepts.astro",
+      "toc": [
+        { "id": "toc-dungeons", "title": "Dungeons", "icon": "castle" },
+        { "id": "toc-atla", "title": "Atla", "icon": "orbit" },
+        { "id": "toc-the-alert", "title": "The (\"!\") Alert", "icon": "alert" },
+        { "id": "toc-allies", "title": "Allies", "icon": "users" },
+        { "id": "toc-time", "title": "Time", "icon": "clock" },
+        { "id": "toc-person-left-arrow", "title": "Person Left Arrow", "icon": "message-circle" },
+        { "id": "toc-georama-mode", "title": "Georama Mode", "icon": "hammer" }
+      ]
     },
     {
       "id": "exploration",

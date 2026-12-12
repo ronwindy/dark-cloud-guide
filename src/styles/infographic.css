@@ -297,3 +297,188 @@ a.ig-chip:hover { border-color: #e6c872; }
   .ig-controls-lines { display: none; }
   .ig-controls-body { filter: none; } /* the glow would be cut off by the crop */
 }
+
+/* ---------- Shared pieces added with the Concepts page ---------- */
+
+:where(.ig) p { line-height: 1.6; }
+:where(.ig) strong { font-weight: 600; color: #f3eefc; }
+.ig-section > p { color: #d9d4ee; }
+
+.ig-h2-icon { flex: none; width: 1.75rem; height: 1.75rem; color: #e6c872; }
+
+/* Lead line under the eyebrow. */
+.ig .ig-intro { max-width: 40rem; margin: 0 auto; text-align: center; color: #bdb6dc; }
+.ig-intro svg { display: inline-block; width: 1.15rem; height: 1.15rem; margin-right: 0.3rem; vertical-align: -0.2em; color: #e6c872; }
+
+/* Game term (Term.astro) and other marked words: icon then text. */
+.ig .ig-term { font-weight: 500; white-space: nowrap; color: #f6e7b4; }
+.ig-mark { white-space: nowrap; }
+.ig-term svg,
+.ig-mark svg { display: inline-block; width: 0.95em; height: 0.95em; margin-right: 0.25em; vertical-align: -0.12em; color: #e6c872; }
+.ig a:hover .ig-term { text-decoration: underline; }
+
+/* Card grid: columns of panels. */
+.ig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr)); gap: 0.75rem; }
+.ig-grid--wide { grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+.ig-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; color: #d9d4ee; }
+.ig-card h3,
+.ig-card p { margin: 0; }
+
+/* Labels and chips with a leading icon. */
+.ig h3.ig-label { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+.ig-label svg { flex: none; width: 1.05rem; height: 1.05rem; }
+.ig-chip { gap: 0.5rem; }
+.ig-chip > svg { flex: none; width: 1rem; height: 1rem; color: #e6c872; }
+.ig-chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Sequence of steps in a row, joined by chevrons. */
+.ig-flow { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.ig-flow li { display: flex; align-items: center; gap: 0.6rem; }
+.ig-flow li + li::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.15rem;
+  border: solid #c49e45;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+/* "Press (button)" inline. */
+.ig-press .ig-pad { display: inline-flex; vertical-align: middle; margin: 0 0.2rem; line-height: 1; }
+.ig-pad--wide { width: auto; min-width: 5.75rem; padding: 0 0.75rem; }
+
+/* Numbered step cards. */
+.ig-steps {
+  counter-reset: ig-step;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+.ig-steps li { counter-increment: ig-step; position: relative; padding: 0.9rem 1rem 0.9rem 3rem; }
+.ig-steps li::before {
+  content: counter(ig-step);
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #c49e45;
+}
+.ig-steps h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.25rem; font-family: 'Jost', system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; color: #f3eefc; }
+.ig-steps h3 svg { flex: none; width: 1.1rem; height: 1.1rem; color: #f6e7b4; }
+.ig-steps p { color: #bdb6dc; }
+
+/* Note / tip box (Callout.astro). */
+.ig-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(230, 200, 114, 0.55);
+  border-radius: 14px;
+  background: rgba(98, 73, 27, 0.22);
+  color: #d9d4ee;
+}
+.ig-callout-icon { flex: none; width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; color: #f6e7b4; }
+
+/* "On this page" (Toc.astro): above the body when narrow, a sticky right sidebar when there is room. */
+.ig-with-toc { container-type: inline-size; }
+.ig-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.ig-toc { order: -1; padding: 0.9rem 0.5rem; }
+.ig-toc .ig-label { margin: 0; padding: 0 0.6rem 0.6rem; }
+.ig-toc ol { margin: 0; padding: 0; list-style: none; }
+.ig-toc a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: #bdb6dc;
+}
+.ig-toc a svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.ig-toc a:hover { color: #f6e7b4; background: rgba(83, 56, 160, 0.25); }
+.ig-toc a[aria-current] {
+  border-color: rgba(230, 200, 114, 0.55);
+  background: rgba(83, 56, 160, 0.55);
+  box-shadow: 0 0 14px rgba(139, 111, 216, 0.55);
+  color: #f6e7b4;
+}
+@media (pointer: coarse) {
+  .ig-toc a { min-height: 2.75rem; }
+}
+@container (min-width: 56rem) {
+  .ig-layout { grid-template-columns: minmax(0, 1fr) 14.5rem; }
+  .ig-toc { order: 0; position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; }
+}
+
+/* ---------- Concepts ---------- */
+
+.ig-concepts-atla { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem; padding: 1.25rem; color: #d9d4ee; }
+.ig-concepts-atla > svg { flex: none; width: 9.4rem; height: 9.4rem; }
+.ig-concepts-atla > div { flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.75rem; }
+
+.ig-concepts-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
+.ig-concepts-alert p { flex: 1 1 18rem; }
+.ig-concepts-bang {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid #e6c872;
+  border-radius: 999px;
+  background: #3a2776;
+  box-shadow: 0 0 22px rgba(230, 200, 114, 0.45);
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: #f6e7b4;
+}
+
+.ig-concepts-switch { text-align: center; }
+.ig-concepts-combo { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.9rem; font: 700 1.35rem 'Cinzel', Georgia, serif; color: #c49e45; }
+.ig-concepts-combo .ig-pad { width: 2.5rem; height: 2.5rem; }
+.ig-concepts-combo .ig-pad--wide { width: auto; }
+.ig-concepts-combo .ig-pad svg { width: 1.3rem; height: 1.3rem; }
+
+.ig-concepts-phases { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.6rem; }
+.ig-concepts-phases li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  border: 1px solid rgba(177, 162, 230, 0.3);
+  border-radius: 12px;
+  background: rgba(11, 9, 25, 0.6);
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-size: 1.15rem;
+  color: #f6e7b4;
+}
+.ig-concepts-phases svg { width: 1.9rem; height: 1.9rem; }
+
+.ig-concepts-stage { align-items: center; text-align: center; }
+.ig-concepts-stage > div { height: 3rem; display: flex; align-items: center; }
+.ig-concepts-stage svg:not(.lucide) { width: 2.75rem; height: 2.75rem; }
+.ig-concepts-name {
+  padding: 0.35rem 1.1rem;
+  border: 1px solid rgba(230, 200, 114, 0.6);
+  border-radius: 8px;
+  background: #0b0919;
+  font-family: 'Almendra SC', 'Cinzel', Georgia, serif;
+  font-size: 1.2rem;
+  color: #f6e7b4;
+}

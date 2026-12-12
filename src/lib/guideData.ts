@@ -6,6 +6,14 @@ export interface PageEntry {
   title: string;
   group: string;
   file: string;
+  /** Section anchors of a converted page with 4+ sections. */
+  toc?: TocEntry[];
+}
+
+export interface TocEntry {
+  id: string;
+  title: string;
+  icon?: string;
 }
 
 export interface TocGroup {

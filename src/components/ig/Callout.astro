@@ -1,0 +1,19 @@
+---
+/* Gold-edged box for a note or a tip. */
+import { Info, Lightbulb } from '@lucide/astro';
+
+interface Props {
+  kind?: 'note' | 'tip';
+  title: string;
+}
+const { kind = 'note', title } = Astro.props;
+const Icon = kind === 'tip' ? Lightbulb : Info;
+---
+
+<aside class="ig-callout">
+  <Icon class="ig-callout-icon" aria-hidden="true" />
+  <div>
+    <p class="ig-label">{title}</p>
+    <p><slot /></p>
+  </div>
+</aside>

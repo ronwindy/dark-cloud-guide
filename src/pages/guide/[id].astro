@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import project from '../../../project.config.json';
 import { getPages, readPageFile, renderText, getNeighbours, isTracked } from '../../lib/guideData';
 import { Check, ChevronLeft, ChevronRight, Moon, Sparkle } from '@lucide/astro';
+import Toc from '../../components/ig/Toc.astro';
 import '../../styles/infographic.css';
 
 export function getStaticPaths() {
@@ -24,7 +25,7 @@ const href = (id: string) => `${baseUrl}/guide/${id}`;
   description={`${project.pageDescriptionPrefix} — ${page.group}: ${page.title}`}
   currentId={page.id}
 >
-  <article class="max-w-5xl mx-auto space-y-6">
+  <article class={`${page.toc ? 'max-w-7xl' : 'max-w-5xl'} mx-auto space-y-6`}>
     <div class="crumb-bar">
       <div class="crumb-line" aria-hidden="true"></div>
       <nav aria-label="Breadcrumb" class="crumb-nav">
@@ -42,8 +43,13 @@ const href = (id: string) => `${baseUrl}/guide/${id}`;
       <div class="page-title-rule mx-auto" aria-hidden="true"><span></span></div>
     </header>
 
-    <div class="guide-body">
-      {Infographic ? <Infographic /> : <pre class="guide-text font-source-art custom-scrollbar" set:html={html} />}
+    <div class={page.toc ? 'ig-with-toc' : undefined}>
+      <div class={page.toc ? 'ig-layout' : undefined}>
+        <div class="guide-body">
+          {Infographic ? <Infographic /> : <pre class="guide-text font-source-art custom-scrollbar" set:html={html} />}
+        </div>
+        {page.toc && <Toc entries={page.toc} />}
+      </div>
     </div>
 
     <nav class="pager" aria-label="Previous and next page">

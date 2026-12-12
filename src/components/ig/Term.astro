@@ -1,0 +1,20 @@
+---
+/* A Dark Cloud game term in running text: gold, with the term's own icon where it has one.
+   <Term name="Atla" />, or <Term name="Toan">Toan's</Term> to change the wording. */
+import { Crown, Flame, Globe, Orbit, User } from '@lucide/astro';
+
+const icons: Record<string, any> = {
+  Toan: User,
+  Atla: Orbit,
+  'Dark Genie': Flame,
+  'Spirit King': Crown,
+  'Western Continent': Globe,
+};
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const Icon = icons[name];
+---
+
+<span class="ig-term">{Icon && <Icon aria-hidden="true" />}<slot>{name}</slot></span>
