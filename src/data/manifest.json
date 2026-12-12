@@ -17,6 +17,7 @@
       "title": "Dark Cloud Concepts",
       "group": "Controls & Gameplay",
       "file": "concepts.astro",
+      "lead": { "icon": "gamepad", "text": "The authors compare Dark Cloud with many games, mostly the Final Fantasy series and Zelda." },
       "toc": [
         { "id": "toc-dungeons", "title": "Dungeons", "icon": "castle" },
         { "id": "toc-atla", "title": "Atla", "icon": "orbit" },

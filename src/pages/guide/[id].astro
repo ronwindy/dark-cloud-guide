@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import project from '../../../project.config.json';
-import { getPages, readPageFile, renderText, getNeighbours, isTracked } from '../../lib/guideData';
-import { Check, ChevronLeft, ChevronRight, Moon, Sparkle } from '@lucide/astro';
+import { getPages, readPageFile, renderText, getNeighbours, getSectionLabel, isTracked } from '../../lib/guideData';
+import { Check, ChevronLeft, ChevronRight, Gamepad2, Moon, Sparkle } from '@lucide/astro';
 import Toc from '../../components/ig/Toc.astro';
 import '../../styles/infographic.css';
 
@@ -18,6 +18,12 @@ const infographics = import.meta.glob<{ default: any }>('../../data/pages/*.astr
 const Infographic = page.file.endsWith('.astro') ? infographics[`../../data/pages/${page.file}`].default : null;
 const html = Infographic ? '' : renderText(readPageFile(page.file));
 const href = (id: string) => `${baseUrl}/guide/${id}`;
+const sectionLabel = getSectionLabel(page);
+/* Icons usable in a page's manifest `lead`. */
+const leadIcons = { 'gamepad': Gamepad2 };
+const LeadIcon = page.lead ? leadIcons[page.lead.icon as keyof typeof leadIcons] : null;
+/* Four-point sparkle, shared by the banner's sparkles. */
+const sparkle = 'M7 0C7.4 4.5 9.5 6.6 14 7C9.5 7.4 7.4 9.5 7 14C6.6 9.5 4.5 7.4 0 7C4.5 6.6 6.6 4.5 7 0Z';
 ---
 
 <BaseLayout
@@ -38,9 +44,27 @@ const href = (id: string) => `${baseUrl}/guide/${id}`;
       <div class="crumb-line crumb-line-low" aria-hidden="true"></div>
     </div>
 
-    <header class="text-center">
+    <header class="page-banner">
+      <span class="page-banner__stars" aria-hidden="true"></span>
+      {['tl', 'tr', 'bl', 'br'].map((at) => (
+        <svg class={`page-banner__corner page-banner__corner--${at}`} viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M2 42V14C2 7 7 2 14 2H42" />
+          <path d="M8 30V16C8 11 11 8 16 8H30" opacity=".55" />
+          <circle cx="14" cy="14" r="2.4" />
+        </svg>
+      ))}
+      {[1, 2, 3, 4].map((n) => (
+        <svg class={`page-banner__spark page-banner__spark--${n}`} viewBox="0 0 14 14" aria-hidden="true"><path d={sparkle} /></svg>
+      ))}
+      <p class="page-banner__eyebrow">{sectionLabel}</p>
       <h1 class="page-title" data-title={page.title}>{page.title}</h1>
-      <div class="page-title-rule mx-auto" aria-hidden="true"><span></span></div>
+      <div class="page-title-rule" aria-hidden="true"><span></span></div>
+      {page.lead && (
+        <p class="page-banner__lead">
+          {LeadIcon && <LeadIcon aria-hidden="true" />}
+          {page.lead.text}
+        </p>
+      )}
     </header>
 
     <div class={page.toc ? 'ig-with-toc' : undefined}>

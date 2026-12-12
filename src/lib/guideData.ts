@@ -8,6 +8,8 @@ export interface PageEntry {
   file: string;
   /** Section anchors of a converted page with 4+ sections. */
   toc?: TocEntry[];
+  /** One-line introduction shown in the page banner. */
+  lead?: { text: string; icon?: string };
 }
 
 export interface TocEntry {
@@ -56,6 +58,12 @@ export function getToc(): TocGroup[] {
     g.entries.push(page);
   }
   return groups;
+}
+
+/** Banner label: the guide's own section number (sidebar position; Prologue has none) and group. */
+export function getSectionLabel(page: PageEntry): string {
+  const at = getToc().findIndex((g) => g.entries.some((e) => e.id === page.id));
+  return at > 0 ? `Section ${String(at).padStart(2, '0')} · ${page.group}` : page.group;
 }
 
 export function getNeighbours(id: string): { prev?: PageEntry; next?: PageEntry } {

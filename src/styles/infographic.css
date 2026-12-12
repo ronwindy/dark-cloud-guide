@@ -220,8 +220,6 @@ a.ig-chip:hover { border-color: #e6c872; }
 }
 
 /* Small line above the body naming the guide section (the original boxed banner). */
-.ig-eyebrow { margin: 0; text-align: center; }
-
 /* Controller button badge (PadButton.astro). */
 .ig-pad {
   flex: none;
@@ -305,10 +303,6 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-section > p { color: #d9d4ee; }
 
 .ig-h2-icon { flex: none; width: 1.75rem; height: 1.75rem; color: #e6c872; }
-
-/* Lead line under the eyebrow. */
-.ig .ig-intro { max-width: 40rem; margin: 0 auto; text-align: center; color: #bdb6dc; }
-.ig-intro svg { display: inline-block; width: 1.15rem; height: 1.15rem; margin-right: 0.3rem; vertical-align: -0.2em; color: #e6c872; }
 
 /* Game term (Term.astro) and other marked words: icon then text. */
 .ig .ig-term { font-weight: 500; white-space: nowrap; color: #f6e7b4; }
