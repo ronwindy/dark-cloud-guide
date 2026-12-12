@@ -69,7 +69,16 @@
       "id": "story",
       "title": "The Dark Story",
       "group": "Dark Story",
-      "file": "story.txt"
+      "file": "story.astro",
+      "lead": { "icon": "book", "text": "The story in the authors’ own words, with absolutely no embellishments. Honest." },
+      "toc": [
+        { "id": "toc-the-world", "title": "The World", "icon": "globe" },
+        { "id": "toc-400-years-ago", "title": "400 Years Ago", "icon": "hourglass" },
+        { "id": "toc-the-harvest-festival", "title": "The Harvest Festival", "icon": "wheat" },
+        { "id": "toc-the-dark-shrine", "title": "The Dark Shrine", "icon": "amphora" },
+        { "id": "toc-the-night-of-destruction", "title": "The Night of Destruction", "icon": "zap" },
+        { "id": "toc-the-spirit-king", "title": "The Spirit King", "icon": "crown" }
+      ]
     },
     {
       "id": "characters",

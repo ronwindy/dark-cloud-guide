@@ -1,7 +1,7 @@
 ---
 /* A Dark Cloud game term in running text: gold, with the term's own icon where it has one.
    <Term name="Atla" />, or <Term name="Toan">Toan's</Term> to change the wording. */
-import { Crown, Flame, Gem, Globe, House, Orbit, User, Worm, Wrench } from '@lucide/astro';
+import { Crown, Flag, Flame, Gem, Globe, Heart, House, Landmark, Orbit, User, Worm, Wrench } from '@lucide/astro';
 
 const icons: Record<string, any> = {
   Toan: User,
@@ -17,6 +17,9 @@ const icons: Record<string, any> = {
   'Repair Powder': Wrench,
   Norune: House,
   Prickly: Worm,
+  Paige: Heart,
+  'Colonel Flag': Flag,
+  'Dark Shrine': Landmark,
 };
 interface Props {
   name: string;

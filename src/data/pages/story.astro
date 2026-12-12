@@ -1,0 +1,152 @@
+---
+import {
+  Amphora, Backpack, Bridge, Castle, Cat, Crown, Ellipsis, Fence, Flame, Globe, Heart, Hourglass, House, Landmark,
+  MessageCircleQuestionMark, Moon, Repeat, Shield, Sunrise, TreePine, User, Users, UsersRound, WandSparkles,
+  WavesHorizontal, Wheat, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import Timeline from '../../components/ig/Timeline.astro';
+import Beat from '../../components/ig/Beat.astro';
+
+const contents = [
+  { icon: Users, label: 'Fellow cronies' },
+  { icon: TreePine, label: 'Trees' },
+  { icon: Bridge, label: 'Bridges' },
+  { icon: Cat, label: 'Cats' },
+  { icon: Fence, label: 'Fences' },
+  { icon: User, label: 'People' },
+  { icon: WavesHorizontal, label: 'Rivers' },
+  { icon: Ellipsis, label: 'The works' },
+];
+---
+
+<div class="ig">
+  <Section title="The World" id="toc-the-world" icon={Globe}>
+    <div class="ig-panel ig-story-art">
+      <svg viewBox="0 0 170 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="ig-story-moon1" cx=".38" cy=".34" r=".8">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset=".55" stop-color="#f6e7b4" />
+            <stop offset="1" stop-color="#96742c" />
+          </radialGradient>
+          <radialGradient id="ig-story-moon2" cx=".38" cy=".34" r=".8">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset=".55" stop-color="#cdc3f0" />
+            <stop offset="1" stop-color="#5338a0" />
+          </radialGradient>
+        </defs>
+        <circle cx="66" cy="62" r="50" fill="#e6c872" opacity=".12" />
+        <circle cx="66" cy="62" r="38" fill="url(#ig-story-moon1)" />
+        <circle cx="132" cy="34" r="30" fill="#8b6fd8" opacity=".18" />
+        <circle cx="132" cy="34" r="20" fill="url(#ig-story-moon2)" />
+        <g fill="#f6e7b4">
+          <path d="M145 82c.4 5 2 6.600 7 7-5 .4-6.600 2-7 7-.4-5-2-6.600-7-7 5-.4 6.600-2 7-7z" />
+          <circle cx="14" cy="22" r="1.800" />
+          <circle cx="96" cy="10" r="1.300" />
+          <circle cx="120" cy="108" r="1.500" />
+          <circle cx="24" cy="104" r="1.200" />
+        </g>
+      </svg>
+      <div>
+        <p>The story takes place on an <strong>unspecified world</strong>, much different from ours, that’s for sure.</p>
+        <ul class="ig-chips">
+          <li class="ig-chip"><Moon aria-hidden="true" />Two moons</li>
+          <li class="ig-chip"><WandSparkles aria-hidden="true" />Magical creatures from fairy tales</li>
+        </ul>
+        <p>It resembles a plot clipped out of Aladdin, but the world of Dark Cloud is much more than turban attire and oversized flying dogs.</p>
+      </div>
+    </div>
+    <Callout title="About the translation">
+      The authors won’t blame the translators for trying, but they did a poor job on the story.
+    </Callout>
+  </Section>
+
+  <Section title="400 Years Ago" id="toc-400-years-ago" icon={Hourglass}>
+    <Timeline>
+      <Beat icon={Flame} title="A kingdom in ashes">A king could not bear to watch his kingdom burn. His anguish was great enough to bring forth a dark power that can grant one’s wish.</Beat>
+      <Beat icon={Shield} title="The wish">He wished for the <strong>safety of his kingdom</strong>, and that is what he got. The king breathed a sigh of relief and started to kick back upon a fortunate victory.</Beat>
+      <Beat icon={Repeat} title="Flames again">With the retentive memory of his easy-earned victory, it was only a matter of time before his kingdom was once again engulfed in flames.</Beat>
+    </Timeline>
+    <Callout kind="tip" title="The lesson">
+      Selfish and greedy desire comes with consequences. It is foreshadowing, too: 400 years later someone is going to stumble across the urn in which the <Term name="Dark Genie" /> is concealed, and release it to bring forth his most lustrous desires.
+    </Callout>
+  </Section>
+
+  <Section title="The Harvest Festival" id="toc-the-harvest-festival" icon={Wheat}>
+    <div class="ig-grid ig-grid--wide">
+      <div class="ig-panel ig-card">
+        <div class="ig-card-head"><span class="ig-badge"><House aria-hidden="true" /></span><h3 class="ig-label">The present, Norune</h3></div>
+        <p>In the rural village of <Term name="Norune" />, the villagers gather to celebrate the Harvest Festival: a time of rejoicing (and other cheesy stuff), to thank the gods for another successful year of copious crops.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <div class="ig-card-head"><span class="ig-badge"><User aria-hidden="true" /></span><h3 class="ig-label">Your companion</h3></div>
+        <p>It is here that all the troubles begin, where it all starts. You are introduced to <Term name="Toan" />, a young audacious boy who wears spandex.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="The Dark Shrine" id="toc-the-dark-shrine" icon={Amphora}>
+    <Timeline>
+      <Beat icon={Landmark} title="Elsewhere">In a secluded area where the <Term name="Dark Shrine" /> bears its ominous shadows, the air is warm but sullen and creepy, nothing like the mirth of Norune Village.</Beat>
+      <Beat icon={Users} title="The ritual">An army of what seem to be armored mages pray and perform rituals for the figure at the foot of an urn: <Term name="Colonel Flag" />, the most ridiculous name a video game character has ever been given. They have gathered to resurrect a dark god, the <Term name="Dark Genie" /> (that shows how talented Level 5 is with names).</Beat>
+      <Beat icon={Amphora} title="The seal breaks">After what seems to be hours, the seal on the urn begins to wear off and the evil being slowly emerges, as if in a trance. Moments later, the plump genie overshadows the entire room.</Beat>
+      <Beat icon={Crown} title="A new master">In trepidation, the Colonel plucks up enough courage to squeak a few words that can mean the total destruction of the world. The <Term name="Dark Genie" /> recognizes him as its master and, in the blink of an eye, devours an unfortunate priest. 400 years in a bottle works up a voracious appetite, no? :)</Beat>
+    </Timeline>
+  </Section>
+
+  <Section title="The Night of Destruction" id="toc-the-night-of-destruction" icon={Zap}>
+    <Timeline>
+      <Beat icon={UsersRound} title="Meanwhile, in Norune"><Term name="Toan" /> searches for <Term name="Paige" /> in a village teeming with dancers and jostling people.</Beat>
+      <Beat icon={Moon} title="Total darkness">The shadow of the incoming <Term name="Dark Genie" /> covers the night sky and fills the land with complete darkness until... <strong>BOOM!</strong></Beat>
+      <Beat icon={Flame} title="A ballet of destruction">The village suddenly leaps up in flames as the Genie twirls and spins around, pitching destructive bolts. Everything is in chaos: people screaming for their lives, chickens clucking and trying to find their pens.</Beat>
+      <Beat icon={Heart} title="The dive"><Term name="Toan" /> makes a heroic dive to save <Term name="Paige" /> from an early death, but to no avail. Everything dies out.</Beat>
+    </Timeline>
+  </Section>
+
+  <Section title="The Spirit King" id="toc-the-spirit-king" icon={Crown}>
+    <Timeline>
+      <Beat icon={Sunrise} title="Awakening"><Term name="Toan" /> wakes to find himself in a strange place, with an elderly man standing before him: the almighty <Term name="Spirit King" />. He has saved Toan’s hide and recognized his heroic actions to save his loved ones.</Beat>
+      <Beat icon={MessageCircleQuestionMark} title="“Why me? Why am I the only survivor?”">Surprise! You’re not. You’re not that special.</Beat>
+    </Timeline>
+    <div class="ig-panel ig-story-art">
+      <svg viewBox="0 0 150 150" aria-hidden="true">
+        <defs>
+          <radialGradient id="ig-story-orb" cx=".38" cy=".34" r=".75">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset=".3" stop-color="#cdc3f0" />
+            <stop offset=".7" stop-color="#6d4fc2" />
+            <stop offset="1" stop-color="#1b1145" />
+          </radialGradient>
+        </defs>
+        <circle cx="75" cy="75" r="68" fill="#6d4fc2" opacity=".18" />
+        <circle cx="75" cy="75" r="50" fill="url(#ig-story-orb)" stroke="#e6c872" stroke-width="1.5" />
+        <ellipse cx="75" cy="75" rx="70" ry="20" fill="none" stroke="#e6c872" stroke-opacity=".65" transform="rotate(-22 75 75)" />
+      </svg>
+      <div>
+        <p>The <Term name="Spirit King" /> made last-minute efforts to save the village and other parts of the world, encapsulating them in balls (that resemble dragonballs) called <Term name="Atla" />.</p>
+        <h3 class="ig-label"><Backpack aria-hidden="true" />Encased in the balls</h3>
+        <ul class="ig-chips">
+          {contents.map(({ icon: Icon, label }) => <li class="ig-chip"><Icon aria-hidden="true" />{label}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="ig-label">Your assignment</p>
+    <ol class="ig-steps">
+      <li class="ig-panel">
+        <h3><Crown aria-hidden="true" />Take the power</h3>
+        <p>The <Term name="Spirit King" /> bestows on you the power to rehabilitate your world.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Castle aria-hidden="true" />Seek the Atla</h3>
+        <p>Venture to different dungeons and seek out the <Term name="Atla" />.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><House aria-hidden="true" />Restore the homeland</h3>
+        <p>It’s no picnic in the park: you’ll meet much stiff resistance. Only by showing true gallantry can you survive and restore <Term name="Toan">Toan’s</Term> homeland to its pristine state.</p>
+      </li>
+    </ol>
+  </Section>
+</div>

@@ -1,0 +1,17 @@
+---
+/* One beat of a Timeline: an icon moon on the spine beside its panel. */
+interface Props {
+  /** A Lucide icon component. */
+  icon: any;
+  title: string;
+}
+const { icon: Icon, title } = Astro.props;
+---
+
+<li>
+  <span class="ig-timeline-node" aria-hidden="true"><Icon /></span>
+  <div class="ig-panel ig-card">
+    <h3 class="ig-label">{title}</h3>
+    <p><slot /></p>
+  </div>
+</li>
