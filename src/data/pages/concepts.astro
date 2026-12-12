@@ -1,9 +1,5 @@
 ---
-import {
-  Backpack, Bridge, Castle, CircleExclamationPoint, Clock, Compass, Ellipsis, Eye,
-  Fence, Footprints, Gem, Gift, Hammer, Heart, House, MapPin, Menu, MessageCircle, Moon, Orbit, Repeat,
-  Road, Search, Settings, Sun, Sunrise, ToggleRight, TreePine, Undo2, Users, WavesHorizontal, Zap,
-} from '@lucide/astro';
+import { Backpack, Bridge, Castle, CircleExclamationPoint, Compass, Ellipsis, Eye, Fence, Footprints, Gem, Gift, Heart, House, MapPin, Menu, MessageCircle, Moon, Orbit, Repeat, Road, Search, Settings, Sun, Sunrise, ToggleRight, TreePine, Undo2, Users, WavesHorizontal, Zap } from '@lucide/astro';
 import Section from '../../components/ig/Section.astro';
 import Term from '../../components/ig/Term.astro';
 import Callout from '../../components/ig/Callout.astro';
@@ -32,7 +28,7 @@ const phases = [
 ---
 
 <div class="ig">
-  <Section title="Dungeons" id="toc-dungeons" icon={Castle}>
+  <Section title="Dungeons" id="toc-dungeons" emblem="dungeon">
     <div class="ig-grid ig-grid--wide">
       <div class="ig-panel ig-card">
         <h3 class="ig-label"><Repeat aria-hidden="true" />Without dungeons</h3>
@@ -49,7 +45,7 @@ const phases = [
     </div>
   </Section>
 
-  <Section title="Atla" id="toc-atla" icon={Orbit}>
+  <Section title="Atla" id="toc-atla" emblem="atla">
     <div class="ig-panel ig-concepts-atla">
       <svg viewBox="0 0 150 150" aria-hidden="true">
         <defs>
@@ -79,7 +75,7 @@ const phases = [
     </Callout>
   </Section>
 
-  <Section title={'The ("!") Alert'} id="toc-the-alert" icon={CircleExclamationPoint}>
+  <Section title={'The ("!") Alert'} id="toc-the-alert" emblem="alert">
     <div class="ig-panel ig-card">
       <div class="ig-concepts-alert">
         <span class="ig-concepts-bang" aria-hidden="true">!</span>
@@ -104,7 +100,7 @@ const phases = [
     </div>
   </Section>
 
-  <Section title="Allies" id="toc-allies" icon={Users}>
+  <Section title="Allies" id="toc-allies" emblem="allies">
     <div class="ig-grid ig-grid--wide">
       <div class="ig-panel ig-card">
         <p>You will make new friends and have them join your party, but only <strong>one character</strong> may appear on the screen at once. You can switch characters in and out of action.</p>
@@ -118,7 +114,7 @@ const phases = [
     </div>
   </Section>
 
-  <Section title="Time" id="toc-time" icon={Clock}>
+  <Section title="Time" id="toc-time" emblem="time">
     <div class="ig-panel ig-card">
       <p>Arguably the same feature as in Zelda: Majora's Mask, where it was borrowed from. The world <strong>gradually changes</strong> with the time of day. Lounge around and time flies by; before you know it, it may be nightfall.</p>
       <ul class="ig-concepts-phases">
@@ -131,7 +127,7 @@ const phases = [
     </Callout>
   </Section>
 
-  <Section title="Person Left Arrow" id="toc-person-left-arrow" icon={MessageCircle}>
+  <Section title="Person Left Arrow" id="toc-person-left-arrow" emblem="talk">
     <p>Another concept also present in Zelda: MM, a game rather akin to Dark Cloud.</p>
     <div class="ig-grid">
       <div class="ig-panel ig-card ig-concepts-stage">
@@ -152,7 +148,7 @@ const phases = [
     </Callout>
   </Section>
 
-  <Section title="Georama Mode" id="toc-georama-mode" icon={Hammer}>
+  <Section title="Georama Mode" id="toc-georama-mode" emblem="georama">
     <p>Pretty simple, with in-game tutorials if you really need help. The only thing to work out is how to place the houses and so on so everyone is happy.</p>
     <ol class="ig-steps">
       <li class="ig-panel">

@@ -4,6 +4,7 @@ import project from '../../../project.config.json';
 import { getPages, readPageFile, renderText, getNeighbours, getSectionLabel, isTracked } from '../../lib/guideData';
 import { BookOpen, Check, ChevronLeft, ChevronRight, Fish, Gamepad2, Moon, Sparkle, Swords } from '@lucide/astro';
 import Toc from '../../components/ig/Toc.astro';
+import { emblemDefs } from '../../components/ig/emblems';
 import '../../styles/infographic.css';
 
 export function getStaticPaths() {
@@ -70,6 +71,7 @@ const sparkle = 'M7 0C7.4 4.5 9.5 6.6 14 7C9.5 7.4 7.4 9.5 7 14C6.6 9.5 4.5 7.4 
     <div class={page.toc ? 'ig-with-toc' : undefined}>
       <div class={page.toc ? 'ig-layout' : undefined}>
         <div class="guide-body">
+          {Infographic && <svg width="0" height="0" style="position:absolute" aria-hidden="true" set:html={emblemDefs} />}
           {Infographic ? <Infographic /> : <pre class="guide-text font-source-art custom-scrollbar" set:html={html} />}
         </div>
         {page.toc && <Toc entries={page.toc} />}

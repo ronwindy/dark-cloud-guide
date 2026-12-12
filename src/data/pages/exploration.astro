@@ -1,8 +1,5 @@
 ---
-import {
-  Droplet, Droplets, Ellipsis, Eye, FlaskRound, Footprints, Gem, Heart, KeyRound, Map as MapIcon,
-  MessageCircle, Puzzle, Search, Skull, TriangleAlert, Users, WavesHorizontal,
-} from '@lucide/astro';
+import { Droplet, Droplets, Ellipsis, Eye, FlaskRound, Footprints, Gem, Heart, Map as MapIcon, MessageCircle, Puzzle, Search, Skull, TriangleAlert, Users, WavesHorizontal } from '@lucide/astro';
 import Section from '../../components/ig/Section.astro';
 import Term from '../../components/ig/Term.astro';
 import Callout from '../../components/ig/Callout.astro';
@@ -55,7 +52,7 @@ const glyphs = {
 ---
 
 <div class="ig">
-  <Section title="Chests" id="toc-chests" icon={ChestIcon}>
+  <Section title="Chests" id="toc-chests" emblem="chest">
     <div class="ig-panel ig-exploration-chest">
       <svg viewBox="0 0 150 130" aria-hidden="true">
         <ellipse cx="75" cy="112" rx="62" ry="10" fill="#6d4fc2" opacity=".3" />
@@ -82,7 +79,7 @@ const glyphs = {
     </Callout>
   </Section>
 
-  <Section title="Keys" id="toc-keys" icon={KeyRound}>
+  <Section title="Keys" id="toc-keys" emblem="key">
     <p>Most doors in town are unlocked, but some require special keys to open them. Where do you find these keys?</p>
     <ul class="ig-exploration-sources">
       {keySources.map(({ icon: Icon, title, text }) => (
@@ -98,7 +95,7 @@ const glyphs = {
     </Callout>
   </Section>
 
-  <Section title="Water" id="toc-water" icon={Droplet}>
+  <Section title="Water" id="toc-water" emblem="water">
     <div class="ig-panel ig-card">
       <p>Believe it or not, this is the first game the authors have seen that requires <Term name="Toan" /> and co. to keep their bodies properly hydrated.</p>
       <h3 class="ig-label"><Droplets aria-hidden="true" />Water replenishes</h3>
@@ -128,7 +125,7 @@ const glyphs = {
     </Callout>
   </Section>
 
-  <Section title="Map" id="toc-map" icon={MapIcon}>
+  <Section title="Map" id="toc-map" emblem="map">
     <p>The map, like any map, lays out the current area for you.</p>
     <div class="ig-exploration-facts">
       <div class="ig-panel ig-card">

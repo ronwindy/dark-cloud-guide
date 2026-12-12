@@ -1,9 +1,6 @@
 ---
 import Section from '../../components/ig/Section.astro';
-import {
-  BookOpen, ChartColumn, Crown, House, Map, ScrollText, ShoppingBag, Skull, Sparkles, Sword, UserCheck,
-  Gift, ListOrdered, Megaphone,
-} from '@lucide/astro';
+import { BookOpen, ChartColumn, Crown, House, Map, ScrollText, ShoppingBag, Skull, Sparkles, Sword, UserCheck } from '@lucide/astro';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -53,7 +50,7 @@ const contents: { title: string; pages: [string, string][] }[] = [
     </div>
   </div>
 
-  <Section title="What's Inside" icon={Gift}>
+  <Section title="What's Inside" emblem="gift">
     <p class="ig-welcome-intro">
       Version 2.0 of Adrenaline's and Azaroth's Dark Cloud Walkthrough and Strategy Guide. This complete
       FAQ/walkthrough explicitly includes:
@@ -68,7 +65,7 @@ const contents: { title: string; pages: [string, string][] }[] = [
     </ul>
   </Section>
 
-  <Section title="Table of Contents" icon={ListOrdered}>
+  <Section title="Table of Contents" emblem="contents">
     <ol class="ig-welcome-toc">
       {contents.map((section, i) => (
         <li class="ig-panel">
@@ -81,7 +78,7 @@ const contents: { title: string; pages: [string, string][] }[] = [
     </ol>
   </Section>
 
-  <Section title="What's New" icon={Megaphone}>
+  <Section title="What's New" emblem="news">
     <div class="ig-panel ig-welcome-new">
       <p class="ig-welcome-version"><strong>Version 2.0</strong><span class="ig-label">August 14, 2002</span></p>
       <ul class="ig-list">
