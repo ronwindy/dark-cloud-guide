@@ -1,7 +1,8 @@
 ---
 /* "On this page": a sticky right sidebar (a list above the body on narrow pages) that highlights
    the section being read. Entries come from the page's `toc` in manifest.json. */
-import { CircleExclamationPoint, Clock, Castle, Hammer, MessageCircle, Orbit, Users } from '@lucide/astro';
+import { CircleExclamationPoint, Clock, Castle, Droplet, Hammer, KeyRound, Map as MapIcon, MessageCircle, Orbit, Users } from '@lucide/astro';
+import ChestIcon from './ChestIcon.astro';
 import type { TocEntry } from '../../lib/guideData';
 
 const icons: Record<string, any> = {
@@ -12,6 +13,10 @@ const icons: Record<string, any> = {
   clock: Clock,
   'message-circle': MessageCircle,
   hammer: Hammer,
+  chest: ChestIcon,
+  key: KeyRound,
+  droplet: Droplet,
+  map: MapIcon,
 };
 interface Props {
   entries: TocEntry[];

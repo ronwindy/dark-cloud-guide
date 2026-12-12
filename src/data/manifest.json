@@ -32,7 +32,14 @@
       "id": "exploration",
       "title": "Exploration Mode",
       "group": "Controls & Gameplay",
-      "file": "exploration.txt"
+      "file": "exploration.astro",
+      "lead": { "icon": "gamepad", "text": "Chests, keys, water and the map: what to watch while you explore." },
+      "toc": [
+        { "id": "toc-chests", "title": "Chests", "icon": "chest" },
+        { "id": "toc-keys", "title": "Keys", "icon": "key" },
+        { "id": "toc-water", "title": "Water", "icon": "droplet" },
+        { "id": "toc-map", "title": "Map", "icon": "map" }
+      ]
     },
     {
       "id": "battle",

@@ -1,0 +1,194 @@
+---
+import {
+  Droplet, Droplets, Ellipsis, Eye, FlaskRound, Footprints, Gem, Heart, KeyRound, Map as MapIcon,
+  MessageCircle, Puzzle, Search, Skull, TriangleAlert, Users, WavesHorizontal,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import PadButton from '../../components/ig/PadButton.astro';
+import ChestIcon from '../../components/ig/ChestIcon.astro';
+
+const keySources = [
+  { icon: Skull, title: 'Monsters', text: 'Usually drop keys when you defeat them.' },
+  { icon: MessageCircle, title: 'Locals', text: 'Friendly conversations sometimes get you a key.' },
+  { icon: ChestIcon, title: 'Chests', text: 'Keys can also be found inside.' },
+];
+
+/* Map symbols, drawn around (0,0) so the floor drawing and the legend share them. */
+const GREEN = '#4fdc8a';
+const YELLOW = '#f5d547';
+const at = (x: number, y: number, shape: string, scale = 1) => `<g transform="translate(${x} ${y}) scale(${scale})">${shape}</g>`;
+const dot = (fill: string, r = 6) => `<circle r="${r}" fill="${fill}" stroke="#0b0919" stroke-width="1.5"/>`;
+const square = (fill: string) => `<rect x="-8" y="-8" width="16" height="16" fill="${fill}" stroke="#0b0919" stroke-width="1.5"/>`;
+const ring = (stroke: string, r = 8) => `<circle r="${r}" fill="none" stroke="${stroke}" stroke-width="3"/>`;
+const arrow = '<path d="M0-11 9 9 0 4-9 9Z" fill="#ff7fc4" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>';
+const secret = '<text y="8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="23" fill="#ff7fc4">?</text>';
+const atla = dot(GREEN);
+const monster = dot('#ff5d5d');
+const chest = dot(YELLOW);
+const water = ring('#4f8dff');
+const mystery = ring('#d9d4ee', 6);
+
+const floor = [
+  '<rect width="640" height="400" rx="10" fill="#0b0919"/>',
+  '<path fill="#2d1f5e" stroke="#8b6fd8" stroke-width="2" d="M30 250h130v-60h40v-40h-20V40h170v110h-90v40h60v30h70v-60h-20V60h90v100h-30v60h-30v40h-120v-10h-40v-30h-10v30h-30v90H30z"/>',
+  '<path d="M462 30h150v340H302v-72h120v-38h40z" fill="#15102e" stroke="#b1a2e6" stroke-opacity=".5" stroke-width="2" stroke-dasharray="7 7"/>',
+  '<text x="520" y="315" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="14" letter-spacing="3" fill="#b1a2e6">VOID</text>',
+  at(60, 315, square(GREEN)), at(105, 300, arrow, 1.2), at(75, 270, water),
+  at(215, 65, atla), at(325, 115, atla), at(240, 120, monster), at(285, 70, monster), at(405, 135, monster),
+  at(180, 215, chest), at(330, 240, chest), at(270, 235, mystery), at(215, 170, mystery),
+  at(410, 85, square(YELLOW)), at(385, 232, secret),
+].join('');
+
+const glyphs = {
+  arrow: at(0, 0, arrow, 0.9),
+  atla: dot(GREEN, 7),
+  entrance: square(GREEN),
+  exit: square(YELLOW),
+  monster: dot('#ff5d5d', 7),
+  chest: dot(YELLOW, 7),
+  water,
+  mystery: ring('#d9d4ee', 5),
+  secret,
+};
+---
+
+<div class="ig">
+  <Section title="Chests" id="toc-chests" icon={ChestIcon}>
+    <div class="ig-panel ig-exploration-chest">
+      <svg viewBox="0 0 150 130" aria-hidden="true">
+        <ellipse cx="75" cy="112" rx="62" ry="10" fill="#6d4fc2" opacity=".3" />
+        <path d="M22 58V46c0-16 12-28 28-28h50c16 0 28 12 28 28v12z" fill="#3a2776" stroke="#e6c872" stroke-width="2" />
+        <path d="M22 58h106v50H22z" fill="#241862" stroke="#e6c872" stroke-width="2" />
+        <path d="M44 19v89M106 19v89" stroke="#e6c872" stroke-opacity=".55" stroke-width="5" />
+        <rect x="64" y="50" width="22" height="24" rx="4" fill="#e6c872" />
+        <circle cx="75" cy="60" r="3.5" fill="#241862" />
+        <path d="M75 61v7" stroke="#241862" stroke-width="3" />
+        <path d="M132 14c.4 6 2.5 8 8.500 8.500-6 .5-8 2.500-8.500 8.500-.5-6-2.500-8-8.500-8.500 6-.5 8-2.500 8.500-8.500z" fill="#f6e7b4" />
+      </svg>
+      <div>
+        <p>Chests can be found in various places and may appear at random. Most can be seen on the casual screen.</p>
+        <ol class="ig-flow">
+          <li><span class="ig-chip"><Search aria-hidden="true" />Find a chest</span></li>
+          <li><span class="ig-chip"><Footprints aria-hidden="true" />Walk up to it</span></li>
+          <li class="ig-press">Press <PadButton button="cross" /><span class="sr-only">Cross (X)</span></li>
+          <li><span class="ig-chip"><ChestIcon aria-hidden="true" />Open it</span></li>
+        </ol>
+      </div>
+    </div>
+    <Callout title="Trick chests">
+      Some chests contain harmful traps, a bit like Vagrant Story's trap floor panels. It is not possible to watch out for them until you are caught in one.
+    </Callout>
+  </Section>
+
+  <Section title="Keys" id="toc-keys" icon={KeyRound}>
+    <p>Most doors in town are unlocked, but some require special keys to open them. Where do you find these keys?</p>
+    <ul class="ig-exploration-sources">
+      {keySources.map(({ icon: Icon, title, text }) => (
+        <li class="ig-panel ig-card">
+          <span class="ig-exploration-badge"><Icon aria-hidden="true" /></span>
+          <h3 class="ig-label">{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+    <Callout title="Is it locked?">
+      You can usually tell a door is locked when it can't be opened with the X button.
+    </Callout>
+  </Section>
+
+  <Section title="Water" id="toc-water" icon={Droplet}>
+    <div class="ig-panel ig-card">
+      <p>Believe it or not, this is the first game the authors have seen that requires <Term name="Toan" /> and co. to keep their bodies properly hydrated.</p>
+      <h3 class="ig-label"><Droplets aria-hidden="true" />Water replenishes</h3>
+      <ul class="ig-chips">
+        <li class="ig-chip"><Heart aria-hidden="true" />Health</li>
+        <li class="ig-chip"><Droplet aria-hidden="true" />Water meter</li>
+        <li class="ig-chip"><Ellipsis aria-hidden="true" />And more</li>
+      </ul>
+    </div>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><WavesHorizontal aria-hidden="true" />Found a spring?</h3>
+        <ol class="ig-flow">
+          <li><span class="ig-chip"><Droplet aria-hidden="true" />Drink up</span></li>
+          <li><span class="ig-chip"><Users aria-hidden="true" />Call your other party members</span></li>
+          <li><span class="ig-chip"><Heart aria-hidden="true" />They drink their fill too</span></li>
+        </ol>
+        <p>Don't be a water hog!</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><FlaskRound aria-hidden="true" />No spring around?</h3>
+        <p>If there are no springs or water-related things around, just pray that you remembered to bring along an available <strong>water flask</strong>.</p>
+      </div>
+    </div>
+    <Callout title="Dehydration">
+      A dehydrated character's HP gradually decreases and, like a human, he becomes weaker in combat and other actions.
+    </Callout>
+  </Section>
+
+  <Section title="Map" id="toc-map" icon={MapIcon}>
+    <p>The map, like any map, lays out the current area for you.</p>
+    <div class="ig-exploration-facts">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Eye aria-hidden="true" />Exploring</h3>
+        <p>Voids fill in as <Term name="Toan" /> explores and discovers new areas.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Puzzle aria-hidden="true" />Map fragments</h3>
+        <p>Sometimes found in chests. They patch up the holes and disclose other areas of the dungeon, and are added to the displayed map immediately.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Gem aria-hidden="true" />Symbols</h3>
+        <p>Find the <Term name="Magical Crystal" /> on each floor. The location symbols are then displayed on the map instantly.</p>
+      </div>
+    </div>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><MapIcon aria-hidden="true" />Reading the map</h3>
+      <p>The shapes and icons are meaningful if you know how to read the map properly.</p>
+      <figure class="ig-exploration-map">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Example dungeon floor map using every symbol in the legend" set:html={floor} />
+        <figcaption>An illustrative floor drawn for this legend, not one from the game.</figcaption>
+      </figure>
+      <ul class="ig-exploration-legend">
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.arrow} />
+          <div><strong>Pink arrow</strong><span><Term name="Toan">Toan's</Term> current location on the dungeon floor</span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.atla} />
+          <div><strong>Green dots</strong><span>Locations of <Term name="Atla" /></span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.entrance} />
+          <div><strong>Green squares</strong><span>Floor entrances</span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.exit} />
+          <div><strong>Yellow square</strong><span>Floor exits</span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.monster} />
+          <div><strong>Red dots</strong><span>Monsters. When they begin to move, they are coming for you. Beware.</span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.chest} />
+          <div><strong>Yellow dots</strong><span>Chests and objects that can be accessed</span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.water} />
+          <div><strong>Blue circles</strong><span>Water sources where you can quench your thirst</span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.mystery} />
+          <div><strong>Small circles</strong><span>Mystery circles: good or bad status effects</span></div>
+        </li>
+        <li>
+          <svg viewBox="-13 -13 26 26" aria-hidden="true" set:html={glyphs.secret} />
+          <div><strong>Pink "?"</strong><span>Entrances to the secret areas</span></div>
+        </li>
+      </ul>
+    </div>
+  </Section>
+</div>
