@@ -559,7 +559,7 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-battle-zones { border-color: rgba(240, 118, 111, 0.55); }
 
 .ig-battle-duel { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
-.ig-battle-duel svg { display: block; width: 100%; max-width: 40rem; height: auto; margin: 0 auto; }
+.ig-battle-duel img { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 10px; }
 .ig-battle-duel figcaption { text-align: center; font-size: 0.82rem; color: #a39cc6; }
 
 /* ---------- Fishing ---------- */
