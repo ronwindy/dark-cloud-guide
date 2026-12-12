@@ -1,11 +1,12 @@
 # Dark Cloud Chronicle — Project Notes
 
-Re-presents the unofficial _Dark Cloud_ (PS2) strategy guide by AdrenalineSL & Azaroth (v2.0, 14 Aug 2002, via GameFAQs) as a static Astro site on GitHub Pages (`https://ronwindy.github.io/dark-cloud-guide`). The guide's fixed-width ASCII text is shown as written, split into 48 pages.
+Re-presents the unofficial _Dark Cloud_ (PS2) strategy guide by AdrenalineSL & Azaroth (v2.0, 14 Aug 2002, via GameFAQs) as a static Astro site on GitHub Pages (`https://ronwindy.github.io/dark-cloud-guide`). The guide is split into 48 pages; pages are being converted one family at a time from the original fixed-width ASCII text into infographic pages (see the `infographic` skill).
 
 ## Structure
 - `raw-sources/dark_cloud_guide_raw.txt` — the untouched original FAQ, kept for reference only. `raw-sources/art/` — the original, unoptimised logo, favicon and background images. Both are gitignored.
-- `src/data/pages/<id>.txt` — **the content.** Created once from the original by a throwaway splitter; from then on these files are hand-edited freely (no extract/verify pipeline, nothing regenerates them). Only the dashed sub-header that repeated each page's title was dropped; the boxed section banners ("01. C O N T R O L S & G A M E P L A Y" etc.) stay at the top of the first page of each section.
-- `src/data/manifest.json` — page order, titles, sidebar groups. Edit by hand when adding, moving or renaming pages. Each page is `{ id, title, group, file }`. Sidebar groups are consecutive runs of the same `group` name.
+- `src/data/pages/<id>.astro` — a converted infographic page (body only), built from the kit in `src/components/ig/` and styled in `src/styles/infographic.css`. Workflow and rules: `.claude/skills/infographic/SKILL.md`.
+- `src/data/pages/<id>.txt` — **the content** of pages not yet converted. Created once from the original by a throwaway splitter; from then on these files are hand-edited freely (no extract/verify pipeline, nothing regenerates them). Only the dashed sub-header that repeated each page's title was dropped; the boxed section banners ("01. C O N T R O L S & G A M E P L A Y" etc.) stay at the top of the first page of each section.
+- `src/data/manifest.json` — page order, titles, sidebar groups. Edit by hand when adding, moving or renaming pages. Each page is `{ id, title, group, file }` (`file` is `<id>.txt` or `<id>.astro`), plus an optional `toc` array of `{ id, title }` for converted pages with 4+ sections. Sidebar groups are consecutive runs of the same `group` name.
 - `src/lib/guideData.ts` — reads the manifest and page files; `renderText` HTML-escapes the text and hides leading/trailing blank lines.
 - `src/pages/index.astro` (title screen and section tiles; tile list and descriptions are at the top of the file), `src/pages/guide/[id].astro` (every page, built to `guide/<id>.html`), `src/layouts/BaseLayout.astro`, `src/components/{Navigation,SidebarNav,SidebarEntry,MobileNavDrawer}.astro`, `src/styles/global.css`, `tailwind.config.mjs`.
 - `project.config.json` — site URL, base path, titles and descriptions. `astro.config.mjs` reads it. Look and feel: `DESIGN.md`.
@@ -21,8 +22,8 @@ Night-only theme (deep indigo/violet ink, lavender-silver headings, moon-gold or
 - Small/touch screens drop the fixed background (a static, smaller `background-mobile.jpg` fades out behind the top of the page).
 
 ## Rules
-- Stack: Astro + Tailwind + Lucide (same as `radiant-historia-guide`). Monospace is used only for the ASCII text.
-- Pages render as `<pre class="guide-text font-source-art">`; keep that so ASCII maps stay aligned.
+- Stack: Astro + Tailwind + Lucide (same as `radiant-historia-guide`). Monospace is used only for unconverted ASCII pages; converted pages have none.
+- Unconverted (`.txt`) pages render as `<pre class="guide-text font-source-art">`; keep that so ASCII maps stay aligned. Converted pages redraw all ASCII art as HTML/SVG.
 - Links between pages are base-aware (`${baseUrl}/guide/<id>`, base from `project.config.json`); keep that for GitHub Pages.
 - Build: `cmd /c npm run build` (output `dist/`). One-off scripts go in `scratch/` (gitignored).
 - Deploy: push to `main`; `.github/workflows/deploy.yml` builds and publishes to GitHub Pages.
