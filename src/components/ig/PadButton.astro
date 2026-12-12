@@ -1,0 +1,26 @@
+---
+/* Round badge for a controller button: the four PlayStation shapes, Start, the D-pad, or a short
+   text label (L1, R2, L, R...). Decorative: the button's name is written next to it. */
+interface Props {
+  button: string;
+}
+const { button } = Astro.props;
+---
+
+<span class="ig-pad" aria-hidden="true">
+  {button === 'triangle' ? (
+    <svg viewBox="0 0 18 18" fill="none" stroke="#4fd1a5" stroke-width="2" stroke-linejoin="round"><path d="M9 2.5l7 12H2z" /></svg>
+  ) : button === 'circle' ? (
+    <svg viewBox="0 0 18 18" fill="none" stroke="#f0766f" stroke-width="2"><circle cx="9" cy="9" r="6.5" /></svg>
+  ) : button === 'cross' ? (
+    <svg viewBox="0 0 18 18" stroke="#8ab0ff" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14" /></svg>
+  ) : button === 'square' ? (
+    <svg viewBox="0 0 18 18" fill="none" stroke="#e59ad8" stroke-width="2"><rect x="3" y="3" width="12" height="12" /></svg>
+  ) : button === 'start' ? (
+    <svg viewBox="0 0 18 18" fill="currentColor"><path d="M4 3.5l11 5.5-11 5.5z" /></svg>
+  ) : button === 'dpad' ? (
+    <svg viewBox="0 0 18 18" fill="currentColor"><path d="M6.5 1h5v5.5H17v5h-5.5V17h-5v-5.5H1v-5h5.5z" /></svg>
+  ) : (
+    button
+  )}
+</span>

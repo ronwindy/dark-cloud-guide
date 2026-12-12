@@ -218,3 +218,82 @@ a.ig-chip:hover { border-color: #e6c872; }
   font-size: 1.35rem;
   color: #f6e7b4;
 }
+
+/* Small line above the body naming the guide section (the original boxed banner). */
+.ig-eyebrow { margin: 0; text-align: center; }
+
+/* Controller button badge (PadButton.astro). */
+.ig-pad {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(177, 162, 230, 0.45);
+  border-radius: 999px;
+  background: #0b0919;
+  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: #f6e7b4;
+}
+.ig-pad svg { width: 1.1rem; height: 1.1rem; }
+
+/* ---------- Controls ---------- */
+
+/* Wide: cards sit around the controller drawing, joined by leader lines. Positions are percentages
+   of the drawing's 1000 x 700 space. */
+.ig-controls { container-type: inline-size; }
+.ig-controls-stage { position: relative; aspect-ratio: 1000 / 700; margin-top: 2.5rem; }
+.ig-controls-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ig-controls-body { filter: drop-shadow(0 0 18px rgba(139, 111, 216, 0.55)); }
+.ig-controls-text {
+  fill: #f6e7b4;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+.ig-controls-lines { stroke: #e6c872; stroke-opacity: 0.75; stroke-width: 1.5; }
+
+.ig-controls-card {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+}
+.ig-controls-card h3 { margin: 0 0 0.15rem; font-size: 0.68rem; letter-spacing: 0.14em; }
+.ig-controls-card ul { margin: 0; padding: 0; list-style: none; }
+.ig-controls-card li { font-size: 0.9rem; line-height: 1.35; color: #eeeaf8; }
+.ig-controls-card li + li { margin-top: 0.1rem; font-size: 0.82rem; color: #bdb6dc; }
+
+.ig-controls-l2 { left: 0; width: 23.5%; bottom: 88.6%; }
+.ig-controls-l1 { left: 25.5%; width: 23.5%; bottom: 88.6%; }
+.ig-controls-r1 { left: 51%; width: 23.5%; bottom: 88.6%; }
+.ig-controls-r2 { left: 76.5%; width: 23.5%; bottom: 88.6%; }
+.ig-controls-dp { left: 0; width: 21%; top: 32.9%; transform: translateY(-50%); }
+.ig-controls-ls { left: 0; width: 21%; top: 57.1%; transform: translateY(-50%); }
+.ig-controls-tri { right: 0; width: 21%; top: 23.6%; transform: translateY(-50%); }
+.ig-controls-cir { right: 0; width: 21%; top: 37.9%; transform: translateY(-50%); }
+.ig-controls-crs { right: 0; width: 21%; top: 51.4%; transform: translateY(-50%); }
+.ig-controls-sqr { right: 0; width: 21%; top: 65%; transform: translateY(-50%); }
+.ig-controls-st { left: 25.5%; width: 23.5%; top: 84.3%; }
+.ig-controls-rs { left: 51%; width: 23.5%; top: 84.3%; }
+
+/* Narrow: no lines; the controller (cropped to its body) sits above a grid of the same cards. */
+@container (max-width: 50rem) {
+  .ig-controls-stage {
+    aspect-ratio: auto;
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 0.6rem;
+  }
+  .ig-controls-card { position: static; width: auto; transform: none; }
+  .ig-controls-art { grid-column: 1 / -1; overflow: hidden; }
+  .ig-controls-art svg { position: static; display: block; width: 186%; max-width: none; height: auto; margin: -24% 0 -30% -43%; }
+  .ig-controls-lines { display: none; }
+  .ig-controls-body { filter: none; } /* the glow would be cut off by the crop */
+}

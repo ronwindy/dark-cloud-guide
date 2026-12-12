@@ -1,0 +1,100 @@
+---
+import Section from '../../components/ig/Section.astro';
+import PadButton from '../../components/ig/PadButton.astro';
+
+/* In the order of the original list; `at` places the card around the drawing on wide screens. */
+const controls: { at: string; badge: string; name: string; actions: string[] }[] = [
+  { at: 'ls', badge: 'L', name: 'Left Analog Stick', actions: ['Run / Walk', 'Climb ladders', 'Move cursor on the menu screen'] },
+  { at: 'rs', badge: 'R', name: 'Right Analog Stick', actions: ['Adjust camera angle'] },
+  { at: 'tri', badge: 'triangle', name: 'Triangle Button', actions: ['Open Menu', 'Buy / Sell items'] },
+  { at: 'crs', badge: 'cross', name: 'Cross Button', actions: ['Main Action button', 'Confirm selections'] },
+  { at: 'sqr', badge: 'square', name: 'Square Button', actions: ['Use active item', 'Use menu ("!")'] },
+  { at: 'cir', badge: 'circle', name: 'Circle Button', actions: ['Close menus', 'Cancel selections'] },
+  { at: 'l1', badge: 'L1', name: 'L1 Button', actions: ['Select weapons / items / Switch Target'] },
+  { at: 'l2', badge: 'L2', name: 'L2 Button', actions: ['Adjust camera angle'] },
+  { at: 'r1', badge: 'R1', name: 'R1 Button', actions: ['Block attacks'] },
+  { at: 'r2', badge: 'R2', name: 'R2 Button', actions: ['Adjust Camera / First-person view'] },
+  { at: 'st', badge: 'start', name: 'Start Button', actions: ['Confirm selections'] },
+  { at: 'dp', badge: 'dpad', name: 'Direction Buttons', actions: ['Move character / cursor'] },
+];
+---
+
+<div class="ig">
+  <p class="ig-label ig-eyebrow">Section 01 · Controls &amp; Gameplay</p>
+
+  <Section title="Controller Layout">
+    <div class="ig-controls">
+      <div class="ig-controls-stage">
+        <div class="ig-controls-art">
+          {/* Lines and buttons share one 1000 x 700 space with the card positions in infographic.css. */}
+          <svg viewBox="0 0 1000 700" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ig-controls-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3a2776" />
+                <stop offset="1" stop-color="#140f33" />
+              </linearGradient>
+            </defs>
+            <g fill="#1a1736" stroke="#c49e45" stroke-width="1.6">
+              <rect x="325" y="145" width="90" height="28" rx="12" />
+              <rect x="585" y="145" width="90" height="28" rx="12" />
+              <rect x="325" y="176" width="90" height="22" rx="8" />
+              <rect x="585" y="176" width="90" height="22" rx="8" />
+            </g>
+            <path class="ig-controls-body" d="M340 195C390 188 420 213 450 213H550C580 213 610 188 660 195C720 202 748 262 758 358C772 468 752 520 712 515C668 510 640 420 590 400H410C360 420 332 510 288 515C248 520 228 468 242 358C252 262 280 202 340 195Z" fill="url(#ig-controls-body)" stroke="#e6c872" stroke-width="2" />
+            <g fill="#0b0919" stroke="#8f7dd4" stroke-width="1.6">
+              <path d="M353 229h24v24h24v24h-24v24h-24v-24h-24v-24h24z" />
+              <circle cx="635" cy="225" r="19" />
+              <circle cx="675" cy="265" r="19" />
+              <circle cx="635" cy="305" r="19" />
+              <circle cx="595" cy="265" r="19" />
+              <rect x="436" y="256" width="28" height="12" rx="3" />
+              <path d="M538 255l26 7-26 8z" />
+              <circle cx="430" cy="345" r="38" />
+              <circle cx="570" cy="345" r="38" />
+              <circle cx="430" cy="345" r="24" fill="#262245" />
+              <circle cx="570" cy="345" r="24" fill="#262245" />
+            </g>
+            <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M635 215l10 17h-20z" stroke="#4fd1a5" />
+              <circle cx="675" cy="265" r="9" stroke="#f0766f" />
+              <path d="M627 297l16 16M643 297l-16 16" stroke="#8ab0ff" />
+              <rect x="587" y="257" width="16" height="16" stroke="#e59ad8" />
+            </g>
+            <g class="ig-controls-text" text-anchor="middle">
+              <text x="370" y="164">L2</text>
+              <text x="370" y="192">L1</text>
+              <text x="630" y="164">R2</text>
+              <text x="630" y="192">R1</text>
+            </g>
+            <g class="ig-controls-lines">
+              <path d="M200 80V112H350V145" />
+              <path d="M430 80V187H415" />
+              <path d="M570 80V187H585" />
+              <path d="M800 80V112H650V145" />
+              <path d="M210 230H300L330 265" />
+              <path d="M210 400H330L399 363" />
+              <path d="M790 165H700L651 214" />
+              <path d="M790 265H694" />
+              <path d="M790 360H700L653 314" />
+              <path d="M790 455H700L606 282" />
+              <path d="M430 590V545L500 480V262H537" />
+              <path d="M628 590V440L594 374" />
+            </g>
+          </svg>
+        </div>
+
+        {controls.map(({ at, badge, name, actions }) => (
+          <div class={`ig-panel ig-controls-card ig-controls-${at}`}>
+            <PadButton button={badge} />
+            <div>
+              <h3 class="ig-label">{name}</h3>
+              <ul>
+                {actions.map((action) => <li>{action}</li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+</div>
