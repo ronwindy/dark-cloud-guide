@@ -840,7 +840,7 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-village-times strong{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#e6c872}
 .ig .ig-village-note{font-size:.95rem;color:#bdb6dc}
 .ig-village-pattern{margin:0 auto;max-width:14rem;display:flex;flex-direction:column;gap:.5rem}
-.ig-village-pattern svg{display:block;width:100%;height:auto}
+.ig-village-pattern>svg{display:block;width:100%;height:auto}
 .ig-village-pattern figcaption{text-align:center;font-size:.82rem;color:#a39cc6}
 .ig-village-times:has(>li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .ig-village-pole{fill:#fff3c4;font:700 18px 'Cinzel',Georgia,serif}
