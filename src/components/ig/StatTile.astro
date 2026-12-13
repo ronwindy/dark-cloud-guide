@@ -1,0 +1,14 @@
+---
+/* A single value at a glance: icon, small label, the value. Put several in an .ig-stats grid. */
+interface Props {
+  /** A Lucide icon component. */
+  icon: any;
+  label: string;
+}
+const { icon: Icon, label } = Astro.props;
+---
+
+<div class="ig-panel ig-stat">
+  <span class="ig-badge"><Icon aria-hidden="true" /></span>
+  <p><span class="ig-label">{label}</span><span class="ig-stat-value"><slot /></span></p>
+</div>

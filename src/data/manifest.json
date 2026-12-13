@@ -84,7 +84,17 @@
       "id": "characters",
       "title": "Characters",
       "group": "Dark Story",
-      "file": "characters.txt"
+      "file": "characters.astro",
+      "lead": { "icon": "users", "text": "Six fighters: what each one wields, eats and brings to the team." },
+      "toc": [
+        { "id": "toc-the-party", "title": "The Party", "icon": "users" },
+        { "id": "toc-toan", "title": "Toan", "icon": "sword" },
+        { "id": "toc-xiao", "title": "Xiao", "icon": "cat" },
+        { "id": "toc-goro", "title": "Goro", "icon": "hammer" },
+        { "id": "toc-ruby", "title": "Ruby", "icon": "gem" },
+        { "id": "toc-ungaga", "title": "Ungaga", "icon": "sun" },
+        { "id": "toc-osmond", "title": "Osmond", "icon": "moon" }
+      ]
     },
     {
       "id": "ch1",

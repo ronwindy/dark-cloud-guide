@@ -1,0 +1,286 @@
+---
+import {
+  Baby, Beef, CakeSlice, Candy, Cat, CircleX, Cookie, Crosshair, Crown, Donut, Footprints, Gem, Hammer,
+  Heart, Hourglass, House, IceCreamCone, Lamp, Landmark, Layers, Lightbulb, MapPin, MessageCircle, Moon, PartyPopper,
+  PawPrint, Shirt, Sparkles, Sun, Sword, Swords, Target, ThumbsUp, TriangleExclamationPoint, User, Users, Wand,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
+/* One entry per character, in page order: the party tiles and each section's stat tiles read from it. */
+const cast = {
+  toan: { name: 'Toan', mark: Sword, weapons: 'Swords', weaponIcon: Sword, food: 'Fluffy Doughnut', foodIcon: Donut },
+  xiao: { name: 'Xiao', mark: Cat, weapons: 'Slingshots', weaponIcon: Target, food: 'Fish Candy', foodIcon: Candy },
+  goro: { name: 'Goro', mark: Hammer, weapons: 'Hammers / Axes', weaponIcon: Hammer, food: 'Grass Cake', foodIcon: CakeSlice },
+  ruby: { name: 'Ruby', mark: Gem, weapons: 'Rings / Armlets', weaponIcon: Gem, food: 'Witch Parfait', foodIcon: IceCreamCone },
+  ungaga: { name: 'Ungaga', mark: Sun, weapons: 'Spears / Staves', weaponIcon: Wand, food: 'Scorpion Jerky', foodIcon: Beef },
+  osmond: { name: 'Osmond', mark: Moon, weapons: 'Machine Guns / Spell Shooters', weaponIcon: Crosshair, food: 'Carrot Cookie', foodIcon: Cookie },
+};
+---
+
+<div class="ig">
+  <Section title="The Party" id="toc-the-party" icon="allies">
+    <ul class="ig-characters-party">
+      {Object.entries(cast).map(([key, { name, mark: Mark, weapons, weaponIcon: Weapon, food, foodIcon: Food }]) => (
+        <li>
+          <a class="ig-panel" href={`#toc-${key}`}>
+            <span class="ig-characters-name"><Mark aria-hidden="true" />{name}</span>
+            <span><Weapon aria-hidden="true" />{weapons}</span>
+            <span><Food aria-hidden="true" />{food}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Toan" id="toc-toan" icon="sword">
+    <div class="ig-characters-profile">
+      <figure class="ig-shot">
+        <img src={shot('015')} alt="Toan, a boy in a green cap and orange poncho with large gloves" width="560" height="420" loading="lazy" />
+        <figcaption>Toan at the Harvest Festival.</figcaption>
+      </figure>
+      <div>
+        <div class="ig-stats">
+          <StatTile icon={cast.toan.weaponIcon} label="Weapons">{cast.toan.weapons}</StatTile>
+          <StatTile icon={cast.toan.foodIcon} label="Favorite food">{cast.toan.food}</StatTile>
+        </div>
+        <p>The <strong>main protagonist</strong> of the game. The big, not-so-beefy tyke that’s going to save the world from the sinister of evil.</p>
+        <p>He has been granted the power to recreate the world from these little teeny balls called <Term name="Atla" />, which encase pieces of the lost world he must restore. With the <Term name="Atlamillia" />, <strong>only Toan</strong> can capture these lost fragments and overcome the dangers of the perilous dungeons they have been stashed away in.</p>
+      </div>
+    </div>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Shirt aria-hidden="true" />The look</h3>
+        <ul class="ig-chips">
+          <li class="ig-chip"><User aria-hidden="true" />Wimpy build</li>
+          <li class="ig-chip"><Baby aria-hidden="true" />Looks too young to have even gone through puberty</li>
+          <li class="ig-chip"><Footprints aria-hidden="true" />Oversized shoes and gloves</li>
+          <li class="ig-chip"><Crown aria-hidden="true" />A flair for that silly turban</li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><MessageCircle aria-hidden="true" />Hero material?</h3>
+        <p>Not the greatest image of a hero, huh? Well, if the <Term name="Spirit King" /> decides to instill the fate of the world on this boy, then I guess it doesn’t hurt to believe in him. After all, we’ll be controlling him. Eh, eh?</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Xiao" id="toc-xiao" icon="cat">
+    <div class="ig-characters-profile">
+      <figure class="ig-shot">
+        <img src={shot('107')} alt="Xiao, a girl with cat ears and a white tunic, jumping over a gap" width="560" height="420" loading="lazy" />
+        <figcaption>Xiao leaping through the Shipwreck.</figcaption>
+      </figure>
+      <div>
+        <div class="ig-stats">
+          <StatTile icon={cast.xiao.weaponIcon} label="Weapons">{cast.xiao.weapons}</StatTile>
+          <StatTile icon={cast.xiao.foodIcon} label="Favorite food">{cast.xiao.food}</StatTile>
+        </div>
+        <p>Xiao is, or rather, was a stray cat. Now a half-cat, half-human <strong>cat warrior</strong>.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Cat aria-hidden="true" /><span>Stray cat in the <Term name="Divine Beast Cave" /></span></span></li>
+      <li><span class="ig-chip"><Heart aria-hidden="true" /><span>Rescued by <Term name="Toan" />, takes an immediate liking to him</span></span></li>
+      <li><span class="ig-chip"><House aria-hidden="true" /><span>Follows him home to his village</span></span></li>
+      <li><span class="ig-chip"><Sparkles aria-hidden="true" /><span>Turned into a cat warrior</span></span></li>
+    </ol>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><ThumbsUp aria-hidden="true" />Strengths</h3>
+        <ul class="ig-list">
+          <li><span>Being half-cat, half-human, she packs quite a wallop.</span></li>
+          <li><span>She flings her slingshot like nobody’s business.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><TriangleExclamationPoint aria-hidden="true" />Watch out</h3>
+        <ul class="ig-list">
+          <li><span>She is not fighting material, so it’s best not to rely on her too much.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Cat aria-hidden="true" />Cute factor</h3>
+      <ul class="ig-chips">
+        <li class="ig-chip"><Cat aria-hidden="true" />Two fluffy ears</li>
+        <li class="ig-chip"><PawPrint aria-hidden="true" />Claws</li>
+        <li class="ig-chip"><Sparkles aria-hidden="true" />A tail</li>
+      </ul>
+      <p>She may lack in the looks department, but she sure is cute sometimes, and those make her act in a cute demeanor. My impression anyway.</p>
+    </div>
+  </Section>
+
+  <Section title="Goro" id="toc-goro" icon="hammer">
+    <div class="ig-characters-profile">
+      <figure class="ig-shot">
+        <img src={shot('078')} alt="Goro, a large boy wearing a bearskin, with his hammer over his shoulder" width="560" height="420" loading="lazy" />
+        <figcaption>Goro holding up a Red Berry.</figcaption>
+      </figure>
+      <div>
+        <div class="ig-stats">
+          <StatTile icon={cast.goro.weaponIcon} label="Weapons">{cast.goro.weapons}</StatTile>
+          <StatTile icon={cast.goro.foodIcon} label="Favorite food">{cast.goro.food}</StatTile>
+        </div>
+        <p>A <strong>chunky looking feller</strong> who can maul things like a hot knife in butter: just another one of those strong, but brainless companions you’d find in any game.</p>
+        <p>Looks like making friends isn’t that easy after all.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><House aria-hidden="true" /><span>Lives in a cozy tree house adjacent the main portion of <Term name="Matataki Village" /></span></span></li>
+      <li><span class="ig-chip"><CircleX aria-hidden="true" /><span>Doesn’t join <Term name="Toan" /> at first</span></span></li>
+      <li><span class="ig-chip"><Swords aria-hidden="true" /><span>Wants to challenge him instead</span></span></li>
+    </ol>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><ThumbsUp aria-hidden="true" />Strengths</h3>
+        <ul class="ig-list">
+          <li><span>His attacks are devastating and can easily wipe out fairly strong monsters.</span></li>
+          <li><span>An all around good fighter, on the whole.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><TriangleExclamationPoint aria-hidden="true" />Watch out</h3>
+        <ul class="ig-list">
+          <li><span>He is short on speed and intelligence.</span></li>
+          <li><span>His bulky build can make him a nuisance to control.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Shirt aria-hidden="true" />Talk about a fashion statement</h3>
+      <ul class="ig-chips">
+        <li class="ig-chip"><Hammer aria-hidden="true" />Ridiculously huge, wooden hammer</li>
+        <li class="ig-chip"><PawPrint aria-hidden="true" />Bearskin over his head</li>
+        <li class="ig-chip"><Layers aria-hidden="true" />About a hundred rolls on his arms, legs and beer belly</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section title="Ruby" id="toc-ruby" icon="gem">
+    <div class="ig-characters-profile">
+      <figure class="ig-shot">
+        <img src={`${baseUrl}/ruby.jpg`} alt="Ruby, a woman with blue hair and a red dress, asking how she can serve" width="500" height="351" loading="lazy" />
+        <figcaption>Ruby, at your service.</figcaption>
+      </figure>
+      <div>
+        <div class="ig-stats">
+          <StatTile icon={cast.ruby.weaponIcon} label="Weapons">{cast.ruby.weapons}</StatTile>
+          <StatTile icon={cast.ruby.foodIcon} label="Favorite food">{cast.ruby.food}</StatTile>
+        </div>
+        <p>A <strong>luscious babe</strong> <Term name="Toan" /> had summoned from a lamp. Don’t be so fooled by her appearance: she will be your <strong>most useful character</strong> in the game.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Lamp aria-hidden="true" /><span>A lamp</span></span></li>
+      <li><span class="ig-chip"><Sparkles aria-hidden="true" /><span>Summoned by <Term name="Toan" /></span></span></li>
+      <li><span class="ig-chip"><PartyPopper aria-hidden="true" /><span>Time to throw a party, ya’ll!</span></span></li>
+    </ol>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><ThumbsUp aria-hidden="true" />Strengths</h3>
+        <ul class="ig-list">
+          <li><span>The most useful character in the game.</span></li>
+          <li><span>She wears powerful magic rings that can really toast some bad guys!</span></li>
+          <li><span>She’ll really blow you and your mother’s mind away (her attacks and stuff, dummy).</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><MessageCircle aria-hidden="true" />On the team</h3>
+        <p>Who wouldn’t want a beautiful gal on their team?</p>
+      </div>
+    </div>
+    <Callout title="Do not leave home without her" icon={Heart}>Seriously. :)</Callout>
+  </Section>
+
+  <Section title="Ungaga" id="toc-ungaga" icon="sun">
+    <div class="ig-characters-profile">
+      <figure class="ig-shot">
+        <img src={`${baseUrl}/ungaga.jpg`} alt="Ungaga, a man in a turban and red sash, holding a long staff" width="960" height="719" loading="lazy" />
+        <figcaption>Ungaga joins the team.</figcaption>
+      </figure>
+      <div>
+        <div class="ig-stats">
+          <StatTile icon={cast.ungaga.weaponIcon} label="Weapons">{cast.ungaga.weapons}</StatTile>
+          <StatTile icon={cast.ungaga.foodIcon} label="Favorite food">{cast.ungaga.food}</StatTile>
+        </div>
+        <p>A <strong>warrior of the desert people</strong>. He lost his courage and belief in his own abilities after he could do nothing to stop the <Term name="Dark Genie" /> destroying his village.</p>
+        <p>He will regain his courage and will to fight, joining with <Term name="Toan" /> to continue his quest to rebuild <Term name="Muska Lacka" /> and defeat the <Term name="Dark Genie" />.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Landmark aria-hidden="true" /><span>First met on arrival at the <Term name="Sun & Moon Temple" /></span></span></li>
+      <li><span class="ig-chip"><House aria-hidden="true" /><span>Activate the event at the <Term name="3 Sisters House" /> in <Term name="Muska Lacka" /></span></span></li>
+      <li><span class="ig-chip"><Users aria-hidden="true" /><span>Joins you</span></span></li>
+    </ol>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><ThumbsUp aria-hidden="true" />Strengths</h3>
+        <ul class="ig-list">
+          <li><span>A good short range fighter with better reach than either <Term name="Toan" /> or <Term name="Goro" />.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><TriangleExclamationPoint aria-hidden="true" />Watch out</h3>
+        <ul class="ig-list">
+          <li><span>He starts out rather weak.</span></li>
+        </ul>
+      </div>
+    </div>
+    <Callout kind="tip" title="Use him sparingly">
+      Until you complete <Term name="Muska Lacka" /> and get the <Term name="Mirage" />, which can be built up into <strong>both of his Ultimate Weapons</strong>.
+    </Callout>
+  </Section>
+
+  <Section title="Osmond" id="toc-osmond" icon="moon">
+    <div class="ig-characters-profile">
+      <figure class="ig-shot">
+        <img src={`${baseUrl}/osmond.jpg`} alt="Osmond, a small figure in goggles and a striped scarf, pointing upward" width="1280" height="720" loading="lazy" />
+        <figcaption>Osmond, boss of the moon people.</figcaption>
+      </figure>
+      <div>
+        <div class="ig-stats">
+          <StatTile icon={cast.osmond.weaponIcon} label="Weapons">{cast.osmond.weapons}</StatTile>
+          <StatTile icon={cast.osmond.foodIcon} label="Favorite food">{cast.osmond.food}</StatTile>
+        </div>
+        <p>The <strong>boss of the moon people</strong> in <Term name="Yellow Drops" />, trying to win the <Term name="Sun Gem" /> in the games at the <Term name="Coliseum" />.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><MapPin aria-hidden="true" /><span>Find him on the eighth level of the <Term name="Moon Sea" /></span></span></li>
+      <li><span class="ig-chip"><Users aria-hidden="true" /><span>He joins immediately</span></span></li>
+      <li><span class="ig-chip"><Swords aria-hidden="true" /><span>Quest to defeat the <Term name="Dark Genie" /></span></span></li>
+    </ol>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><TriangleExclamationPoint aria-hidden="true" />Watch out</h3>
+        <ul class="ig-list">
+          <li><span>He starts out with a relatively weak weapon.</span></li>
+          <li><span>There is a limited level on the <Term name="Moon Sea" /> where you’re forced to use him exclusively.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Lightbulb aria-hidden="true" />What the authors recommend</h3>
+        <ul class="ig-list">
+          <li><span>Build his weapon up a little bit before you reach that limited level.</span></li>
+          <li><span>Hold off building up his weapons too much for the time being.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Sparkles aria-hidden="true" />Road to his most powerful weapon</h3>
+      <ol class="ig-flow">
+        <li><span class="ig-chip"><Hourglass aria-hidden="true" /><span><Term name="Gallery of Time" /></span></span></li>
+        <li><span class="ig-chip"><Crosshair aria-hidden="true" /><span>You should be able to acquire a <Term name="Hexa Blaster" /></span></span></li>
+        <li><span class="ig-chip"><Sparkles aria-hidden="true" /><span>Build it up into the <Term name="Supernova" /></span></span></li>
+      </ol>
+    </div>
+  </Section>
+
+  <p class="ig-credit">Toan, Xiao and Goro screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

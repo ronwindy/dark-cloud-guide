@@ -1,7 +1,7 @@
 ---
 /* "On this page": a sticky right sidebar (a list above the body on narrow pages) that highlights
    the section being read. Entries come from the page's `toc` in manifest.json. */
-import { CircleExclamationPoint, Clock, Castle, Droplet, Hammer, KeyRound, Amphora, Crown, Globe, Hourglass, Wheat, Zap, Map as MapIcon, MessageCircle, Orbit, Users, Heart, Backpack, Swords } from '@lucide/astro';
+import { CircleExclamationPoint, Clock, Castle, Droplet, Hammer, KeyRound, Amphora, Crown, Globe, Hourglass, Wheat, Zap, Cat, Gem, Moon, Sun, Sword, Map as MapIcon, MessageCircle, Orbit, Users, Heart, Backpack, Swords } from '@lucide/astro';
 import ChestIcon from './ChestIcon.astro';
 import type { TocEntry } from '../../lib/guideData';
 
@@ -26,6 +26,11 @@ const icons: Record<string, any> = {
   amphora: Amphora,
   zap: Zap,
   crown: Crown,
+  cat: Cat,
+  gem: Gem,
+  moon: Moon,
+  sun: Sun,
+  sword: Sword,
 };
 interface Props {
   entries: TocEntry[];
