@@ -20,10 +20,12 @@ const loop = [
   { icon: Users, label: 'Save People' },
   { icon: Heart, label: 'Get the girl' },
 ];
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
 const phases = [
-  { icon: Sunrise, label: 'Morning' },
-  { icon: Sun, label: 'Noon' },
-  { icon: Moon, label: 'Night' },
+  { icon: Sunrise, label: 'Morning', img: '097', alt: 'Queens harbour under an orange sky' },
+  { icon: Sun, label: 'Noon', img: '101', alt: 'Queens harbour under a bright, cloudy sky' },
+  { icon: Moon, label: 'Night', img: '100', alt: 'Queens harbour at night, lit by torches' },
 ];
 ---
 
@@ -43,24 +45,18 @@ const phases = [
         <p>Dungeons are especially essential here: they contain the valuable <a href="#toc-atla"><Term name="Atla" /></a>.</p>
       </div>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('029')} alt="Toan facing armed monsters in a torch-lit cave, with health gauges and a floor map on screen" width="560" height="420" loading="lazy" />
+      <figcaption>Fighting monsters on a dungeon floor.</figcaption>
+    </figure>
   </Section>
 
   <Section title="Atla" id="toc-atla" icon="atla">
     <div class="ig-panel ig-concepts-atla">
-      <svg viewBox="0 0 150 150" aria-hidden="true">
-        <defs>
-          <radialGradient id="ig-concepts-orb" cx=".38" cy=".34" r=".75">
-            <stop offset="0" stop-color="#fff" />
-            <stop offset=".3" stop-color="#cdc3f0" />
-            <stop offset=".7" stop-color="#6d4fc2" />
-            <stop offset="1" stop-color="#1b1145" />
-          </radialGradient>
-        </defs>
-        <circle cx="75" cy="75" r="68" fill="#6d4fc2" opacity=".18" />
-        <circle cx="75" cy="75" r="50" fill="url(#ig-concepts-orb)" stroke="#e6c872" stroke-width="1.5" />
-        <ellipse cx="75" cy="75" rx="70" ry="20" fill="none" stroke="#e6c872" stroke-opacity=".65" transform="rotate(-22 75 75)" />
-        <path d="M122 24c.5 7 3 9.500 10 10-7 .5-9.500 3-10 10-.5-7-3-9.500-10-10 7-.5 9.500-3 10-10z" fill="#f6e7b4" />
-      </svg>
+      <figure class="ig-shot">
+        <img src={shot('016')} alt="In-game tutorial: the Spirit King explains that buildings and people were sealed into spheres called Atla" width="560" height="420" loading="lazy" />
+        <figcaption>The game's own explanation of Atla.</figcaption>
+      </figure>
       <div>
         <p>Round, magical spheres that hold the pieces of your homeland. In the split second of the total destruction of <Term name="Toan">Toan's</Term> home, the <Term name="Spirit King" /> safely tucked them away in them.</p>
         <p>Each <Term name="Atla" /> contains a piece of the lost <Term name="Western Continent" />. Diligently find them all to restore order back into the world.</p>
@@ -112,14 +108,24 @@ const phases = [
         <p>Hold Directional Left and Select at the same time.</p>
       </div>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('064')} alt="Xiao standing in a village, one hand on her hip" width="560" height="420" loading="lazy" />
+      <figcaption>Xiao, one of the allies who join Toan.</figcaption>
+    </figure>
   </Section>
 
   <Section title="Time" id="toc-time" icon="time">
     <div class="ig-panel ig-card">
       <p>Arguably the same feature as in Zelda: Majora's Mask, where it was borrowed from. The world <strong>gradually changes</strong> with the time of day. Lounge around and time flies by; before you know it, it may be nightfall.</p>
       <ul class="ig-concepts-phases">
-        {phases.map(({ icon: Icon, label }) => <li><Icon aria-hidden="true" />{label}</li>)}
+        {phases.map(({ icon: Icon, label, img, alt }) => (
+          <li>
+            <img src={shot(img)} alt={alt} width="560" height="420" loading="lazy" />
+            <span><Icon aria-hidden="true" />{label}</span>
+          </li>
+        ))}
       </ul>
+      <p class="ig-concepts-note">Queens harbour as the day goes by.</p>
       <p>People interact differently at certain times of the day, as in Zelda: MM. Talk to them at the right time and they might give you <strong class="ig-mark"><Gift aria-hidden="true" />presents</strong>, or just talk to you.</p>
     </div>
     <Callout kind="tip" title="The tough part">
@@ -143,6 +149,10 @@ const phases = [
         <p>The alert changes to the name of the person.</p>
       </div>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('083')} alt="Toan on a shore, with a small blue arrow floating over the far walkway" width="560" height="420" loading="lazy" />
+      <figcaption>The blue arrow marks someone to talk to across the water.</figcaption>
+    </figure>
     <Callout title="Find it annoying?">
       You can turn it off via the <span class="ig-mark"><Settings aria-hidden="true" />Options menu</span>.
     </Callout>
@@ -150,6 +160,10 @@ const phases = [
 
   <Section title="Georama Mode" id="toc-georama-mode" icon="georama">
     <p>Pretty simple, with in-game tutorials if you really need help. The only thing to work out is how to place the houses and so on so everyone is happy.</p>
+    <figure class="ig-shot">
+      <img src={shot('052')} alt="Bird's-eye view of a village being rebuilt, with a pointer over the Wise Owl Shop" width="560" height="420" loading="lazy" />
+      <figcaption>Georama's bird's-eye view of a village.</figcaption>
+    </figure>
     <ol class="ig-steps">
       <li class="ig-panel">
         <h3><Orbit aria-hidden="true" />Collect Atla</h3>
@@ -180,4 +194,6 @@ const phases = [
       Wander through town chatting with everyone to find out what they want in their house, their landmark, and everything else you need to know about their ideal house.
     </Callout>
   </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
 </div>

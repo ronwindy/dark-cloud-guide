@@ -9,6 +9,7 @@ import Callout from '../../components/ig/Callout.astro';
 import PadButton from '../../components/ig/PadButton.astro';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
 
 const roster = [
   { name: 'Toan', attack: 'Jump Slash and Windmill Slash' },
@@ -24,6 +25,10 @@ const spots = [[95, 29], [158, 75], [134, 148], [56, 148], [32, 75]];
 
 <div class="ig">
   <Section title="Meters" id="toc-meters" icon="heart">
+    <figure class="ig-shot">
+      <img src={shot('072')} alt="Toan beside a forest stream, with the life, weapon and thirst meters at the top left, three item squares at the top and the speed meter at the bottom left" width="560" height="420" loading="lazy" />
+      <figcaption>The meters as they appear on screen.</figcaption>
+    </figure>
     <div class="ig-grid">
       <div class="ig-panel ig-card">
         <div class="ig-card-head"><span class="ig-badge"><Heart aria-hidden="true" /></span><h3 class="ig-label">Life Meter</h3></div>
@@ -84,7 +89,7 @@ const spots = [[95, 29], [158, 75], [134, 148], [56, 148], [32, 75]];
       <div class="ig-panel ig-card">
         <h3 class="ig-label"><Wrench aria-hidden="true" />Keep in stock</h3>
         <p>Have <Term name="Repair Powder" /> in abundance! Extras of everything don't hurt.</p>
-        <p class="ig-battle-note">The gauges here are illustrative, not screenshots from the game.</p>
+        <p class="ig-battle-note">The drawn gauges in the cards are illustrative.</p>
       </div>
     </div>
   </Section>
@@ -103,6 +108,10 @@ const spots = [[95, 29], [158, 75], [134, 148], [56, 148], [32, 75]];
         <span class="ig-press">Move between items: <PadButton button="dpad" /><span class="sr-only">Direction buttons</span></span>
       </div>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('067')} alt="Item menu with the three Active Item squares on the left and the inventory on the right" width="560" height="420" loading="lazy" />
+      <figcaption>Filling the Active Item slots from the menu.</figcaption>
+    </figure>
     <div class="ig-panel ig-card">
       <h3 class="ig-label"><Redo2 aria-hidden="true" />Throwing</h3>
       <p>Like the Throw command in Final Fantasy: helpful, or sometimes rueful. Put the item in an Active Item Slot first. Only throw items you have a surplus of, unless it's useless, in which case, uh, use it.</p>
@@ -142,6 +151,10 @@ const spots = [[95, 29], [158, 75], [134, 148], [56, 148], [32, 75]];
         <li><span class="ig-chip"><Zap aria-hidden="true" />Frenzy of attacks</span></li>
       </ol>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('033')} alt="Toan spinning in mid-air with his blade trailing, beside a fallen monster in a torch-lit cave" width="560" height="420" loading="lazy" />
+      <figcaption>Toan's blade mid-swing.</figcaption>
+    </figure>
     <ul class="ig-battle-roster">
       {roster.map(({ name, attack, note }) => (
         <li class="ig-panel">
@@ -179,6 +192,10 @@ const spots = [[95, 29], [158, 75], [134, 148], [56, 148], [32, 75]];
         </ol>
       </div>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('079')} alt="Goro swinging a heavy weapon at a monster called Witch Illza in a forest dungeon" width="560" height="420" loading="lazy" />
+      <figcaption>Goro switched in against a Witch Illza.</figcaption>
+    </figure>
     <div class="ig-panel ig-card ig-battle-zones">
       <h3 class="ig-label"><TriangleAlert aria-hidden="true" />Limited Zones</h3>
       <p>Some areas forbid using any other ally. These Limited Zones are randomly placed on dungeon floors and put morbid restrictions on the player, silly ones such as:</p>
@@ -213,4 +230,6 @@ const spots = [[95, 29], [158, 75], [134, 148], [56, 148], [32, 75]];
       It takes a little practice to master. Winning duels awards you nice items.
     </Callout>
   </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
 </div>

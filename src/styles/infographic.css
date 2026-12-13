@@ -508,10 +508,17 @@ a.ig-chip:hover { border-color: #e6c872; }
   .ig-toc { order: 0; position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; }
 }
 
+/* ---------- Screenshots ---------- */
+
+.ig-shot { width: 100%; max-width: 26rem; margin: 0 auto; display: flex; flex-direction: column; gap: 0.4rem; }
+.ig-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ig-shot figcaption, .ig-concepts-note, .ig-credit { text-align: center; font-size: 0.82rem; color: #a39cc6; }
+.ig-credit a { text-decoration: underline; }
+
 /* ---------- Concepts ---------- */
 
 .ig-concepts-atla { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem; padding: 1.25rem; color: #d9d4ee; }
-.ig-concepts-atla > svg { flex: none; width: 9.4rem; height: 9.4rem; }
+.ig-concepts-atla > figure { flex: 0 1 20rem; }
 .ig-concepts-atla > div { flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.75rem; }
 
 .ig-concepts-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
@@ -540,13 +547,13 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-concepts-combo .ig-pad--wide { width: auto; }
 .ig-concepts-combo .ig-pad svg { width: 1.3rem; height: 1.3rem; }
 
-.ig-concepts-phases { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.6rem; }
+.ig-concepts-phases { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
 .ig-concepts-phases li {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.9rem;
+  padding: 0.6rem;
   border: 1px solid rgba(177, 162, 230, 0.3);
   border-radius: 12px;
   background: rgba(11, 9, 25, 0.6);
@@ -554,7 +561,9 @@ a.ig-chip:hover { border-color: #e6c872; }
   font-size: 1.15rem;
   color: #f6e7b4;
 }
-.ig-concepts-phases svg { width: 1.9rem; height: 1.9rem; }
+.ig-concepts-phases img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.ig-concepts-phases span { display: flex; align-items: center; gap: 0.5rem; }
+.ig-concepts-phases svg { width: 1.4rem; height: 1.4rem; }
 
 .ig-concepts-stage { align-items: center; text-align: center; }
 .ig-concepts-stage > div { height: 3rem; display: flex; align-items: center; }
@@ -572,7 +581,7 @@ a.ig-chip:hover { border-color: #e6c872; }
 /* ---------- Exploration ---------- */
 
 .ig-exploration-chest { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem; padding: 1.25rem; color: #d9d4ee; }
-.ig-exploration-chest > svg { flex: none; width: 9.4rem; height: auto; }
+.ig-exploration-chest > figure { flex: 0 1 20rem; }
 .ig-exploration-chest > div { flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .ig-exploration-chest p { margin: 0; }
 

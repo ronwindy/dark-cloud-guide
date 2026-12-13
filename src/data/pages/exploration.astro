@@ -6,6 +6,9 @@ import Callout from '../../components/ig/Callout.astro';
 import PadButton from '../../components/ig/PadButton.astro';
 import ChestIcon from '../../components/ig/ChestIcon.astro';
 
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
 const keySources = [
   { icon: Skull, title: 'Monsters', text: 'Usually drop keys when you defeat them.' },
   { icon: MessageCircle, title: 'Locals', text: 'Friendly conversations sometimes get you a key.' },
@@ -54,16 +57,10 @@ const glyphs = {
 <div class="ig">
   <Section title="Chests" id="toc-chests" icon="chest">
     <div class="ig-panel ig-exploration-chest">
-      <svg viewBox="0 0 150 130" aria-hidden="true">
-        <ellipse cx="75" cy="112" rx="62" ry="10" fill="#6d4fc2" opacity=".3" />
-        <path d="M22 58V46c0-16 12-28 28-28h50c16 0 28 12 28 28v12z" fill="#3a2776" stroke="#e6c872" stroke-width="2" />
-        <path d="M22 58h106v50H22z" fill="#241862" stroke="#e6c872" stroke-width="2" />
-        <path d="M44 19v89M106 19v89" stroke="#e6c872" stroke-opacity=".55" stroke-width="5" />
-        <rect x="64" y="50" width="22" height="24" rx="4" fill="#e6c872" />
-        <circle cx="75" cy="60" r="3.5" fill="#241862" />
-        <path d="M75 61v7" stroke="#241862" stroke-width="3" />
-        <path d="M132 14c.4 6 2.5 8 8.500 8.500-6 .5-8 2.500-8.500 8.500-.5-6-2.500-8-8.500-8.500 6-.5 8-2.500 8.500-8.500z" fill="#f6e7b4" />
-      </svg>
+      <figure class="ig-shot">
+        <img src={shot('073')} alt="Toan walking through a forest floor past two treasure chests" width="560" height="420" loading="lazy" />
+        <figcaption>Two chests waiting on a dungeon floor.</figcaption>
+      </figure>
       <div>
         <p>Chests can be found in various places and may appear at random. Most can be seen on the casual screen.</p>
         <ol class="ig-flow">
@@ -90,6 +87,10 @@ const glyphs = {
         </li>
       ))}
     </ul>
+    <figure class="ig-shot">
+      <img src={shot('060')} alt="Toan standing on a wooden deck beside a closed plank door" width="560" height="420" loading="lazy" />
+      <figcaption>A closed door in town.</figcaption>
+    </figure>
     <Callout title="Is it locked?">
       You can usually tell a door is locked when it can't be opened with the X button.
     </Callout>
@@ -105,6 +106,10 @@ const glyphs = {
         <li class="ig-chip"><Ellipsis aria-hidden="true" />And more</li>
       </ul>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('035')} alt="Toan at a pool fed by a waterfall inside a torch-lit cave, with the floor map on screen" width="560" height="420" loading="lazy" />
+      <figcaption>A spring inside a dungeon.</figcaption>
+    </figure>
     <div class="ig-grid">
       <div class="ig-panel ig-card">
         <h3 class="ig-label"><WavesHorizontal aria-hidden="true" />Found a spring?</h3>
@@ -141,9 +146,17 @@ const glyphs = {
         <p>Find the <Term name="Magical Crystal" /> on each floor. The location symbols are then displayed on the map instantly.</p>
       </div>
     </div>
+    <figure class="ig-shot">
+      <img src={shot('037')} alt="Toan picking up a floating orb, with the message &quot;Magical Crystal&quot; acquired" width="560" height="420" loading="lazy" />
+      <figcaption>Picking up the Magical Crystal.</figcaption>
+    </figure>
     <div class="ig-panel ig-card">
       <h3 class="ig-label"><MapIcon aria-hidden="true" />Reading the map</h3>
       <p>The shapes and icons are meaningful if you know how to read the map properly.</p>
+      <figure class="ig-shot">
+        <img src={shot('034')} alt="Toan in a mine tunnel with the floor map drawn over the upper right of the screen" width="560" height="420" loading="lazy" />
+        <figcaption>The real map sits on screen as you walk.</figcaption>
+      </figure>
       <figure class="ig-exploration-map">
         <svg viewBox="0 0 640 400" role="img" aria-label="Example dungeon floor map using every symbol in the legend" set:html={floor} />
         <figcaption>An illustrative floor drawn for this legend, not one from the game.</figcaption>
@@ -188,4 +201,6 @@ const glyphs = {
       </ul>
     </div>
   </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
 </div>
