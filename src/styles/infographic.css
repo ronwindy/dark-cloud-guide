@@ -68,6 +68,8 @@
   font-weight: 400;
   font-size: 2.125rem;
   line-height: 1.15;
+  /* Almendra SC's own space is very narrow. */
+  word-spacing: 0.25em;
   text-wrap: balance;
   background: linear-gradient(180deg, #fffdf5 18%, #ffe08a 55%, #c9952f);
   -webkit-background-clip: text;
