@@ -1,0 +1,88 @@
+---
+import { BookOpen, Briefcase, ExternalLink, Gamepad2, Moon, PenLine, Users } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Callout from '../../components/ig/Callout.astro';
+import Term from '../../components/ig/Term.astro';
+
+const thanks = [
+  { icon: Gamepad2, name: 'Level 5 & Sony', text: 'For making/publishing the game.' },
+  { icon: Briefcase, name: 'CJayC', text: 'For giving me (Adrenaline) the opportunity to allow my FAQ writing to take off to extreme heights.' },
+  { icon: PenLine, name: 'Azaroth', text: 'For helping Adrenaline finish the impossible.' },
+  { icon: BookOpen, name: 'All the readers', text: 'For making this guide become popular, and their persistency in annoying us. That wasn’t written in a negative connotation. It makes us feel all warm and fuzzy inside, knowing how much you love us, worship us, stalk us, hate us, and so on and so forth. Thanks, you guys. We love you too!' },
+];
+
+const carriers = [
+  { name: 'GameFAQs', url: 'http://www.gamefaqs.com' },
+  { name: 'Neoseeker', url: 'http://www.neoseeker.com' },
+  { name: 'IGN FAQs', url: 'http://faqs.ign.com' },
+];
+
+const crp = 'http://www.gamefaqs.com/features/recognition/8212.html';
+---
+
+<div class="ig">
+  <Section title="Special Thanks" id="toc-special-thanks" icon="heart">
+    <p>AdrenalineSL and Azaroth would like to thank the following for directly or indirectly contributing to the FAQ:</p>
+    <div class="ig-grid">
+      {thanks.map(({ icon: Icon, name, text }) => (
+        <article class="ig-panel ig-card">
+          <div class="ig-card-head">
+            <span class="ig-badge"><Icon aria-hidden="true" /></span>
+            <h3 class="ig-outro-name">{name}</h3>
+          </div>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section title="Contributor Credits" id="toc-contributor-credits" icon="award">
+    <p>Thanks to the readers of this FAQ who have taken some time to e-mail us with corrections, tips, hints and suggestions; the guide is immensely improved by their efforts. The people listed here are not particularly more special than the other contributors listed throughout the FAQ, but they have sent us small tidbits of information that we have incorporated into our own info. Credit due to them is found here.</p>
+    <ul class="ig-outro-credits">
+      <li class="ig-panel"><h3 class="ig-outro-name">LrdDelamos</h3><p>Correcting an error in the controls section.</p></li>
+      <li class="ig-panel"><h3 class="ig-outro-name">Patrick Crespo</h3><p>Pointing out that <Term name="Xiao" /> does have a Charge attack.</p></li>
+      <li class="ig-panel"><h3 class="ig-outro-name">Martin Doyle</h3><p>The <Term name="Brave Ark" /> stats.</p></li>
+      <li class="ig-panel"><h3 class="ig-outro-name">Ruben Marcos</h3><p>The <Term name="Cross Hinder" /> and <Term name="Cactus" /> stats.</p></li>
+      <li class="ig-panel"><h3 class="ig-outro-name">Don Stevenson</h3><p>Contributing something (I forget) to the weapon section.</p></li>
+      <li class="ig-panel"><h3 class="ig-outro-name">p0_b0y</h3><p><Term name="Last Judgement" /> and <Term name="Javelin" /> stats.</p></li>
+      <li class="ig-panel"><h3 class="ig-outro-name">AdamDadeH, Nicholas Rister, Zaldy Buenaobra, Jon9John &amp; D.U.II</h3><p>Submitting weapon evolution information or weapon statistics which have been incorporated into our tables.</p></li>
+      <li class="ig-panel"><h3 class="ig-outro-name">Chris Stein, Giovanni Ameneiro, DJ Brookshire &amp; Erich Johnston</h3><p>Submitting information on the gem properties.</p></li>
+    </ul>
+  </Section>
+
+  <Section title="Legal Junk" id="toc-legal-junk" icon="legal">
+    <p>The unofficial Dark Cloud strategy guide was created May 30, 2001. © 2001–2002 AdrenalineSL and Azaroth. All rights reserved.</p>
+
+    <h3 class="ig-label"><Users aria-hidden="true" />Official or authorized carriers of this FAQ</h3>
+    <ul class="ig-chips">
+      {carriers.map(({ name, url }) => (
+        <li><a class="ig-chip" href={url} rel="noopener"><ExternalLink aria-hidden="true" />{name}</a></li>
+      ))}
+    </ul>
+
+    <div class="ig-panel ig-outro-legal">
+      <p>All rights reserved including the right of reproduction in whole and in part in any form. Playstation 2 and Playstation 2 logos are registered trademarks of Sony, Inc. Dark Cloud is a registered trademark of Level-5, Inc. The authors of this document are in no way affiliated with Sony Entertainment of America. You may not place this document on your website or reproduce it in any way without the author’s consent.</p>
+      <p>This Dark Cloud FAQ/Walkthrough was written by AdrenalineSL and Azaroth, who hold all copyright for this document, in whole and in part. This guide may be used for private and personal use only. You may not permit anyone under any patents to reproduce it, in part or in whole, or use it for profitable purposes. All content within this file is owned and created by Stephanie Lee and Brian Hively. Should you attempt any infringement of these terms under the false belief that you are safe from international copyright law, it must be said that you are a moron.</p>
+      <p>You may download the file through a web browser onto a single computer for your personal, non-commercial use only. You may not permit anyone else to modify the file or use it for any commercial purpose, display, performance, sale or rental. It absolutely cannot be decompiled, disassembled, modified, or create derivative works based on the documentation in whole or in part. Do not remove any copyrights.</p>
+    </div>
+
+    <Callout title="Disclaimer">Dark Cloud, the Dark Cloud logo, missing village pieces, and all related characters are copyright and property of their respective owners.</Callout>
+  </Section>
+
+  <Section title="Shameless Self-Promotion" id="toc-shameless-self-promotion" icon="news">
+    <div class="ig-panel ig-card">
+      <p>Check out other FAQs also written by me, AdrenalineSL! Go here:</p>
+      <p><a class="ig-btn ig-outro-link" href={crp} rel="noopener">{crp.replace('http://www.', '')}</a></p>
+      <p>I would list Azaroth’s CRP, too, but you see – he has only one guide, and you have been reading it.</p>
+      <p><strong>Get out, now. I mean it.</strong></p>
+    </div>
+  </Section>
+
+  <footer class="ig-panel ig-outro-end">
+    <Moon class="ig-outro-moon" fill="currentColor" aria-hidden="true" />
+    <p class="ig-outro-gracias">Muchas Gracias!!!</p>
+    <p>The Unofficial Dark Cloud Strategy Guide</p>
+    <p>Copyright 2001–2002 Stephanie Lee and Brian Hively</p>
+    <p class="ig-label">June 2001</p>
+  </footer>
+</div>

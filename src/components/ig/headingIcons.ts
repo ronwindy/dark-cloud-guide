@@ -2,7 +2,7 @@
    page's "On this page" list (Toc.astro), use the same picture there. */
 import {
   Amphora, Backpack, Bomb, DoorOpen, FlaskConical, TrendingUp, Utensils, BedDouble, BookOpen, Castle, CircleExclamationPoint, Clock, Crown, Droplet, Fish, Gamepad2,
-  Gem, Gift, Globe, Hammer, Heart, Hourglass, House, KeyRound, Landmark, Layers, Lightbulb, Map as MapIcon, Megaphone, MessageCircle,
+  Gem, Gift, Globe, Hammer, Heart, Hourglass, House, KeyRound, Landmark, Layers, Lightbulb, Map as MapIcon, Megaphone, MessageCircle, Scale,
   Anchor, Award, Beer, Bug, Bird, Flame, Pyramid, Snowflake, Cat, Medal, Shield, Sprout, Star, Moon, Orbit, PawPrint, Ship, Skull, Sun, Sword, Swords, Trees, Users, Waves, Wheat, Wind, Zap,
 } from '@lucide/astro';
 import ChestIcon from './ChestIcon.astro';
@@ -48,6 +48,7 @@ export const headingIcons = {
   hammer: Hammer,
   heart: Heart,
   key: KeyRound,
+  legal: Scale,
   kingdom: Hourglass,
   map: MapIcon,
   moon: Moon,

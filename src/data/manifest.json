@@ -530,7 +530,14 @@
       "id": "outro",
       "title": "Outro, Credits & Legal",
       "group": "Outro",
-      "file": "outro.txt"
+      "file": "outro.astro",
+      "lead": { "icon": "users", "text": "Thanks, contributor credits, the legal terms and a last goodbye." },
+      "toc": [
+        { "id": "toc-special-thanks", "title": "Special Thanks", "icon": "heart" },
+        { "id": "toc-contributor-credits", "title": "Contributor Credits", "icon": "award" },
+        { "id": "toc-legal-junk", "title": "Legal Junk", "icon": "legal" },
+        { "id": "toc-shameless-self-promotion", "title": "Shameless Self-Promotion", "icon": "news" }
+      ]
     }
   ]
 }
