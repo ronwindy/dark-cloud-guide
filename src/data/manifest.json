@@ -100,7 +100,17 @@
       "id": "ch1",
       "title": "Chapter One: Norune Village & Divine Beast Cave",
       "group": "Walkthrough",
-      "file": "ch1.txt"
+      "file": "ch1.astro",
+      "lead": { "icon": "book", "text": "The night of the festival, fifteen floors of cave, and Dran." },
+      "toc": [
+        { "id": "toc-the-opening", "title": "The Opening", "icon": "moon" },
+        { "id": "toc-norune-village", "title": "Norune Village", "icon": "house" },
+        { "id": "toc-divine-beast-cave", "title": "Divine Beast Cave", "icon": "castle" },
+        { "id": "toc-the-lower-floors", "title": "The Lower Floors", "icon": "layers" },
+        { "id": "toc-back-rooms", "title": "Back Rooms", "icon": "key" },
+        { "id": "toc-boss-fight-dran", "title": "Boss Fight: Dran", "icon": "skull" },
+        { "id": "toc-after-the-battle", "title": "After the Battle", "icon": "sun" }
+      ]
     },
     {
       "id": "ch2",

@@ -1,7 +1,11 @@
 ---
 /* A Dark Cloud game term in running text: gold, with the term's own icon where it has one.
    <Term name="Atla" />, or <Term name="Toan">Toan's</Term> to change the wording. */
-import { Castle, Crosshair, Crown, Flag, Flame, Gem, Globe, Heart, Hourglass, House, Landmark, Moon, Orbit, Sparkles, Sword, Trophy, User, Worm, Wrench } from '@lucide/astro';
+import {
+  Bird, Candy, Castle, Crosshair, Crown, Donut, Droplet, Feather, Flag, Flame, FlaskConical, Gem, Globe, Hammer, Heart,
+  Hourglass, House, KeyRound, Landmark, Map as MapIcon, Moon, Orbit, Shield, Skull, Sparkles, Sword, Trees, Trophy, User,
+  Wind, Worm, Wrench,
+} from '@lucide/astro';
 
 const icons: Record<string, any> = {
   Toan: User,
@@ -35,6 +39,31 @@ const icons: Record<string, any> = {
   Mirage: Sword,
   'Hexa Blaster': Crosshair,
   Supernova: Sparkles,
+  'Village Chief': User,
+  'Cave Key': KeyRound,
+  Dran: Bird,
+  'Fairy King': Sparkles,
+  Macho: User,
+  "Dran's Crest": Shield,
+  'Tram Oil': Droplet,
+  Statues: Landmark,
+  'Stone Breaker': Hammer,
+  'Undead Killer': Skull,
+  'Skeleton Soldiers': Skull,
+  'Changing Potion': FlaskConical,
+  Dagger: Sword,
+  'Horned Key': KeyRound,
+  "Dran's Windmill": Wind,
+  'Fluffy Doughnuts': Donut,
+  'Fish Candy': Candy,
+  "Dran's Feather": Feather,
+  'Black Demon': Flame,
+  'Moon People': Moon,
+  'World Map': MapIcon,
+  'Great Treant': Trees,
+  Alnet: User,
+  Pike: User,
+  'WindMill Slash': Wind,
 };
 interface Props {
   name: string;

@@ -1,0 +1,367 @@
+---
+import {
+  Bird, Cat, Compass, Crosshair, Donut, FlaskConical, Feather, Flame, Footprints, Gift, Hammer, House, KeyRound,
+  Landmark, Layers, Lightbulb, Map as MapIcon, MessageCircle, Moon, Orbit, PackageOpen, RefreshCw, Repeat,
+  Shield, Skull, Star, Sword, Swords, TrainFront, Trees, TriangleExclamationPoint, Droplet, User, Wheat, Wind, Wrench, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+import Timeline from '../../components/ig/Timeline.astro';
+import Beat from '../../components/ig/Beat.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+---
+
+<div class="ig">
+  <Section title="The Opening" id="toc-the-opening" icon="moon">
+    <p>The opening movie is based on the story foretold in the manual (or by the authors, if you’ve read <a href={`${baseUrl}/guide/story`}>“The Dark Story”</a>). Name your character “Toan”, or some other appropriate name. His name could be “Sweat Socks” for all the authors care.</p>
+    <div class="ig-ch1-beside">
+      <figure class="ig-shot">
+        <img src={shot('008')} alt="A boy and his mother at a candlelit dinner table" width="560" height="420" loading="lazy" />
+        <figcaption>Dinner before the ceremony.</figcaption>
+      </figure>
+      <div>
+        <Timeline>
+          <Beat icon={Landmark} title="The Dark Shrine">An army of dancing who knows what performs some kind of resurrecting ritual at the <Term name="Dark Shrine" />. It’s pretty long, so you can stop killing your controller now.</Beat>
+          <Beat icon={Wheat} title="Dinner">Meet <Term name="Toan" /> and his mom, although the game doesn’t state her name. Toan’s got to hurry up and finish his meal, or he’s going to miss the opening ceremony.</Beat>
+          <Beat icon={Zap} title="The Genie appears">Just as Toan starts to bathe in the joyous atmosphere, ready for a good time, the <Term name="Dark Genie" /> appears and lurks about in the sky. Mass destruction ensues: dancing and prancing about while hurtling destructive beams from his body parts.</Beat>
+          <Beat icon={Star} title="Destiny">The star symbolizing Toan’s destiny has moved. This bodes for a promising future for our hero: the time has come for his destiny to be known.</Beat>
+        </Timeline>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Norune Village" id="toc-norune-village" icon="village">
+    <p>When you regain control of <Term name="Toan" />, you’ll find the land completely devoid of life.</p>
+    <ol class="ig-steps">
+      <li class="ig-panel">
+        <h3><House aria-hidden="true" />Find the chief</h3>
+        <p>Run forward and the <Term name="Village Chief" />’s house will loom into view. It has miraculously escaped the mass annihilation.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><MessageCircle aria-hidden="true" />Talk to him</h3>
+        <p>He will immediately instill the duty of going to the <Term name="Divine Beast Cave" /> to check up on good ol’ <Term name="Dran" />.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><KeyRound aria-hidden="true" />Take the key</h3>
+        <p>He gives you the <Term name="Cave Key" />, needed to unlock the huge stone doors, and fills your item bag with useful items for the excursion.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><PackageOpen aria-hidden="true" />Check the closet</h3>
+        <p>Look in the closet behind the chief to find a <Term name="Prickly" />. Then leave his house.</p>
+      </li>
+      <li class="ig-panel">
+        <h3><Compass aria-hidden="true" />Head northeast</h3>
+        <p>Go to the entrance of the Divine Beast Cave, use the Cave Key and press on.</p>
+      </li>
+    </ol>
+    <div class="ig-ch1-beside">
+      <figure class="ig-shot">
+        <img src={shot('020')} alt="Toan inside a village house beside a green cupboard" width="560" height="420" loading="lazy" />
+        <figcaption>Indoors in Norune Village.</figcaption>
+      </figure>
+      <div>
+        <Callout title="Refills" icon={RefreshCw}>You can come back to the chief anytime to have your bag refilled with useful items.</Callout>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Divine Beast Cave" id="toc-divine-beast-cave" icon="dungeon">
+    <div class="ig-stats">
+      <StatTile icon={Layers} label="Floors">B1 to B15</StatTile>
+      <StatTile icon={Orbit} label="Atla by B3">22</StatTile>
+      <StatTile icon={Cat} label="New ally">Xiao, B8</StatTile>
+      <StatTile icon={Skull} label="Boss">Dran, B15</StatTile>
+    </div>
+    <div class="ig-ch1-beside">
+      <figure class="ig-shot">
+        <img src={shot('028')} alt="A torch-lit cave tunnel" width="560" height="420" loading="lazy" />
+        <figcaption>The first tunnels of the cave.</figcaption>
+      </figure>
+      <div>
+        <ul class="ig-list">
+          <li><span>At first only the first floor is open. Start there and work your way up.</span></li>
+          <li><span>The dungeons are randomized: every time you enter, you’ll be at different parts of the floor. So there is no step-by-step route; you have to pull through yourself.</span></li>
+          <li><span>Don’t worry too much about dying. The first time you’re KOed, the <Term name="Fairy King" /> comes to your aid and imparts Georama knowledge with a Manual.</span></li>
+          <li><span>Every time you die, you’re transported outside with some items lost.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="ig-label">Floors B1 to B7</h3>
+    <ol class="ig-ch1-floors">
+      <li>
+        <span class="ig-ch1-badge">B1</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />8 Atla</li>
+            <li class="ig-chip"><House aria-hidden="true" />Macho and his house</li>
+            <li class="ig-chip"><Shield aria-hidden="true" />Dran’s Crest hunt</li>
+          </ul>
+          <p>You can choose to start building <Term name="Macho" />’s house if you’d like. Start hunting for that <Term name="Dran's Crest" /> and pick up the nice items along the way.</p>
+          <p>Don’t forget to fill up on water: look for a blue stain on the map. The question mark on the map marks the back room entrance, here a tram.</p>
+          <p>Be sure to pick up the <Term name="Tram Oil" />. The tram should be on every floor, but you can only use it once you’ve found the oil.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B2</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />8 Atla</li>
+            <li class="ig-chip"><Cat aria-hidden="true" />A wandering cat</li>
+          </ul>
+          <p>A cat runs away at the sight of Toan. Eight more Atla for the ever growing collection.</p>
+          <p>Be sure to plunder all the chests for weapons and stuff; with dungeons this randomized it’s hard to tell what you’ll get.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B3</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />6 Atla</li>
+            <li class="ig-chip"><Orbit aria-hidden="true" />22 in total</li>
+            <li class="ig-chip ig-ch1-warn"><Landmark aria-hidden="true" />Statues from here on</li>
+          </ul>
+          <p>Hey, you’re getting there! If you’re restless, go back to the empty lot and start rebuilding your town with what you have. The authors would.</p>
+          <p><Term name="Statues" /> are pretty tough unless you have <Term name="Stone Breaker" /> on your swords. You can stick in an <Term name="Undead Killer" /> as well. Attachments come from the chests: a good reason to explore the dungeons more than once.</p>
+        </div>
+      </li>
+      <li class="ig-ch1-hot">
+        <span class="ig-ch1-badge">B4</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip ig-ch1-warn"><Swords aria-hidden="true" />First duel</li>
+          </ul>
+          <p>Your first duel with a skeleton: fend off a trio of <Term name="Skeleton Soldiers" />. Follow the scrolling buttons and hit them as they pass through the white line on the left.</p>
+          <p>It ends pretty quickly. It takes precision timing and may need a little practice; if you lose, you can redo it again and again.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B5</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />5 Atla</li>
+            <li class="ig-chip"><Sword aria-hidden="true" />Nice battle ground</li>
+          </ul>
+          <p>You might want to build up your weapon on this floor. Don’t forget to search for those Atla.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B6</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />7 Atla</li>
+            <li class="ig-chip"><Cat aria-hidden="true" />A kitty glimpse</li>
+          </ul>
+          <p>Collect the seven scattered Atla and fight your way to B7.</p>
+        </div>
+      </li>
+      <li class="ig-ch1-hot">
+        <span class="ig-ch1-badge">B7</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />8 Atla</li>
+            <li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone</li>
+            <li class="ig-chip"><Shield aria-hidden="true" />Dran’s Crest</li>
+          </ul>
+          <p>The first Limited Zone: ABS goes down as you strike with your weapon, so it’s a good idea to put it away and avoid battles.</p>
+          <p>The Crest is going to be tough, especially as you want to upgrade your weapons. Blindly pick out a few victims and hope one drops it.</p>
+          <Callout kind="tip" title="Avoid the ABS handicap · tip from Dorothy Hall" icon={Lightbulb}>Go down with a recently powered up weapon and you don’t lose anything: at 0 ABS, you do not go into negative ABS.</Callout>
+        </div>
+      </li>
+    </ol>
+  </Section>
+
+  <Section title="The Lower Floors" id="toc-the-lower-floors" icon="floors">
+    <div class="ig-ch1-beside">
+      <figure class="ig-shot">
+        <img src={shot('035')} alt="Toan beside a waterfall in the cave" width="560" height="420" loading="lazy" />
+        <figcaption>A water source; water shows blue on the map.</figcaption>
+      </figure>
+      <div>
+        <Callout title="Recruit Xiao" icon={Cat}>After B8, you may want to return to the village, trigger <Term name="Toan" />’s event with the stray cat and use the <Term name="Changing Potion" /> on the little gal. <Term name="Xiao" /> joins you, and from here on things are much easier.</Callout>
+      </div>
+    </div>
+    <ol class="ig-ch1-floors">
+      <li class="ig-ch1-hot">
+        <span class="ig-ch1-badge">B8</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip ig-ch1-warn"><Swords aria-hidden="true" />Duel you can’t win</li>
+            <li class="ig-chip"><FlaskConical aria-hidden="true" />Changing Potion</li>
+          </ul>
+          <p>A mysterious young man challenges you to a duel. It’s a dud: Toan falls, at the mercy of the white-haired guy’s blade, deliberately, to protect a poor cute cat from danger.</p>
+          <p>Before leaving, the man tosses you some <Term name="Changing Potion" />. Is this kindness, or poison to suck the life force out of you? Toan isn’t supposed to drink it.</p>
+          <p>Use Xiao to jump over that chasm.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B9</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li></ul>
+          <p>Just collect the Atla. Nothing exciting or unusual.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B10</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li></ul>
+          <p>Fight. Collect Atla. Progress. Same old, same old. Lather, rinse, repeat.</p>
+        </div>
+      </li>
+      <li class="ig-ch1-hot">
+        <span class="ig-ch1-badge">B11</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: Xiao only</li>
+            <li class="ig-chip"><Shield aria-hidden="true" />Find a Dran’s Crest</li>
+          </ul>
+          <p>If you haven’t recruited her yet, now is a good time. This is pretty hard: Xiao is physically weaker than Toan and can’t take too much damage.</p>
+          <p>Your number one priority is to find a Dran’s Crest and move on (luck, probably). The authors had a hard time here.</p>
+          <p>Consider emptying the chests first, then finding the Crest. Still in trouble? Upgrade her weapon and come back later.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B12</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li></ul>
+          <p>The customary routine: collect the Atla and move on.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ig-ch1-badge">B13</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li>
+            <li class="ig-chip"><Gift aria-hidden="true" />Chests</li>
+          </ul>
+          <p>Collect Atla, grab some goodies from the chests, move on.</p>
+        </div>
+      </li>
+      <li class="ig-ch1-hot">
+        <span class="ig-ch1-badge">B14</span>
+        <div class="ig-panel ig-card">
+          <ul class="ig-chips">
+            <li class="ig-chip"><Orbit aria-hidden="true" />Remaining Atla</li>
+            <li class="ig-chip ig-ch1-warn"><Sword aria-hidden="true" />Dagger+5 or better</li>
+            <li class="ig-chip"><KeyRound aria-hidden="true" />Horned Key</li>
+          </ul>
+          <p>One floor left before the big guy. If your weapon isn’t at LEAST a <Term name="Dagger">Dagger+5</Term>, you’re in bad shape, so start training. Also try to stock up on <Term name="Repair Powder" /> and the sorts.</p>
+          <p>Gather the remaining Atla. The way to the final floor needs the Horned Key:</p>
+          <ol class="ig-flow">
+            <li><span class="ig-chip"><Orbit aria-hidden="true" /><span>Have all the Atla, or enough</span></span></li>
+            <li><span class="ig-chip"><Wind aria-hidden="true" /><span>Rebuild all of <Term name="Dran's Windmill" /></span></span></li>
+            <li><span class="ig-chip"><PackageOpen aria-hidden="true" /><span>Trigger the event: a chest is inside</span></span></li>
+            <li><span class="ig-chip"><KeyRound aria-hidden="true" /><span>Take the <Term name="Horned Key" /></span></span></li>
+          </ol>
+          <p>Whew! You might want to save, and explore those back rooms before facing the boss.</p>
+        </div>
+      </li>
+    </ol>
+  </Section>
+
+  <Section title="Back Rooms" id="toc-back-rooms" icon="key">
+    <div class="ig-ch1-beside">
+      <figure class="ig-shot">
+        <img src={shot('034')} alt="Toan walking along mine tracks in the cave" width="560" height="420" loading="lazy" />
+        <figcaption>Old tracks in the cave.</figcaption>
+      </figure>
+      <div>
+        <p>The enemies in the back rooms are generally tougher than in the dungeon itself. The plus side: very nice items and attachments.</p>
+        <p>From there, you’re on your own. Good luck.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Droplet aria-hidden="true" /><span>Find the <Term name="Tram Oil" /> in a chest on any floor</span></span></li>
+      <li><span class="ig-chip"><MapIcon aria-hidden="true" /><span>Find a red hook on your map</span></span></li>
+      <li><span class="ig-chip"><TrainFront aria-hidden="true" /><span>Look for the old rusted tram</span></span></li>
+      <li><span class="ig-chip"><Wrench aria-hidden="true" /><span>Lubricate it and ride in</span></span></li>
+    </ol>
+  </Section>
+
+  <Section title="Boss Fight: Dran" id="toc-boss-fight-dran" icon="boss" class="ig-boss">
+    <div class="ig-boss-hero">
+      <figure class="ig-boss-art">
+        <img src={`${baseUrl}/dran.jpg`} alt="Dran, a winged beast, in a dark cavern lit by floating crystals" width="520" height="360" loading="lazy" />
+        <figcaption>Dran, the guardian of the village.</figcaption>
+      </figure>
+      <div class="ig-boss-intro">
+        <p>Meet <Term name="Dran" />, a lively, cheerful guy... that’s about to tear your body apart! Get it together and fight! He is tough if you don’t know what to do.</p>
+        <div class="ig-boss-def">
+          <p class="ig-boss-shield"><Shield aria-hidden="true" /><strong>15</strong><span>DEF</span></p>
+          <div>
+            <h3 class="ig-label">Before you go down</h3>
+            <p>Have at least 15 defense for both <Term name="Toan" /> and <Term name="Xiao" />. <Term name="Fluffy Doughnuts" /> and <Term name="Fish Candy" /> raise it considerably: find them in dungeon chests, or chests outside the newly rebuilt homes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><Cat aria-hidden="true" />Xiao</p>
+        <h4><Crosshair aria-hidden="true" />Shoot his face</h4>
+        <p>Use Xiao to fling a slingshot at him in the face. He’ll get irritated and drop to the ground.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Sword aria-hidden="true" />Poke him</h4>
+        <p>Switch to Toan and let him have it with a few pokes in the butt. Going for the leg can keep you from taking damage.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Footprints aria-hidden="true" />Back off</h4>
+        <p>Remember to back up when you’ve landed a few hits, or he’ll knock you to the ground.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Repeat several times and the possessed Dran will finally give in.</span></p>
+
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Cat aria-hidden="true" />Protect Xiao</h3>
+        <p>Keep Xiao a good distance away from him to avoid any damage to her.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Wrench aria-hidden="true" />Supplies</h3>
+        <p>Use <Term name="Repair Powder" /> if you need to. The item <Term name="Dran's Feather" /> could somewhat help in the fight, though the authors wouldn’t use it.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="After the Battle" id="toc-after-the-battle" icon="sun">
+    <Timeline>
+      <Beat icon={Bird} title="Dran comes to">Upon defeat, Dran is knocked out of his trance and becomes apologetic. Mention the <Term name="Dark Genie" /> and he tells you about a similar being he calls the “<Term name="Black Demon" />.”</Beat>
+      <Beat icon={Flame} title="The Black Demon">Long ago it brought mass destruction to the world, much like the Dark Genie has now: massacre and blood after massacre... and blood.</Beat>
+      <Beat icon={Moon} title="The Moon People">The powerful magic tribe called the <Term name="Moon People" />, sickened by the demon’s reign, sealed it in a giant urn. People commemorate the day they saved the world, but now the evil has been released, and it’s up to Toan to restore peace.</Beat>
+      <Beat icon={Feather} title="The ride home">Dran offers to help you rebuild the world and save it from the Genie’s grasp. Toan hitches a ride on his back to the village, where Dran gives him the <Term name="World Map" />, except this map is “magical”. Great.</Beat>
+      <Beat icon={Trees} title="Next lead">When you reach <Term name="Matataki Village" />, seek help from the <Term name="Great Treant" />.</Beat>
+    </Timeline>
+    <div class="ig-ch1-beside">
+      <figure class="ig-shot">
+        <img src={shot('026')} alt="A rebuilt village with a windmill under a blue sky" width="560" height="420" loading="lazy" />
+        <figcaption>Norune rebuilt, windmill and all.</figcaption>
+      </figure>
+      <div>
+        <div class="ig-panel ig-card">
+          <h3 class="ig-label"><Hammer aria-hidden="true" />Before you leave Norune</h3>
+          <ul class="ig-list">
+            <li><span>Now it’s time to completely rebuild the village and fill in the patches. Make any last preparations.</span></li>
+            <li><span>Be sure to get the fishing pole from <Term name="Alnet" /> when you’ve refurnished her home. She will gladly hand it over as recompense, but don’t tell <Term name="Pike" />! See the <a href={`${baseUrl}/guide/norune1`}>Rebuilding Help</a> section for details.</span></li>
+            <li><span>When you’ve done everything there is to do in the village, go visit Dran.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <Callout kind="reward" title="Reward: your first charge attack">Dran bestows <Term name="WindMill Slash" />. It’ll come in handy. To get this attack, you must have 100% in all three categories in the Georama Analysis menu.</Callout>
+    <p>Now that you’ve taken the first step to a whole new world, it’s time to migrate to the next village: Matataki Village!</p>
+  </Section>
+
+  <p class="ig-credit">Other screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

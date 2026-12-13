@@ -2,7 +2,7 @@
    page's "On this page" list (Toc.astro), use the same picture there. */
 import {
   Amphora, Backpack, BookOpen, Castle, CircleExclamationPoint, Clock, Crown, Droplet, Fish, Gamepad2,
-  Gem, Gift, Globe, Hammer, Heart, Hourglass, KeyRound, Lightbulb, Map as MapIcon, Megaphone, MessageCircle,
+  Gem, Gift, Globe, Hammer, Heart, Hourglass, House, KeyRound, Layers, Lightbulb, Map as MapIcon, Megaphone, MessageCircle,
   Cat, Moon, Orbit, PawPrint, Skull, Sun, Sword, Swords, Users, Waves, Wheat, Zap,
 } from '@lucide/astro';
 import ChestIcon from './ChestIcon.astro';
@@ -22,6 +22,7 @@ export const headingIcons = {
   dungeon: Castle,
   festival: Wheat,
   fish: Fish,
+  floors: Layers,
   gem: Gem,
   georama: Hammer,
   gift: Gift,
@@ -42,6 +43,7 @@ export const headingIcons = {
   time: Clock,
   tip: Lightbulb,
   urn: Amphora,
+  village: House,
   water: Droplet,
   world: Globe,
 };

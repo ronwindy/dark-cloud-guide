@@ -9,12 +9,14 @@ interface Props {
   id?: string;
   /** Picture at the left of the heading, unique among the page's headings. */
   icon: HeadingIconName;
+  /** Extra class for a section with its own look (the boss fight). */
+  class?: string;
 }
-const { title, id, icon } = Astro.props;
+const { title, id, icon, class: extra } = Astro.props;
 const Icon = headingIcons[icon];
 ---
 
-<section class="ig-section">
+<section class:list={['ig-section', extra]}>
   <div class="ig-head">
     <HeadingScene />
     <Icon class="ig-head-icon" aria-hidden="true" />
