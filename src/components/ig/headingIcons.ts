@@ -1,7 +1,7 @@
 /* Line icons for the section headings (Section.astro), one per subject. Where a heading is also in a
    page's "On this page" list (Toc.astro), use the same picture there. */
 import {
-  Amphora, Backpack, BedDouble, BookOpen, Castle, CircleExclamationPoint, Clock, Crown, Droplet, Fish, Gamepad2,
+  Amphora, Backpack, Bomb, DoorOpen, FlaskConical, TrendingUp, Utensils, BedDouble, BookOpen, Castle, CircleExclamationPoint, Clock, Crown, Droplet, Fish, Gamepad2,
   Gem, Gift, Globe, Hammer, Heart, Hourglass, House, KeyRound, Landmark, Layers, Lightbulb, Map as MapIcon, Megaphone, MessageCircle,
   Anchor, Award, Beer, Bird, Flame, Pyramid, Snowflake, Cat, Medal, Shield, Sprout, Star, Moon, Orbit, PawPrint, Ship, Skull, Sun, Sword, Swords, Trees, Users, Waves, Wheat, Wind, Zap,
 } from '@lucide/astro';
@@ -18,6 +18,11 @@ export const headingIcons = {
   star: Star,
   atla: Orbit,
   bed: BedDouble,
+  bomb: Bomb,
+  door: DoorOpen,
+  flask: FlaskConical,
+  food: Utensils,
+  stats: TrendingUp,
   beer: Beer,
   bird: Bird,
   flame: Flame,

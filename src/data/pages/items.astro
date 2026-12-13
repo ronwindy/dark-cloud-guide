@@ -1,0 +1,260 @@
+---
+/* Every item the authors found, one tile each, grouped by category. [[Name]] is a game term. */
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import {
+  Amphora, Apple, ArrowUpFromLine, Ban, Banana, Bird, Bomb, BookOpen, Bug, Candy, Carrot, Cherry, Citrus, Coins, Cookie, CupSoda, Donut, Drama, Droplet, Drumstick, Eye, Feather, Fish, FlaskConical, FlaskRound, Flame, Footprints, Gem, Gift, Grip, Hammer, Hand, Heart, IceCreamBowl, KeyRound, Leaf, LifeBuoy, LogOut, Mountain, Package, PlaneTakeoff, Plus, Rocket, Shield, ShieldCheck, Skull, Snowflake, Sparkles, Sprout, Sun, Swords, Timer, Wind, Worm, Wrench, Zap, Clock,
+} from '@lucide/astro';
+
+/* [name, description, icon, tone] */
+type Item = [string, string, any, string?];
+
+const elements: Item[] = [
+  ['Thunder', 'Adds the Thunder attribute to a weapon.', Zap, 'thunder'],
+  ['Fire', 'Adds the Fire attribute to a weapon.', Flame, 'fire'],
+  ['Ice', 'Adds the Ice attribute to a weapon.', Snowflake, 'ice'],
+  ['Wind', 'Adds the Wind attribute to a weapon.', Wind, 'wind'],
+  ['Holy', 'Adds the Holy attribute to a weapon.', Sparkles, 'holy'],
+];
+
+const boosts = ['Attack+1,2,3', 'Endurance+1,2,3', 'Speed+1,2,3', 'Magic P.+1,2,3'];
+
+const gems: [string, string][] = [
+  ['Garnet', '#e0475c'], ['Pearl', '#f4efe6'], ['Aquamarine', '#7fdcd8'], ['Topaz', '#f3b64a'], ['Opal', '#cbb8f5'],
+  ['Diamond', '#d8f1ff'], ['Ruby', '#ff4d68'], ['Amethyst', '#b57cf0'], ['Emerald', '#3fd68c'], ['Sapphire', '#5b8cff'],
+  ['Peridot', '#b5dc4c'], ['Turquoise', '#35c9c0'],
+];
+
+const slayers: Item[] = [
+  ['Undead Buster', 'Undead', Skull],
+  ['Stone Breaker', 'Stone', Hammer],
+  ['Sky Hunter', 'Flying', PlaneTakeoff],
+  ['Mage Slayer', 'Mage', Sparkles],
+  ['Mimic Buster', 'Mimic', Package],
+  ['Dino Slayer', 'Dino', Footprints],
+  ['Dragon Slayer', 'Dragon', Flame],
+  ['Plant Buster', 'Plant', Sprout],
+];
+
+const food: Item[] = [
+  ['Bread', 'Restores a small amount of health.', Heart],
+  ['Cheese', 'Restores a moderate amount of health.', Gift],
+  ['Premium Chicken', 'Restores all lost health.', Drumstick],
+  ['Soap', 'Cleanses the body of sticky stuff.', Droplet],
+  ['Mellow Banana', 'Recovers HP, but will dehydrate the character.', Banana],
+  ['Fruit of Eden', 'Increases max HP by X number of points.', Apple],
+  ['Candy', 'Given to you by [[Claude]].', Candy],
+  ['Antidote Drink', 'Purifies the body of Poison status.', FlaskRound],
+  ['Stamina Drink', 'Raises power, which increases gradually.', ArrowUpFromLine],
+  ['Regular Water', 'Quenches some of the Thirst Meter.', CupSoda],
+  ['Tasty Water', 'Quenches a majority of the Thirst Meter.', CupSoda],
+  ['Premium Water', 'Quenches the Thirst Meter completely.', CupSoda],
+  ['Mighty Healing', 'Heals all conditions.', Plus],
+];
+
+/* [food, character, icon] */
+const favourites: [string, string, any][] = [
+  ['Fluffy Doughnut', 'Toan', Donut],
+  ['Fish Candy', 'Xiao', Candy],
+  ['Grass Cake', 'Goro', Leaf],
+  ['Witch Parfait', 'Ruby', IceCreamBowl],
+  ['Scorpion Jerky', 'Ungaga', Bug],
+  ['Carrot Cookie', 'Osmond', Cookie],
+];
+
+const thrown: Item[] = [
+  ['Bomb', 'Explodes for major damage to the enemy.', Bomb],
+  ['Stone', 'Inflicts a small amount of damage on an enemy.', Mountain],
+  ['Lightning Gem', 'Lightning-based attack on an enemy.', Zap, 'thunder'],
+  ['Inferno Gem', 'Fire-based attack on the enemy.', Flame, 'fire'],
+  ['Blizzard Gem', 'Ice-based attack on the enemy.', Snowflake, 'ice'],
+  ['WhirlWind Gem', 'Wind-based attack on the enemy.', Wind, 'wind'],
+  ['Sacred Gem', 'Holy-based attack on the enemy.', Sparkles, 'holy'],
+  ['Throbbin Cherry', 'A fruit that allows time to be stopped.', Cherry],
+  ['Poisonous Apple', 'Afflicts Poison status if thrown at an enemy.', Apple],
+  ['Bomb Nuts', 'Explodes for major damage to the enemy.', Bomb],
+  ['Gooey Peach', 'Afflicts Gooey status if thrown at an enemy.', Citrus],
+];
+
+const powders: Item[] = [
+  ['Repair Powder', 'Repairs worn-out weapons to new.', Wrench],
+  ['Auto-Repair', 'Automatically repairs weapons about to break.', Timer],
+  ['Revival Powder', 'Revives fallen characters.', LifeBuoy],
+  ['PowerUp Powder', 'Powers up a weapon’s grade.', ArrowUpFromLine],
+  ['Escape Powder', 'Escape from dungeons.', LogOut],
+  ['Stand-in Powder', 'Choose an alternate ally over a fallen character.', FlaskConical],
+];
+
+const bait = ['Petite Fish', 'Mimi', 'Minon', 'Potato Cake', 'Carrot', 'Battan'];
+const baitIcons: Record<string, any> = { 'Petite Fish': Fish, Carrot, 'Potato Cake': Cookie };
+
+const keys: Item[] = [
+  ['Cave Key', 'Unlocks the doors to the [[Divine Beast Cave]].', KeyRound],
+  ['Dran’s Crest', 'Opens floor doors to the [[Divine Beast Cave]].', Shield],
+  ['Bone Key', 'Unlocks special doors on some dungeon floors.', KeyRound],
+  ['Horned Key', 'Key to unlock [[Dran]]’s chamber.', KeyRound],
+  ['Pointy Chestnut', 'One of three keys in [[Wise Owl Forest]].', Leaf],
+  ['Red Berry', 'One of three keys in [[Wise Owl Forest]].', Cherry],
+  ['Shiny Stone', 'One of three keys in [[Wise Owl Forest]].', Gem],
+  ['Mustache Key', 'Unlocks special doors on some dungeon floors.', KeyRound],
+  ['Hook', 'Acts as a pulley to the next deck.', Grip],
+  ['ShipCabin Key', 'Unlocks special doors on some dungeon floors.', KeyRound],
+  ['King’s Slate', 'Opens the door to the next level in the [[Sun & Moon Temple]].', KeyRound],
+  ['Stone Key', 'Unlocks special doors on some dungeon floors.', KeyRound],
+  ['Gunpowder', 'Allows you to fire the cannons on the moon.', Bomb],
+  ['Handle', 'Used to lower bridges on the [[Moon Sea]].', Wrench],
+  ['Clock Hands', 'Allows you to activate the clock faces.', Clock],
+  ['Pitchdark Key', 'Opens locked doors in the [[Gallery of Time]].', KeyRound],
+  ['Black Knight C.', 'Opens the door to the next level in [[Demon Shaft]].', Swords],
+  ['Silver Key', 'Opens locked gates in the [[Demon Shaft]].', KeyRound],
+];
+
+const keyItems: Item[] = [
+  ['Changing Potion', 'Used to change [[Xiao]] into a human-cat.', FlaskConical],
+  ['Moon Grass Seed', 'Used to make a plant grow in a special area.', Sprout],
+  ['Music Box Key', 'Used to unlock the Music Box in [[Shipwreck]].', KeyRound],
+  ['Ointment Leaf', 'A cure-all medicine can be made from this item.', Leaf],
+  ['Foundation', 'Works like facial cream for girls.', Drama],
+  ['Clay Doll', 'A rare antique clay doll.', Amphora],
+];
+
+const backfloor: Item[] = [
+  ['Tram Oil', 'Lubricates the rusted trams to the back.', Droplet],
+  ['Sun Dew', 'Accelerates a plant’s growth.', Sun],
+  ['Flapping Fish', 'Lures the “master” to the surface.', Fish],
+  ['Secret Path Key', 'Opens the path for the coffin to travel.', KeyRound],
+  ['Bravery Launch', 'Allows you to take a leap on the moon.', Rocket],
+  ['Flapping Duster', 'Allows access to back levels in the [[Gallery of Time]].', Bird],
+  ['Crystal Eye', 'Allows access to back levels in [[Demon Shaft]].', Eye],
+];
+
+const misc: Item[] = [
+  ['Dran’s Feather', 'Fast movement that eventually wears off.', Feather],
+  ['Treasure Key', 'Actually, a key for treasure chests.', KeyRound],
+  ['Manual', 'Tutorials, given to you by the [[Fairy King]].', BookOpen],
+  ['Pocket', 'Increases the number of items stored in the pouch.', Hand],
+  ['Gourd', 'Increases the max value of the Thirst Meter.', CupSoda],
+  ['Gold Bullion', 'Item price no change.', Coins],
+  ['Antidote Amulet', 'Prevents Poison status for a while.', ShieldCheck],
+  ['A.F. Amulet', 'Prevents Freeze status for a while.', ShieldCheck],
+  ['A.G. Amulet', 'Prevents Gooey status for a while.', ShieldCheck],
+  ['A.C. Amulet', 'Prevents Curse status for a while.', ShieldCheck],
+  ['Ice Block', 'Refrigerates fish to prevent spoiling.', Snowflake],
+  ['Rotten Fish', 'Any ideas on what this does? (The authors’ own question.)', Ban],
+];
+
+const rich = (text: string) =>
+  text.split(/\[\[(.+?)\]\]/).map((part, i) => ({ part, term: i % 2 === 1 }));
+---
+
+<div class="ig">
+  <Section title="Attachments" id="toc-attachments" icon="gem">
+    <h3 class="ig-label"><Sparkles aria-hidden="true" />Elements</h3>
+    <ul class="ig-items">
+      {elements.map(([name, text, Icon, tone]) => (
+        <li class="ig-panel" data-tone={tone}><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{text}</p></div></li>
+      ))}
+    </ul>
+
+    <h3 class="ig-label"><ArrowUpFromLine aria-hidden="true" />Stat boosts</h3>
+    <p>Each adds X number of characteristics to a weapon.</p>
+    <ul class="ig-chips">
+      {boosts.map((name) => <li class="ig-chip"><ArrowUpFromLine aria-hidden="true" />{name}</li>)}
+    </ul>
+
+    <h3 class="ig-label"><Gem aria-hidden="true" />Gems</h3>
+    <p>Each is a gem that can be attached to a weapon.</p>
+    <ul class="ig-chips">
+      {gems.map(([name, colour]) => <li class="ig-chip ig-items-gem" style={`--tone: ${colour}`}><Gem aria-hidden="true" />{name}</li>)}
+    </ul>
+    <Callout title="Sun" icon={Sun}>A unique gem attachment for weapons.</Callout>
+
+    <h3 class="ig-label"><Swords aria-hidden="true" />Slayers</h3>
+    <p>Each makes a weapon more effective against one enemy type.</p>
+    <ul class="ig-items ig-items--slim">
+      {slayers.map(([name, type, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p>Against <strong>{type}</strong> enemies</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Food Types" id="toc-food-types" icon="food">
+    <ul class="ig-items">
+      {food.map(([name, text, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{rich(text).map((s) => (s.term ? <Term name={s.part} /> : s.part))}</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Stat Increase" id="toc-stat-increase" icon="stats">
+    <p>Each is a character’s favourite food and increases that character’s defense.</p>
+    <ul class="ig-items ig-items--slim">
+      {favourites.map(([name, who, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p><Term name={who} /> · defense up</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Throw Items" id="toc-throw-items" icon="bomb">
+    <ul class="ig-items">
+      {thrown.map(([name, text, Icon, tone]) => (
+        <li class="ig-panel" data-tone={tone}><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{text}</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Powders" id="toc-powders" icon="flask">
+    <ul class="ig-items">
+      {powders.map(([name, text, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{text}</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Fishing Items" id="toc-fishing-items" icon="fish">
+    <ul class="ig-items">
+      <li class="ig-panel"><Fish aria-hidden="true" /><div><h4>Fishing Rod</h4><p>Given to you by <Term name="Alnet" /> to go fishing.</p></div></li>
+      <li class="ig-panel"><Worm aria-hidden="true" /><div><h4>Prickly</h4><p>The first fishing bait <Term name="Toan" /> can get.</p></div></li>
+    </ul>
+    <h3 class="ig-label"><Worm aria-hidden="true" />Bait found in dungeons</h3>
+    <ul class="ig-chips">
+      {bait.map((name) => {
+        const Icon = baitIcons[name] ?? Worm;
+        return <li class="ig-chip"><Icon aria-hidden="true" />{name}</li>;
+      })}
+    </ul>
+  </Section>
+
+  <Section title="Dungeon Keys" id="toc-dungeon-keys" icon="key">
+    <ul class="ig-items">
+      {keys.map(([name, text, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{rich(text).map((s) => (s.term ? <Term name={s.part} /> : s.part))}</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Key Items" id="toc-key-items" icon="star">
+    <ul class="ig-items">
+      {keyItems.map(([name, text, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{rich(text).map((s) => (s.term ? <Term name={s.part} /> : s.part))}</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Backfloor Items" id="toc-backfloor-items" icon="door">
+    <ul class="ig-items">
+      {backfloor.map(([name, text, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{rich(text).map((s) => (s.term ? <Term name={s.part} /> : s.part))}</p></div></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Miscellaneous" id="toc-miscellaneous" icon="potion">
+    <ul class="ig-items">
+      {misc.map(([name, text, Icon]) => (
+        <li class="ig-panel"><Icon aria-hidden="true" /><div><h4>{name}</h4><p>{rich(text).map((s) => (s.term ? <Term name={s.part} /> : s.part))}</p></div></li>
+      ))}
+    </ul>
+  </Section>
+</div>

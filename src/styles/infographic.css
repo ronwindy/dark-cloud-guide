@@ -979,3 +979,20 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig .ig-bosses-tag{font-family:'Almendra SC','Cinzel',Georgia,serif;font-size:1.35rem;line-height:1.3;color:#ffc3b6}
 .ig-boss-art.ig-bosses-art{flex:1 1 17rem;max-width:30rem;margin:0 auto}
 .ig-bosses-art img{box-shadow:0 0 0 4px rgba(11,9,25,.9),0 0 0 5px rgba(240,216,138,.45),0 0 28px rgba(157,111,240,.35)}
+
+/* ---------- Item list: one tile per item ---------- */
+
+.ig-items { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 0.6rem; }
+.ig-items--slim { grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); }
+.ig-items li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.7rem 0.9rem; }
+.ig-items li > svg { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; color: var(--tone, #f6e7b4); }
+.ig-items h4 { margin: 0; font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-weight: 400; font-size: 1.15rem; line-height: 1.25; word-spacing: 0.25em; color: #f6e7b4; }
+.ig-items p { margin: 0; font-size: 0.9rem; line-height: 1.45; color: #d9d4ee; }
+.ig-items [data-tone='thunder'] { --tone: #ffe066; }
+.ig-items [data-tone='fire'] { --tone: #ff8a5c; }
+.ig-items [data-tone='ice'] { --tone: #9fd8ff; }
+.ig-items [data-tone='wind'] { --tone: #7fe6b0; }
+.ig-items [data-tone='holy'] { --tone: #fff3c4; }
+.ig-chip.ig-items-gem > svg { color: var(--tone); }
+.ig-section-body > h3.ig-label { margin-top: 0.5rem; }
+.ig-section-body > h3.ig-label:first-child { margin-top: 0; }

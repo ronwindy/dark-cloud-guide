@@ -482,7 +482,20 @@
       "id": "items",
       "title": "Item List",
       "group": "Item List",
-      "file": "items.txt"
+      "file": "items.astro",
+      "lead": { "icon": "book", "text": "Only items the authors found in the game themselves, sorted by category; the list may not be complete." },
+      "toc": [
+        { "id": "toc-attachments", "title": "Attachments", "icon": "gem" },
+        { "id": "toc-food-types", "title": "Food Types", "icon": "food" },
+        { "id": "toc-stat-increase", "title": "Stat Increase", "icon": "stats" },
+        { "id": "toc-throw-items", "title": "Throw Items", "icon": "bomb" },
+        { "id": "toc-powders", "title": "Powders", "icon": "flask" },
+        { "id": "toc-fishing-items", "title": "Fishing Items", "icon": "fish" },
+        { "id": "toc-dungeon-keys", "title": "Dungeon Keys", "icon": "key" },
+        { "id": "toc-key-items", "title": "Key Items", "icon": "star" },
+        { "id": "toc-backfloor-items", "title": "Backfloor Items", "icon": "door" },
+        { "id": "toc-miscellaneous", "title": "Miscellaneous", "icon": "potion" }
+      ]
     },
     {
       "id": "tips1",
