@@ -1,5 +1,5 @@
 ---
-/* Infographic section: one frosted frame, with a moonlit-village band (line icon, gilded title) on top
+/* Infographic section: one frosted frame, with a moonlit-village band (line icon, ornate silver title) on top
    of its content. */
 import { headingIcons, type HeadingIconName } from './headingIcons';
 import HeadingScene from './HeadingScene.astro';
@@ -21,6 +21,9 @@ const Icon = headingIcons[icon];
     <HeadingScene />
     <Icon class="ig-head-icon" aria-hidden="true" />
     <h2 class="ig-h2" id={id}>{title}</h2>
+    <svg class="ig-head-spark ig-tw" viewBox="0 0 14 14" aria-hidden="true">
+      <path d="M7 0c.4 4.2 2.8 6.6 7 7-4.2.4-6.6 2.8-7 7-.4-4.2-2.8-6.6-7-7 4.2-.4 6.6-2.8 7-7Z" />
+    </svg>
   </div>
   <div class="ig-section-body">
     <slot />
