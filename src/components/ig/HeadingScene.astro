@@ -1,0 +1,44 @@
+---
+/* The moonlit village painted into a section heading band: moon, stars, hills, houses, a windmill.
+   Anchored bottom right, so narrow bands keep the moon and houses. Animated in infographic.css. */
+const haloId = `halo-${Math.random().toString(36).slice(2, 8)}`;
+const sparkle = 'M7 0c.4 4.2 2.8 6.6 7 7-4.2.4-6.6 2.8-7 7-.4-4.2-2.8-6.6-7-7 4.2-.4 6.6-2.8 7-7Z';
+---
+
+<svg class="ig-scene" viewBox="0 0 1060 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id={haloId}>
+      <stop offset="0" stop-color="#fff0c0" stop-opacity=".75" />
+      <stop offset=".35" stop-color="#b99cff" stop-opacity=".45" />
+      <stop offset="1" stop-color="#b99cff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle class="ig-scene-halo" cx="985" cy="38" r="96" fill={`url(#${haloId})`} />
+  <circle cx="985" cy="38" r="30" fill="#ffefbf" />
+  <g fill="#f0d68e">
+    <circle cx="975" cy="31" r="5" />
+    <circle cx="994" cy="50" r="7" />
+    <circle cx="997" cy="27" r="3" />
+  </g>
+  <g fill="#fff4c8">
+    <circle class="ig-tw" cx="420" cy="20" r="1.2" />
+    <circle class="ig-tw ig-tw--2" cx="505" cy="38" r=".9" />
+    <circle class="ig-tw ig-tw--3" cx="590" cy="14" r="1.4" />
+    <circle class="ig-tw ig-tw--2" cx="668" cy="30" r="1" />
+    <circle class="ig-tw" cx="742" cy="12" r="1.1" />
+    <circle class="ig-tw ig-tw--3" cx="836" cy="34" r="1.3" />
+    <circle class="ig-tw ig-tw--2" cx="906" cy="10" r="1" />
+    <circle class="ig-tw" cx="1044" cy="18" r="1.2" />
+    <path class="ig-tw ig-tw--3" d={sparkle} transform="translate(550 19) scale(.71)" />
+    <path class="ig-tw" d={sparkle} transform="translate(777 18)" />
+    <path class="ig-tw ig-tw--2" d={sparkle} transform="translate(876 14) scale(.57)" />
+  </g>
+  <path d="M300 80C420 62 480 46 590 52s170 22 260 8 140-30 210-18v38z" fill="#2c1d70" />
+  <path d="M360 80c90-6 150-22 240-18s140 16 230 4 150-6 230-8v22z" fill="#170f45" />
+  <path fill="#100a33" d="M686 68V55l10-8 10 8v13zM712 68V58l8-7 8 7v10zM760 68V54l11-9 11 9v14zM826 66l5-26h7l5 26z" />
+  <path class="ig-scene-sails" stroke="#100a33" stroke-width="3" stroke-linecap="round" d="M834 40l-14-14M834 40l14-14M834 40l14 14M834 40l-14 14" />
+  <g fill="#ffc861">
+    <path class="ig-tw ig-tw--2" d="M693 58h5v5h-5zM718 60h4v4h-4z" />
+    <path class="ig-tw ig-tw--3" d="M768 57h5v6h-5z" />
+  </g>
+</svg>

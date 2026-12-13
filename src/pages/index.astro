@@ -1,26 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/ig/Section.astro';
-import { emblemDefs, type EmblemName } from '../components/ig/emblems';
+import type { HeadingIconName } from '../components/ig/headingIcons';
 import project from '../../project.config.json';
 import { getPages, getToc } from '../lib/guideData';
 import '../styles/infographic.css';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Heading emblem and one-line description per sidebar group (`group` in manifest.json). */
-const SECTIONS: Record<string, { emblem: EmblemName; desc: string }> = {
-  'Prologue': { emblem: 'gift', desc: 'What this guide is and what is in it' },
-  'Controls & Gameplay': { emblem: 'controller', desc: 'Exploring, battling and fishing' },
-  'Dark Story': { emblem: 'world', desc: 'The tale so far, and who is in it' },
-  'Walkthrough': { emblem: 'map', desc: 'Norune to the Gallery of Time, plus the Demon Shaft' },
-  'Rebuilding the Villages': { emblem: 'georama', desc: 'Where every house and villager goes' },
-  'All Things Weapons': { emblem: 'swords', desc: 'Stats, evolutions, flowcharts, attachments' },
-  'Bestiary': { emblem: 'bestiary', desc: 'Every monster from Alexander to Yammich' },
-  'Boss Strategies': { emblem: 'duel', desc: 'How to bring down each boss' },
-  'Item List': { emblem: 'chest', desc: 'Everything you can pick up' },
-  'Miscellaneous': { emblem: 'tip', desc: 'Tips, tricks and questions' },
-  'Outro': { emblem: 'news', desc: 'Credits and legal' },
+/** Heading icon and one-line description per sidebar group (`group` in manifest.json). */
+const SECTIONS: Record<string, { icon: HeadingIconName; desc: string }> = {
+  'Prologue': { icon: 'gift', desc: 'What this guide is and what is in it' },
+  'Controls & Gameplay': { icon: 'controller', desc: 'Exploring, battling and fishing' },
+  'Dark Story': { icon: 'world', desc: 'The tale so far, and who is in it' },
+  'Walkthrough': { icon: 'map', desc: 'Norune to the Gallery of Time, plus the Demon Shaft' },
+  'Rebuilding the Villages': { icon: 'georama', desc: 'Where every house and villager goes' },
+  'All Things Weapons': { icon: 'swords', desc: 'Stats, evolutions, flowcharts, attachments' },
+  'Bestiary': { icon: 'bestiary', desc: 'Every monster from Alexander to Yammich' },
+  'Boss Strategies': { icon: 'boss', desc: 'How to bring down each boss' },
+  'Item List': { icon: 'chest', desc: 'Everything you can pick up' },
+  'Miscellaneous': { icon: 'tip', desc: 'Tips, tricks and questions' },
+  'Outro': { icon: 'news', desc: 'Credits and legal' },
 };
 
 const pageUrl = (id: string) => `${baseUrl}/guide/${id}`;
@@ -64,11 +64,10 @@ const groups = getToc();
     </header>
 
     <div class="home-sections" id="sections">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" set:html={emblemDefs} />
       {groups.map((g) => {
         const meta = SECTIONS[g.group];
         return (
-          <Section title={g.group} emblem={meta?.emblem ?? 'contents'}>
+          <Section title={g.group} icon={meta?.icon ?? 'contents'}>
             {meta && <p>{meta.desc}</p>}
             <ul class:list={['home-pages', { 'home-pages--wide': g.group === 'Walkthrough', 'home-pages--single': g.entries.length === 1 }]}>
               {g.entries.map((p) => (

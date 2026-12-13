@@ -1,36 +1,24 @@
 ---
-/* Infographic section: one frame, with a ribbon band (gilded title, stardust trail, painted emblem) on top of its content. */
-import { emblems, type EmblemName } from './emblems';
+/* Infographic section: one frosted frame, with a moonlit-village band (line icon, gilded title) on top
+   of its content. */
+import { headingIcons, type HeadingIconName } from './headingIcons';
+import HeadingScene from './HeadingScene.astro';
 
 interface Props {
   title: string;
   id?: string;
-  /** Painted picture at the right of the heading, unique among the page's headings. */
-  emblem: EmblemName;
+  /** Picture at the left of the heading, unique among the page's headings. */
+  icon: HeadingIconName;
 }
-const { title, id, emblem } = Astro.props;
+const { title, id, icon } = Astro.props;
+const Icon = headingIcons[icon];
 ---
 
 <section class="ig-section">
   <div class="ig-head">
+    <HeadingScene />
+    <Icon class="ig-head-icon" aria-hidden="true" />
     <h2 class="ig-h2" id={id}>{title}</h2>
-    <span class="ig-head-trail" aria-hidden="true">
-      <svg viewBox="0 0 600 112" preserveAspectRatio="xMaxYMid slice">
-        <circle cx="90" cy="62" r=".7" opacity=".35" />
-        <circle cx="160" cy="48" r=".9" opacity=".45" />
-        <circle cx="228" cy="70" r=".8" opacity=".5" />
-        <circle cx="290" cy="52" r="1.2" opacity=".65" />
-        <path d="M352 62.5q.25 3.25 3.5 3.5-3.25.25-3.5 3.5-.25-3.25-3.5-3.5 3.25-.25 3.5-3.5z" opacity=".7" />
-        <circle cx="400" cy="40" r="1.2" opacity=".75" />
-        <circle cx="440" cy="70" r="1.4" opacity=".8" />
-        <path d="M490 40q.4 5.6 6 6-5.6.4-6 6-.4-5.6-6-6 5.6-.4 6-6z" opacity=".9" />
-        <circle cx="526" cy="74" r="1.5" />
-        <path d="M566 52q.6 7.4 8 8-7.4.6-8 8-.6-7.4-8-8 7.4-.6 8-8z" />
-      </svg>
-    </span>
-    <span class="ig-head-emblem" aria-hidden="true">
-      <svg viewBox="0 0 100 100" set:html={emblems[emblem]} />
-    </span>
   </div>
   <div class="ig-section-body">
     <slot />
