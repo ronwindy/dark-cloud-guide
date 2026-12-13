@@ -204,52 +204,71 @@
       ]
     },
     {
-      "id": "matataki1",
-      "title": "Matataki Village (1/2)",
+      "id": "matataki",
+      "title": "Matataki Village",
       "group": "Rebuilding the Villages",
-      "file": "matataki1.txt"
+      "file": "matataki.astro",
+      "lead": { "icon": "hammer", "text": "Torches, moats and mounds: what every villager in the woods wants." },
+      "toc": [
+        { "id": "toc-rebuilding-matataki", "title": "Rebuilding Matataki", "icon": "house" },
+        { "id": "toc-village-maps", "title": "Village Maps", "icon": "map" },
+        { "id": "toc-the-houses", "title": "The Houses", "icon": "bed" },
+        { "id": "toc-shop-wells-watermills", "title": "Shop, Wells & Watermills", "icon": "droplet" }
+      ]
     },
     {
-      "id": "matataki2",
-      "title": "Matataki Village (2/2)",
+      "id": "queens",
+      "title": "Queens",
       "group": "Rebuilding the Villages",
-      "file": "matataki2.txt"
-    },
-    {
-      "id": "queens1",
-      "title": "Queens (1/2)",
-      "group": "Rebuilding the Villages",
-      "file": "queens1.txt"
-    },
-    {
-      "id": "queens2",
-      "title": "Queens (2/2)",
-      "group": "Rebuilding the Villages",
-      "file": "queens2.txt"
+      "file": "queens.astro",
+      "lead": { "icon": "hammer", "text": "A seaport to put back together: a sheriff, a king and a street full of carts." },
+      "toc": [
+        { "id": "toc-rebuilding-queens", "title": "Rebuilding Queens", "icon": "house" },
+        { "id": "toc-village-map", "title": "Village Map", "icon": "map" },
+        { "id": "toc-sheriff-stores-king", "title": "Sheriff, Stores & King", "icon": "crown" },
+        { "id": "toc-cathedral-storage-fortunes", "title": "Cathedral, Storage & Fortunes", "icon": "landmark" },
+        { "id": "toc-carts-landmarks", "title": "Carts & Landmarks", "icon": "waves" }
+      ]
     },
     {
       "id": "muska",
       "title": "Muska Lacka",
       "group": "Rebuilding the Villages",
-      "file": "muska.txt"
+      "file": "muska.astro",
+      "lead": { "icon": "hammer", "text": "One fixed pattern, so that every house keeps its pole guardian." },
+      "toc": [
+        { "id": "toc-rebuilding-muska-lacka", "title": "Rebuilding Muska Lacka", "icon": "sun" },
+        { "id": "toc-village-map", "title": "Village Map", "icon": "map" },
+        { "id": "toc-totem-poles", "title": "Totem Poles", "icon": "users" },
+        { "id": "toc-houses-oasis", "title": "Houses & Oasis", "icon": "bed" }
+      ]
     },
     {
-      "id": "moonfac1",
-      "title": "Moon Factory (1/2)",
+      "id": "moonfac",
+      "title": "Moon Factory",
       "group": "Rebuilding the Villages",
-      "file": "moonfac1.txt"
-    },
-    {
-      "id": "moonfac2",
-      "title": "Moon Factory (2/2)",
-      "group": "Rebuilding the Villages",
-      "file": "moonfac2.txt"
+      "file": "moonfac.astro",
+      "lead": { "icon": "hammer", "text": "Fourteen pieces to stand the Sun Giant back up." },
+      "toc": [
+        { "id": "toc-rebuilding-the-sun-giant", "title": "Rebuilding the Sun Giant", "icon": "sun" },
+        { "id": "toc-factory-map", "title": "Factory Map", "icon": "map" },
+        { "id": "toc-head-torso", "title": "Head & Torso", "icon": "crown" },
+        { "id": "toc-arms", "title": "Arms", "icon": "swords" },
+        { "id": "toc-legs-lookout", "title": "Legs & Lookout", "icon": "layers" }
+      ]
     },
     {
       "id": "gallery",
       "title": "Gallery of Time",
       "group": "Rebuilding the Villages",
-      "file": "gallery.txt"
+      "file": "gallery.astro",
+      "lead": { "icon": "hammer", "text": "No georama here: twelve memories of Seda to piece together." },
+      "toc": [
+        { "id": "toc-memories-of-seda", "title": "Memories of Seda", "icon": "hourglass" },
+        { "id": "toc-crown-campaign", "title": "Crown & Campaign", "icon": "crown" },
+        { "id": "toc-war-dark-power", "title": "War & Dark Power", "icon": "swords" },
+        { "id": "toc-loss-departure", "title": "Loss & Departure", "icon": "moon" }
+      ]
     },
     {
       "id": "wintro",

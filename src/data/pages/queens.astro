@@ -1,0 +1,147 @@
+---
+import { Anchor, Car, Church, Eye, Fish, Footprints, Landmark, Mountain, Shield, Store, Waves, MapPin } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import BuildCard from '../../components/ig/BuildCard.astro';
+import VillageMap from '../../components/ig/VillageMap.astro';
+import VillageKey from '../../components/ig/VillageKey.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
+/* In the guide's order; the number is the pin on the map and the badge on the build card. */
+const builds = [
+  { slug: 'sheriff', title: 'Sheriff’s Office', icon: Shield, spot: 'Next to King’s Hideout', who: ['Wilder', 'Wilder’s assistant, Sam'], parts: ['Bicycle', 'Prison ×2', 'Sign'] },
+  { slug: 'jack', title: 'Jack’s Store', icon: Waves, spot: 'Near the water', who: ['Jack'], parts: ['Annex Room', 'Chimney', 'Lamp', 'Sign', 'Sunshade'] },
+  { slug: 'joker', title: 'Joker’s Store', icon: Footprints, spot: 'Far from the Sheriff', who: ['Joker'], parts: ['Chimney', 'Lamp', 'Sign', 'Sunshade'] },
+  { slug: 'king', title: 'King’s Hideout', icon: Car, spot: 'Road leading from the car', who: ['King', 'King’s lackey no. 1, Stew', 'King’s lackey no. 2, Jake'], parts: ['Car', 'Lamp', 'Sunshade'] },
+  { slug: 'cathedral', title: 'Cathedral', icon: Church, spot: 'Entrance facing the water', who: ['Mark', 'Phil'], parts: ['Hat Shaped Roof', 'Torch'] },
+  { slug: 'basker', title: 'Basker’s Shop', icon: Mountain, spot: 'Higher ground, by the entrance', who: ['Basker'], parts: ['Chimney', 'Lamp', 'Second Floor', 'Sign', 'Sunshade'] },
+  { slug: 'divining', title: 'Divining House', icon: Eye, spot: 'Emblem facing sunrise', who: ['Yaya'], parts: ['Sign', 'Snake'] },
+  { slug: 'lana', title: 'Lana’s Cart', icon: MapPin, spot: 'Near her son, Jake', who: ['Lana'], parts: ['Pushcart (fruit) ×3'] },
+  { slug: 'ruty', title: 'Ruty’s Cart', icon: Anchor, spot: 'By the ramp to the water', who: ['Ruty'], parts: ['Pushcart (fish) ×3'] },
+  { slug: 'suzy', title: 'Suzy’s Cart', icon: Store, spot: 'Near the water fountain', who: ['Suzy'], parts: ['Keg', 'Lamp', 'Pushcart', 'Urn'] },
+  { slug: 'fountain', title: 'Fountain', icon: Fish, spot: 'Near Suzy’s cart', who: [], parts: ['Pillar', 'Spout', 'Water’s Surface'] },
+  { slug: 'tower', title: 'Leaning Tower', icon: Landmark, spot: 'Anywhere', who: [], parts: ['Tower 2nd floor', 'Tower 3rd floor'] },
+].map((b, i) => ({ ...b, n: i + 1 }));
+const [sheriff, jack, joker, king, cathedral, basker, divining, lana, ruty, suzy, fountain, tower] = builds;
+---
+
+<div class="ig">
+  <Section title="Rebuilding Queens" id="toc-rebuilding-queens" icon="village">
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('101')} alt="A sandy seaport street under a bright sky" width="560" height="420" loading="lazy" />
+        <figcaption>The seaport of Queens.</figcaption>
+      </figure>
+      <div>
+        <ul class="ig-list">
+          <li><span><Term name="Queens" /> is a quiet little seaport village where all the latest trends and items are.</span></li>
+          <li><span>It has a “ruler”, <Term name="King" />, whom you need to pay taxes to.</span></li>
+          <li><span>Vendors sell fresh fish, water and fruits, and there are weapon, item and gem/attachment shops.</span></li>
+          <li><span>And the ever-popular <Term name="Leaning Tower" />, plucked straight from Italy.</span></li>
+        </ul>
+      </div>
+    </div>
+    <Callout kind="reward" title="Reward for 100%">Get 100% in all three categories of the Georama Analysis and you get <Term name="Macho Sword" />!</Callout>
+  </Section>
+
+  <Section title="Village Map" id="toc-village-map" icon="map">
+    <VillageMap
+      width={740} height={530} builds={builds}
+      label="Bird’s-eye map of the rebuilt Queens"
+      caption="One layout that works, drawn after the authors’ map. Numbers jump to each build."
+      pins={[[1, 580, 386], [2, 500, 48], [3, 30, 272], [4, 520, 318], [5, 60, 400], [6, 612, 48], [7, 200, 316], [8, 634, 318], [9, 538, 436], [10, 524, 166], [11, 624, 176], [12, 112, 346]]}
+      houses={[[500, 48, 66, 44], [612, 48, 88, 44], [524, 166, 56, 52], [520, 318, 74, 50], [634, 318, 58, 50], [580, 386, 68, 42], [538, 436, 58, 30], [30, 272, 66, 46], [200, 316, 62, 36]]}
+      names={[[533, 112, 'Jack’s'], [656, 112, 'Basker’s'], [552, 242, 'Suzy’s'], [660, 244, 'Fountain'], [566, 310, 'King’s'], [668, 390, 'Lana’s'], [632, 448, 'Sheriff’s'], [566, 488, 'Ruty’s'], [66, 340, 'Joker’s'], [232, 374, 'Divining'], [118, 390, 'Leaning Tower'], [182, 448, 'Cathedral']]}
+      smallNames={[[150, 150, 'Empty Space'], [385, 150, 'Water'], [385, 320, 'Water'], [509, 282, 'Road'], [430, 18, 'Entrance'], [386, 522, 'To the docks']]}
+      trees={[[570, 112], [650, 128], [506, 224], [130, 280], [668, 280], [30, 400], [690, 390]]}
+    >
+      <Fragment slot="under">
+        <path d="M290 0V496M480 0V496M0 208H290M480 248H740" stroke="#5a5480" stroke-width="3" />
+        <rect x="360" y="24" width="52" height="482" rx="6" fill="#2b5c9e" stroke="#6ea8e8" stroke-width="1.5" />
+        <path d="M376 80h20M376 220h20M376 420h20M376 480l10 12 10-12" fill="none" stroke="#9cc8f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M509 256V496" stroke="#6b5a44" stroke-width="20" />
+        <rect x="2" y="2" width="736" height="494" fill="none" stroke="#5a5480" stroke-width="4" stroke-dasharray="12 8" />
+      </Fragment>
+      <Fragment slot="over">
+        <rect x="624" y="176" width="68" height="46" rx="10" fill="#2b5c9e" stroke="#cfc8ea" stroke-width="3" />
+        <circle cx="112" cy="346" r="28" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+        <circle cx="112" cy="346" r="13" fill="#6d4a9e" />
+        <path d="M60 400H210V432H172V466H108V432H60Z" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+        <path d="M400 4l20 20M420 4l-20 20" stroke="#ff9a86" stroke-width="5" stroke-linecap="round" />
+      </Fragment>
+    </VillageMap>
+    <VillageKey builds={builds} legend={[['exit', 'Town entrance'], ['water', 'Water, leading to the docks'], ['palm', 'Palm tree']]} />
+  </Section>
+
+  <Section title="Sheriff, Stores & King" id="toc-sheriff-stores-king" icon="spirit">
+    <BuildCard b={sheriff}>
+      <Fragment slot="where">The sheriff keeps Queens safe, and <Term name="King" /> is definitely up to something: place his office adjacent to King’s Hideout. He also needs two prison cells. You might want to remind him that the interior may need a little renovating.</Fragment>
+      <Fragment slot="reward"><Term name="Wilder" /> and co. are back in operation. <Term name="Toan" /> asks about the <Term name="Moon Orb" />; Wilder knows nothing about it, but says the Joker might, since he is a crystal dealer. He gives you a <Term name="Search Warrant" /> in case the Joker gives you any trouble.</Fragment>
+    </BuildCard>
+    <BuildCard b={jack}>
+      <Fragment slot="where"><Term name="Jack" />’s store only opens during the day. He’ll need a sunshade and an annex room, and he’d like to be near the water: place his shop near the entrances to one of the three sections of town.</Fragment>
+      <Fragment slot="reward">If you waited for <Term name="Ruby" />, she appears and talks him into giving the party something: he returns with a <Term name="Big Bucks Hammer" /> for Goro and a <Term name="Platinum Ring" /> for Ruby. The best exchange anyone could ask for.</Fragment>
+      <Callout title="Wait for Ruby">Do NOT complete his house until you’ve gotten Ruby.</Callout>
+    </BuildCard>
+    <BuildCard b={joker}>
+      <Fragment slot="where"><Term name="Joker" /> doesn’t seem too fond of the Sheriff, so place his shop as far from the Sheriff’s office as possible. Then, with the <Term name="Search Warrant" />, check in and have a chat with the crystal seller: apparently he is also after a crystal that supposedly gives the beholder eternal life.</Fragment>
+      <Fragment slot="reward">Nothing: all he has to offer are his “useless” gems. You can now buy <em>some</em> items and attachments from him.</Fragment>
+    </BuildCard>
+    <BuildCard b={king}>
+      <Fragment slot="where">King is rich and stingy. First he’d like his ugly car back: pave a road for it (it doesn’t matter what it looks like, as long as it leads from the car). And remember to put up that sunshade.</Fragment>
+      <Fragment slot="reward">King reluctantly gives you what seems to be a lamp, something money can’t buy. Toan accidentally drops it, and out comes a beautiful genie: she becomes your newest team member, <Term name="Ruby" />!</Fragment>
+    </BuildCard>
+  </Section>
+
+  <Section title="Cathedral, Storage & Fortunes" id="toc-cathedral-storage-fortunes" icon="temple">
+    <BuildCard b={cathedral}>
+      <Fragment slot="where"><Term name="Phil" />, the saint, wants the Cathedral to face the ocean so he can pray every day to calm the soul of <Term name="La Saia" />: have the entrance face one of the openings to the water. He’d also like a hat shaped roof.</Fragment>
+      <Fragment slot="reward">Phil tells the story of Queen La Saia and why the church no longer holds weddings. For being such a good listener, he presents you with the <Term name="Holy" /> attachment.</Fragment>
+    </BuildCard>
+    <BuildCard b={basker}>
+      <Fragment slot="where">Like Jack’s store, he opens only during the day. He believes business will pour in if his shop is on higher ground: place him in the first section, near the entrance to town. He needs that second floor, and don’t you forget it.</Fragment>
+      <Fragment slot="reward">He will gladly store items for you. Everything stored in <Term name="Norune Village" /> and <Term name="Matataki Village" /> is carried over to his inventory.</Fragment>
+    </BuildCard>
+    <BuildCard b={divining}>
+      <Fragment slot="where">The renowned fortune teller wants her precious emblem facing the sunrise. Just rotate her shop until she’s satisfied (the first position should be the right one, or something).</Fragment>
+      <Fragment slot="reward"><Term name="Yaya" /> gives you a free reading of your future. It looks a little dirty, but it works.</Fragment>
+      <ul class="ig-village-times">
+        <li><Eye aria-hidden="true" /><strong><Term name="Moon Orb" /></strong><span><Term name="Lana" /> carries away a ball of what seems to be one of the fruits from her push cart</span></li>
+        <li><Eye aria-hidden="true" /><strong><Term name="Dark Genie" /></strong><span>An insight into his impending plan: he’s about to destroy another town!</span></li>
+      </ul>
+    </BuildCard>
+  </Section>
+
+  <Section title="Carts & Landmarks" id="toc-carts-landmarks" icon="pond">
+    <BuildCard b={lana}>
+      <Fragment slot="where">Quite simple to assemble, and her request is blunt: she wants to be near her son, <Term name="Jake" />, who always seems to be lingering around King, to keep an eye on her momma’s boy.</Fragment>
+      <Fragment slot="reward">She gives you a <Term name="Gooey Peach" /> and opens her fruit stand. If you have already visited the fortune teller, you get an additional scene.</Fragment>
+    </BuildCard>
+    <BuildCard b={ruty}>
+      <Fragment slot="where">Easy to assemble. She’d like her cart near the docks, to save lugging a cart load of fish all the way across town: put her next to the ramp leading to the water.</Fragment>
+      <Fragment slot="reward">Her shop opens, and she gives you a <Term name="Flapping Fish" /> and an <Term name="Ice Block" /> to keep it from spoiling. You can now buy Flapping Fish any time: it is the back floor key to the <Term name="Shipwreck" />.</Fragment>
+    </BuildCard>
+    <BuildCard b={suzy}>
+      <Fragment slot="where">Just like the other two carts, but it requires kegs and urns to hold the water. Being such a water freak, place her stand near the water fountain.</Fragment>
+      <Fragment slot="reward">Her store has a grand re-opening, but she is a little shaky about her catchy name. Give your opinion (positive or negative) and she asks what to change it to.</Fragment>
+      <ul class="ig-village-times">
+        <li><Store aria-hidden="true" /><strong>Fighting Watery</strong><span>She sells <Term name="Stamina Potion" />s. Neat!</span></li>
+        <li><Store aria-hidden="true" /><strong>Freshen Up Watery</strong><span>All the basic stat attachments: Attack +1, Endurance +1, Speed +1, Magic +1</span></li>
+      </ul>
+      <p class="ig-village-note">The Freshen Up Watery note is from Azaroth.</p>
+    </BuildCard>
+    <BuildCard b={fountain}>
+      <Fragment slot="where">Just assemble everything in accord, and be sure to place it near Suzy’s water cart.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <BuildCard b={tower}>
+      <Fragment slot="where">Assemble the parts needed and place it anywhere.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

@@ -1,0 +1,135 @@
+---
+import { Bone, Compass, Droplets, Drum, Signpost, Trees } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import BuildCard from '../../components/ig/BuildCard.astro';
+import VillageMap from '../../components/ig/VillageMap.astro';
+import VillageKey from '../../components/ig/VillageKey.astro';
+
+/* In the guide's order; the number is the pin on the map and the badge on the build card. */
+const builds = [
+  { slug: 'totem', title: 'Totem Poles (A, B, C)', icon: Compass, spot: 'Faces toward the small poles', who: [], parts: ['Totem Pole 2nd Head', 'Totem Pole 3rd Head'] },
+  { slug: 'jibubu', title: 'Jibubu’s House', icon: Compass, spot: 'Face Totem Pole C', who: ['Jibubu'], parts: ['Cabin', 'Stairway', 'Mini Totem Pole', 'Hay'] },
+  { slug: 'brooke', title: 'Brooke’s House', icon: Compass, spot: 'Face Totem Pole B', who: ['Brooke'], parts: ['Mini Totem Pole', 'Hay', 'Cabin'] },
+  { slug: 'sisters', title: '3 Sisters’ House', icon: Droplets, spot: 'Face Pole B, near the Oasis', who: ['Nagita', 'Devia', 'Mikara'], parts: ['Mini Totem Pole', 'Cabin', 'Odds & Ends'] },
+  { slug: 'oasis', title: 'Oasis', icon: Trees, spot: 'Next to the 3 Sisters', who: [], parts: ['Tree ×3'] },
+  { slug: 'enga', title: 'Enga’s House', icon: Compass, spot: 'Face Totem Pole C', who: ['Enga'], parts: ['Stairway', 'Stairway Roof', 'Mini Totem Pole', 'Roof', 'Hay'] },
+  { slug: 'zabo', title: 'Zabo’s House', icon: Compass, spot: 'Face Totem Pole B', who: ['Zabo'], parts: ['Mini Totem Pole', 'Roof', 'Hay', 'Odds & Ends'] },
+  { slug: 'prison', title: 'Prison Cabin', icon: Compass, spot: 'Face Totem Pole A', who: ['Gron'], parts: ['Mini Totem Pole', 'Stairway', 'Sign'] },
+  { slug: 'toto', title: 'Toto’s House', icon: Compass, spot: 'Face Totem Pole A', who: ['Toto', 'Gosuke'], parts: ['Mini Totem Pole', 'Odds & Ends', 'Handle'] },
+  { slug: 'chief', title: 'Chief’s House', icon: Bone, spot: 'Face Pole A, by the bone arch', who: ['Chief Bonka'], parts: ['Mini Totem Pole', 'Cabin ×2'] },
+].map((b, i) => ({ ...b, n: i + 1 }));
+const [totem, jibubu, brooke, sisters, oasis, enga, zabo, prison, toto, chief] = builds;
+
+/* Totem poles on the map: x, y, letter. */
+const poles: [number, number, string][] = [[160, 144, 'C'], [520, 144, 'A'], [290, 320, 'B']];
+/* Doors: x, y of the side that faces the house's pole. */
+const doors: [number, number][] = [[100, 144], [230, 144], [590, 144], [165, 208], [485, 208], [275, 264], [355, 304], [280, 384], [515, 72]];
+const guardians = [
+  ['A', 'Prison Cabin, Toto’s House, Chief’s House'],
+  ['B', 'Brooke’s House, 3 Sisters’ House, Zabo’s House'],
+  ['C', 'Jibubu’s House, Enga’s House'],
+];
+---
+
+<div class="ig">
+  <Section title="Rebuilding Muska Lacka" id="toc-rebuilding-muska-lacka" icon="sun">
+    <ul class="ig-list">
+      <li><span>The desert town of <Term name="Muska Lacka" /> gives you the least creative license: all of the houses must fit a specific pattern to keep the tradition of the pole guardian and meet the extra requests of the Chief and the 3 Sisters.</span></li>
+      <li><span>The layout below uses none of the road pieces. The authors didn’t like the way the road looked, and it is not needed for the 100% Georama Analysis.</span></li>
+      <li><span>One existing house (“N/A”) is still standing before you begin reconstructing the village with the <Term name="Atla" /> you have collected.</span></li>
+      <li><span>Have the <Term name="Oasis" /> and the <Term name="3 Sisters House">3 Sisters’ House</Term>, plus most of (if not all of) <Term name="Brooke" />’s and <Term name="Jibubu" />’s houses, before going down to level nine of the <Term name="Sun & Moon Temple" />.</span></li>
+    </ul>
+    <Callout kind="reward" title="Reward for 100%">100% in all of the Georama Analysis gets you <Term name="Mirage" /> and a <Term name="Diamond" />!</Callout>
+  </Section>
+
+  <Section title="Village Map" id="toc-village-map" icon="map">
+    <VillageMap
+      width={750} height={480} builds={builds}
+      label="Bird’s-eye map of the rebuilt Muska Lacka"
+      caption="The layout, drawn after the authors’ map. Gold dots mark each house’s door; numbers jump to each build."
+      pins={[[1, 160, 112], [1, 520, 112], [1, 290, 288], [2, 130, 208], [3, 355, 272], [4, 240, 384], [5, 130, 384], [6, 230, 112], [7, 240, 208], [8, 470, 16], [9, 450, 208], [10, 590, 112]]}
+      houses={[[30, 112, 70, 64], [230, 112, 70, 64], [590, 112, 70, 64], [130, 208, 70, 46], [240, 208, 70, 46], [450, 208, 70, 46], [470, 16, 90, 56], [355, 272, 64, 64], [240, 384, 84, 40]]}
+      names={[[65, 150, 'N/A'], [265, 196, 'Enga'], [625, 196, 'Chief'], [165, 246, 'Jibubu'], [275, 236, 'Zabo'], [485, 246, 'Toto'], [515, 98, 'Prison'], [388, 356, 'Brooke'], [282, 446, '3 Sisters'], [176, 460, 'Oasis']]}
+      smallNames={[[240, 24, 'Bones'], [690, 228, 'Sun & Moon'], [690, 244, 'Temple →'], [44, 372, 'Bones'], [718, 448, 'Bones'], [105, 440, 'Bones']]}
+      trees={[[135, 64], [355, 80], [500, 176], [602, 256], [132, 304], [225, 336], [500, 352], [75, 416], [587, 416], [372, 432]]}
+    >
+      <Fragment slot="under">
+        <rect width="750" height="480" fill="#3a2f26" />
+        <rect x="130" y="384" width="92" height="54" rx="22" fill="#2b5c9e" stroke="#6ea8e8" stroke-width="1.5" />
+        <path d="M660 144H736M722 134l14 10-14 10" fill="none" stroke="#ffc861" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <g fill="#cfc8ea" opacity=".35">
+          <rect x="210" y="32" width="60" height="14" rx="7" />
+          <rect x="30" y="286" width="28" height="64" rx="12" />
+          <rect x="704" y="366" width="28" height="64" rx="12" />
+          <rect x="70" y="448" width="70" height="16" rx="8" />
+        </g>
+      </Fragment>
+      <Fragment slot="over">
+        {poles.map(([x, y, letter]) => (
+          <g>
+            <rect x={x - 14} y={y - 18} width="28" height="40" rx="5" fill="#8a6437" stroke="#ffc861" stroke-width="1.5" />
+            <text class="ig-village-pole" x={x} y={y + 8} text-anchor="middle">{letter}</text>
+          </g>
+        ))}
+        {doors.map(([x, y]) => <circle cx={x} cy={y} r="6" fill="#ffc861" />)}
+      </Fragment>
+    </VillageMap>
+    <VillageKey builds={builds} legend={[['totem', 'Totem Pole (A, B, C)'], ['tree', 'Tree'], ['water', 'Oasis']]} />
+  </Section>
+
+  <Section title="Totem Poles" id="toc-totem-poles" icon="allies">
+    <BuildCard b={totem}>
+      <Fragment slot="where">Refer to the map above to see which houses group around each Totem Pole. There are three faces for each pole, and they all must face the corresponding small totem poles outside the houses.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <table class="ig-table">
+      <thead><tr><th scope="col">Totem Pole</th><th scope="col">Houses that face it</th></tr></thead>
+      <tbody>{guardians.map(([pole, houses]) => <tr><th scope="row">{pole}</th><td>{houses}</td></tr>)}</tbody>
+    </table>
+  </Section>
+
+  <Section title="Houses & Oasis" id="toc-houses-oasis" icon="bed">
+    <BuildCard b={jibubu}>
+      <Fragment slot="where"><Term name="Jibubu" /> only wants you to keep the tradition of the pole guardian: place his house facing the correct side of Totem Pole C.</Fragment>
+      <Fragment slot="reward">A <Term name="Fruit of Eden" />.</Fragment>
+      <Callout title="At night">Go to his house at night and give him the <Term name="Foundation" /> you got in <Term name="Queens" />: in return he gives you the <Term name="Clay Doll" />. Having problems? See the <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/guide/faq`}>Frequently Asked Questions</a> for the precise answer.</Callout>
+    </BuildCard>
+    <BuildCard b={brooke}>
+      <Fragment slot="where">Again, only keep the tradition of the pole guardian: place his house facing the correct side of Totem Pole B.</Fragment>
+      <Fragment slot="reward"><Term name="Brooke" /> tells you a bit about Toan’s past, gives you an Attack +3 attachment and opens his shop so you can buy supplies.</Fragment>
+    </BuildCard>
+    <BuildCard b={sisters}>
+      <Fragment slot="where">They want their house near the <Term name="Oasis" /> and want the tradition of the pole guardian kept: face it to the correct side of Totem Pole B and place the Oasis nearby.</Fragment>
+      <Fragment slot="reward">You are told the story of <Term name="Ungaga" /> and <Term name="Mikara" />’s relationship, and afterwards Ungaga joins you as your fourth ally.</Fragment>
+    </BuildCard>
+    <BuildCard b={oasis}>
+      <Fragment slot="where">Place it next to the 3 Sisters’ House.</Fragment>
+      <Fragment slot="reward">You can fish at the pond. <Term name="Mardan Garayan" /> and <Term name="Baron Garayan" /> turn up here at Dusk and at Night: the single best source of points you will find, but they appear more rarely than any other fish, so be patient.</Fragment>
+      <Callout title="Night fishing">Most places say Mardan Garayan can only be caught during Dusk, but the authors have caught several at night, though they appear a little less often then.</Callout>
+    </BuildCard>
+    <BuildCard b={enga}>
+      <Fragment slot="where"><Term name="Enga" /> wants the tradition of the pole guardian kept: place his house facing the correct side of Totem Pole C.</Fragment>
+      <Fragment slot="reward">When you finish repairing his house he gives you a <Term name="Buster Sword" /> and lets you use his house for storage.</Fragment>
+      <Callout title="Later: Sun Signet" icon={Signpost}>Once the chief has given you permission to enter the final level of the <Term name="Sun & Moon Temple" />, return here for the <Term name="Sun Signet" />.</Callout>
+    </BuildCard>
+    <BuildCard b={zabo}>
+      <Fragment slot="where"><Term name="Zabo" /> wants the tradition of the pole guardian kept: place his house facing the correct side of Totem Pole B.</Fragment>
+      <Fragment slot="reward">He tells you about the village and the Sand Warriors and gives you a <Term name="Double Impact" /> slingshot for <Term name="Xiao" />.</Fragment>
+      <Callout title="Later: Moon Signet" icon={Signpost}>Once the chief has given you permission to enter the final level of the Sun & Moon Temple, return here for the <Term name="Moon Signet" />.</Callout>
+    </BuildCard>
+    <BuildCard b={prison}>
+      <Fragment slot="where">The inhabitant won’t really have any say, but you need to keep the tradition of the pole guardian village wide: place this building facing the correct side of Totem Pole A.</Fragment>
+      <Fragment slot="reward">A little cinematic sequence between <Term name="Ungaga" /> and <Term name="Gron" />.</Fragment>
+    </BuildCard>
+    <BuildCard b={toto}>
+      <Fragment slot="where"><Term name="Toto" /> wants the tradition of the pole guardian kept: place his house facing the correct side of Totem Pole A.</Fragment>
+      <Fragment slot="reward">A cinematic sequence with Toto and <Term name="Gosuke" /> gives more background about Toan, and you receive the <Term name="Sun Sword" />.</Fragment>
+    </BuildCard>
+    <BuildCard b={chief}>
+      <Fragment slot="where">She wants the tradition of the pole guardian kept and needs to be near the entrance to the Sun & Moon Temple: put the house near the bone arch leading to the temple, facing the correct side of Totem Pole A.</Fragment>
+      <Fragment slot="reward">After a cinematic sequence with the Chief, Toan and Ungaga, you are given permission to enter the final level of the Sun & Moon Temple and told to see <Term name="Zabo" /> and <Term name="Enga" /> for the two signets needed to open the door to the temple’s boss.</Fragment>
+    </BuildCard>
+  </Section>
+</div>

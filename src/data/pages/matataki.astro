@@ -1,0 +1,174 @@
+---
+import { BellRing, Droplets, Fence, Flame, Gauge, Leaf, Mountain, Music, Store, Waves, Trees } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import BuildCard from '../../components/ig/BuildCard.astro';
+import VillageMap from '../../components/ig/VillageMap.astro';
+import VillageKey from '../../components/ig/VillageKey.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
+/* In the guide's order; the number is the pin on the maps and the badge on the build card. */
+const builds = [
+  { slug: 'cacao', title: 'Cacao’s House', icon: Trees, spot: 'Ringed by trees', who: ['Cacao'], parts: ['Cabin', 'Laundry', 'Sign', 'Stairway', 'Torch'] },
+  { slug: 'baron', title: 'Baron’s House', icon: Waves, spot: 'By the waterfall', who: ['Ancient Baron'], parts: ['Branch', 'Roof', 'Sign', 'Torch'], shot: '054', caption: 'Baron’s House in the Georama menu.', alt: 'The Matataki Village assembly menu with Baron’s House selected' },
+  { slug: 'pao', title: 'Pao’s House', icon: Droplets, spot: 'Next to Peanut Pond', who: ['Pao'], parts: ['Laundry', 'Sign', 'Stairway', 'Torch'] },
+  { slug: 'mushroom', title: 'Mushroom House', icon: Mountain, spot: 'On top of Earth B', who: ['Old chap, Ro', 'Ro’s wife, Annie'], parts: ['Balcony', 'Second Floor', 'Sign', 'Torch'] },
+  { slug: 'bunbuku', title: 'Bunbuku’s House', icon: Gauge, spot: 'Near a Watermill', who: ['Bunbuku', 'The mute, Kululu'], parts: ['Cabin', 'Sign', 'Stairway', 'Torch'] },
+  { slug: 'owl', title: 'Wise Owl Shop', icon: Waves, spot: 'Water all around', who: ['The owl, Mr. Mustache'], parts: ['Entrance', 'Sign', 'Torch', 'Wise Owl Entrance'], shot: '052', caption: 'The Wise Owl Shop inside its moat.', alt: 'Georama view of the Wise Owl Shop surrounded by rivers' },
+  { slug: 'gob', title: 'Gob’s House', icon: Fence, spot: 'Next to Momo', who: ['Muscular man, Gob'], parts: ['Bone', 'Sign', 'Torch', 'Tree'] },
+  { slug: 'momo', title: 'Kye & Momo’s House', icon: Store, spot: 'Walking distance to the shop', who: ['Momo', 'Momo’s grandpa, Kye'], parts: ['Cabin', 'Sign', 'Stairway', 'Torch'] },
+  { slug: 'couscous', title: 'Couscous’ House', icon: Mountain, spot: 'On top of Earth A', who: ['Couscous'], parts: ['Grass', 'Sign', 'Torch'] },
+  { slug: 'wells', title: 'Wells', icon: BellRing, spot: 'Anywhere', who: [], parts: ['Bucket', 'Roof', 'Stairway', 'Torch'] },
+  { slug: 'watermills', title: 'Watermills', icon: Gauge, spot: 'Anywhere; keep one for Bunbuku', who: [], parts: ['Torch', 'Waterwheel'] },
+].map((b, i) => ({ ...b, n: i + 1 }));
+const [cacao, baron, pao, mushroom, bunbuku, owl, gob, momo, couscous, wells, watermills] = builds;
+---
+
+<div class="ig">
+  <Section title="Rebuilding Matataki" id="toc-rebuilding-matataki" icon="village">
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('041')} alt="Matataki Village seen from above, with rivers and bridges" width="560" height="420" loading="lazy" />
+        <figcaption>Matataki from above.</figcaption>
+      </figure>
+      <div>
+        <ul class="ig-list">
+          <li><span><Term name="Matataki Village" /> is the next village in line that’s waiting to be rebuilt.</span></li>
+          <li><span>Almost everyone here would like a <Term name="Torch" />, so you’d better have those prepared.</span></li>
+          <li><span>You’ll generally find the <Term name="Atla" /> for this village in the <Term name="Wise Owl Forest" />.</span></li>
+          <li><span>Go Atla hunting first, then start with <Term name="Cacao" />’s House: it’s the first one you need to worry about.</span></li>
+        </ul>
+      </div>
+    </div>
+    <Callout kind="reward" title="Reward for 100%">Get 100% in all three categories of the Georama Analysis and you get <Term name="Battle Ax" />!</Callout>
+  </Section>
+
+  <Section title="Village Maps" id="toc-village-maps" icon="map">
+    <h3 class="ig-label">Main portion of the village</h3>
+    <VillageMap
+      width={760} height={540} builds={builds}
+      label="Bird’s-eye map of the main portion of Matataki Village"
+      caption="Main portion of the village, drawn after the authors’ map. Numbers jump to each build."
+      pins={[[1, 452, 56], [3, 610, 180], [4, 576, 392], [5, 362, 188], [9, 334, 392], [10, 506, 368], [11, 274, 176], [11, 232, 342]]}
+      mills={[[305, 176], [262, 328]]}
+      houses={[[452, 56, 92, 40], [362, 188, 92, 40], [610, 180, 100, 46]]}
+      names={[[498, 118, 'Cacao’s'], [410, 250, 'Bunbuku’s'], [660, 248, 'Pao’s']]}
+      smallNames={[[104, 150, 'Mountains'], [104, 168, 'and Hills'], [96, 286, '← Waterfall area'], [176, 280, 'Goro’s home'], [532, 22, 'Treant’s Chamber'], [668, 282, 'Peanut Lake'], [718, 334, 'Forest'], [220, 532, 'Town Entrance'], [506, 394, 'Well']]}
+      trees={[[314, 16], [354, 16], [384, 32], [384, 48], [296, 96], [334, 96], [374, 96], [296, 128], [334, 128], [374, 128], [50, 336]]}
+      bridges={[[435, 32], [305, 240], [305, 288], [62, 374, true]]}
+    >
+      <Fragment slot="under">
+        <path d="M0 0H262C225 40 252 80 242 112C232 150 262 150 240 192C222 230 214 270 176 298C130 310 70 284 0 300Z" fill="#232a36" stroke="#5d6a63" stroke-width="1.5" />
+        <path d="M435 0V152H305V328H90V374H0" fill="none" stroke="#2b5c9e" stroke-width="30" stroke-linejoin="round" />
+        <path d="M580 270Q640 244 700 264T760 262V344Q710 362 660 338T580 320Z" fill="#2b5c9e" stroke="#6ea8e8" stroke-width="1.5" />
+        <ellipse cx="364" cy="416" rx="86" ry="62" fill="#6b5a44" />
+        <ellipse cx="612" cy="416" rx="96" ry="62" fill="#6b5a44" />
+      </Fragment>
+      <Fragment slot="over">
+        <rect x="334" y="392" width="62" height="40" rx="6" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+        <rect x="576" y="392" width="72" height="40" rx="6" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+        <text class="ig-village-name" x="366" y="450" text-anchor="middle">Couscous’</text>
+        <text class="ig-village-name" x="612" y="450" text-anchor="middle">Mushroom</text>
+        <text class="ig-village-name ig-village-small" x="366" y="374" text-anchor="middle">Earth A</text>
+        <text class="ig-village-name ig-village-small" x="612" y="374" text-anchor="middle">Earth B</text>
+        <circle cx="480" cy="34" r="12" fill="#05040d" stroke="#ffc861" stroke-width="2" />
+        <circle cx="200" cy="304" r="12" fill="#05040d" stroke="#ffc861" stroke-width="2" />
+        <circle cx="506" cy="368" r="14" fill="#2b5c9e" stroke="#cfc8ea" stroke-width="4" />
+        <path d="M718 308v-14a18 18 0 0 1 36 0v14Z" fill="#05040d" stroke="#ffc861" stroke-width="2" />
+        <path d="M210 494l20 20M230 494l-20 20" stroke="#ff9a86" stroke-width="5" stroke-linecap="round" />
+      </Fragment>
+    </VillageMap>
+
+    <h3 class="ig-label">Waterfall area</h3>
+    <VillageMap
+      width={720} height={450} builds={builds}
+      label="Bird’s-eye map of the Waterfall area of Matataki Village"
+      caption="The Waterfall area: the dam, the moat round the Wise Owl Shop and the way back to the village."
+      pins={[[2, 504, 100], [6, 504, 262], [7, 108, 192], [8, 96, 84], [10, 228, 288]]}
+      houses={[[504, 100, 100, 60], [504, 262, 72, 58], [108, 192, 132, 36], [96, 84, 120, 48]]}
+      names={[[556, 182, 'Baron’s'], [540, 340, 'Wise Owl'], [174, 248, 'Gob’s'], [156, 154, 'Kye & Momo’s']]}
+      smallNames={[[340, 22, 'Waterfall'], [500, 420, 'River'], [662, 392, 'To the village'], [228, 314, 'Well'], [372, 77, 'Dam']]}
+      bridges={[[372, 176, true], [520, 224]]}
+      mills={[[336, 240]]}
+    >
+      <Fragment slot="under">
+        <path d="M110 0H570L500 56H190Z" fill="#2b5c9e" stroke="#6ea8e8" stroke-width="1.5" />
+        <path d="M230 8v30M290 8v42M340 34v18M400 34v18M450 8v42M510 8v26" stroke="#9cc8f5" stroke-width="2" stroke-linecap="round" opacity=".6" />
+        <path d="M372 50V368M372 224H620V368H372" fill="none" stroke="#2b5c9e" stroke-width="36" stroke-linejoin="round" />
+        <rect x="324" y="66" width="96" height="18" rx="4" fill="#8a6437" />
+      </Fragment>
+      <Fragment slot="over">
+        <circle cx="228" cy="288" r="14" fill="#2b5c9e" stroke="#cfc8ea" stroke-width="4" />
+        <path d="M676 420l20 20M696 420l-20 20" stroke="#ff9a86" stroke-width="5" stroke-linecap="round" />
+      </Fragment>
+    </VillageMap>
+
+    <VillageKey
+      builds={builds}
+      legend={[['exit', 'Entrance or exit'], ['door', 'Forest, Goro’s home, Treant’s Chamber'], ['mill', 'Watermill'], ['well', 'Well'], ['tree', 'Tree'], ['bridge', 'Bridge'], ['water', 'Water'], ['mound', 'Earth mound']]}
+    />
+  </Section>
+
+  <Section title="The Houses" id="toc-the-houses" icon="bed">
+    <BuildCard b={cacao}>
+      <Fragment slot="where"><Term name="Cacao" /> acts as if he’d break down from a heart attack if you don’t build his home correctly. He loves to sing and compose music, so he’d like to listen to the rustling of the leaves: use about 6 trees from your georama inventory and surround his house with them.</Fragment>
+      <Fragment slot="reward">He sings a patriotic song about the legendary warrior, <Term name="Fudoh" />. Then, seeing that you’d like to start a music career, he gives you a homemade ocarina-like instrument, the <Term name="Odd Tone Flute" />.</Fragment>
+      <Callout title="Careful with the flute" icon={Music}>He warns you that it may attract snakes.</Callout>
+    </BuildCard>
+    <BuildCard b={baron}>
+      <Fragment slot="where">Attach all its necessities and speak with the Baron to find that he is the village chief. He would like to be near enough water for it to be audible, and his hearing isn’t so acute anymore: place him where the water is roaring. The waterfall is a nice place.</Fragment>
+      <Fragment slot="reward">He imparts old stories of the village. Ask all the questions you can, then choose to leave; before that, the <Term name="Ancient Baron" /> gives you a gift for the journey: <Term name="Toan" /> receives a <Term name="Gourd" />.</Fragment>
+    </BuildCard>
+    <BuildCard b={pao}>
+      <Fragment slot="where"><Term name="Pao" /> is a genial chap who’ll gladly cook for you. He wants to live next to Peanut Pond, and tells you to look very closely: it’s about the only pond in the whole village. There’s a small strip of water in the northwestern part of the village: position his house there.</Fragment>
+      <Fragment slot="reward"><Term name="Pao" /> provides a hearty meal, gives you a hint about the Moon People’s Village and, before leaving, presents you the <Term name="Fruit of Eden" />. Don’t forget to say thanks.</Fragment>
+    </BuildCard>
+    <BuildCard b={mushroom}>
+      <Fragment slot="where">The elderly couple would love a nice view from atop their house, so a balcony is essential. Even then they’re still not happy: take <Term name="Earth B" />, place it where it’s positioned on the map above, then put the mushroom house on the surface. This should magnify their view by a hundred times.</Fragment>
+      <Fragment slot="reward"><Term name="Ro" /> (or <Term name="Annie" />) calls Toan to the balcony. Ro heads inside, rummages through dozens of cluttered boxes, falls headlong from two stories up, miraculously survives and cheerfully gives you the <Term name="Moon Grass Seed" />. It apparently grows in a special place in the forest.</Fragment>
+    </BuildCard>
+    <BuildCard b={bunbuku}>
+      <Fragment slot="where"><Term name="Bunbuku" />’s request is the easiest of all: he can’t handle trudging to a faraway Watermill, so place his house near one, or vice versa. <Term name="Kululu" /> would like a torch to keep the boogey man away, and Bunbuku would like the Upstairs Cabin.</Fragment>
+      <Fragment slot="reward">He’s stingy, so you get nothing from him. To top it off, he eats one of Kululu’s things: she throws a tantrum and won’t listen to either of you until she gets it back.</Fragment>
+      <Callout title="What did he eat?" icon={Flame}>It’s Candy! You can get it from <Term name="Couscous" />. When (or if) you give the <Term name="Candy" /> to Bunbuku, he repays you with an <Term name="Ointment Leaf" />.</Callout>
+    </BuildCard>
+    <BuildCard b={gob}>
+      <Fragment slot="where">He’s got to have the coolest looking house in the village! First a skeletal roof (bone) leading to his door, then a spot next to <Term name="Momo" />: make <Term name="Gob" /> Momo’s official neighbor.</Fragment>
+      <Fragment slot="reward">Gob shows you how a real man cooks, but Toan becomes full rather quickly. Before you leave, he tosses you a <Term name="Frozen Tuna" /> (<Term name="Goro" />’s weapon).</Fragment>
+    </BuildCard>
+    <BuildCard b={momo}>
+      <Fragment slot="where"><Term name="Momo" /> is a knockout (in Gob’s eyes, anyway), though she seems to have an odd liking to <Term name="Goro" />. She loves to shop and <Term name="Mr. Mustache" />’s shop seems to be her favorite (even if his stuff is too expensive for her taste), so keep it within walking distance.</Fragment>
+      <Fragment slot="reward"><Term name="Kye" /> is a little senile: he goes nuts and attempts to fall off the roof, then scoffs at Momo. Momo jumps down Xena-style and hands you a measly <Term name="PlantBuster">Plant Buster</Term>. All that hard work for that thing.</Fragment>
+    </BuildCard>
+    <BuildCard b={couscous}>
+      <Fragment slot="where">A very large, plump stuffed animal of a sort, with a compact tree growing on his head. He can’t even fit through the door and wants to see the outside world, so use the remaining <Term name="Earth A" /> and place his house on top, positioned as on the map above.</Fragment>
+      <Fragment slot="reward">Like the old hag in Norune, he offers to store any items you don’t need in his “fluffy grass”. He also offers a gift, which changes as you turn him down.</Fragment>
+      <ul class="ig-village-times">
+        <li><Leaf aria-hidden="true" /><strong>Accept</strong><span><Term name="Candy" /></span></li>
+        <li><Leaf aria-hidden="true" /><strong>Refuse once</strong><span><Term name="Shiny Stone" /> (Ice or Fire Gem)</span></li>
+        <li><Leaf aria-hidden="true" /><strong>Refuse three times</strong><span><Term name="Turtle Shell" />, without your acknowledgement</span></li>
+      </ul>
+      <p class="ig-village-note">The authors say go for the third option.</p>
+    </BuildCard>
+  </Section>
+
+  <Section title="Shop, Wells & Watermills" id="toc-shop-wells-watermills" icon="water">
+    <BuildCard b={owl}>
+      <Fragment slot="where">This little feathery entrepreneur is one overbearing birdy. He wants water ALL around his shop: north, west, east and south. Just use the remaining Rivers and build a moat around it; use the map above if needed.</Fragment>
+      <Fragment slot="reward">The shop opens for business, and for a one-time special <Term name="Mr. Mustache" /> will sell you the valued <Term name="Wise Owl Sword" /> for 2,500G. A blow to the old self-esteem, but worth it.</Fragment>
+    </BuildCard>
+    <BuildCard b={wells}>
+      <Fragment slot="where">The easiest can’t get any easier: it doesn’t matter where it (or they) goes.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <BuildCard b={watermills}>
+      <Fragment slot="where">You can place two of them anywhere, while reserving one for <Term name="Bunbuku" />.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

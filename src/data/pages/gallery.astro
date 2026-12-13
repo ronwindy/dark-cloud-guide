@@ -1,0 +1,80 @@
+---
+import { Clapperboard } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import BuildCard from '../../components/ig/BuildCard.astro';
+
+/* The twelve memories in the guide's order: the Atla each needs, people marked apart from things. */
+const memories = [
+  { slug: 'crowning', title: 'Crowning Day', who: ['Father'], parts: ['Bed', 'Crown'] },
+  { slug: 'ceremony', title: 'Night of the Ceremony', who: ['Sophia'], parts: ['Moon', 'Castle', 'Torch', 'Crown'] },
+  { slug: 'storm', title: 'Reunion in the Storm', who: ['Minister', 'Sophia'], parts: ['Bed', 'Buggy'] },
+  { slug: 'campaign', title: 'First Campaign', who: ['Horserider', 'Wizard', 'Father'], parts: ['Sword', 'Crown'] },
+  { slug: 'menace', title: 'Menace of the West', who: ['Wizard', 'Horserider', 'Sophia'], parts: ['Broken Sword', 'Castle'] },
+  { slug: 'deal', title: 'The Deal', who: ['Black Robed Man'], parts: ['Fort', 'Broken Sword', 'Bloody Agreement'] },
+  { slug: 'power', title: 'Dark Power', who: ['Wizard', 'Sophia'], parts: ['Black Blood', 'Light', 'Castle'] },
+  { slug: 'assassin', title: 'The Assassin', who: ['Sophia', 'Assassin'], parts: ['Castle', 'Wine', 'Moon', 'Door'] },
+  { slug: 'protected', title: 'Must Be Protected', who: ['Sophia'], parts: ['Knife', 'Bloody Dress'] },
+  { slug: 'birth', title: 'Birth of the Demon', who: [], parts: ['Castle', 'Dark Cloud', 'Black Blood'] },
+  { slug: 'lost', title: 'Things Lost', who: [], parts: ['Ruined Castle', 'Grave', 'Broken Sword'] },
+  { slug: 'departure', title: 'Departure', who: ['Prophet'], parts: ['Sandglass', 'Sword', 'Book of Curses'] },
+].map((b, i) => ({ ...b, n: i + 1 }));
+const [crowning, ceremony, storm, campaign, menace, deal, power, assassin, protect, birth, lost, departure] = memories;
+const event = { rewardLabel: 'Event', rewardIcon: Clapperboard };
+---
+
+<div class="ig">
+  <Section title="Memories of Seda" id="toc-memories-of-seda" icon="kingdom">
+    <ul class="ig-list">
+      <li><span>There isn’t really a georama in the <Term name="Gallery of Time" />.</span></li>
+      <li><span>You collect <Term name="Atla" /> in the final dungeon, but they merely represent fragments of memory left inside the gallery by <Term name="Seda" />.</span></li>
+      <li><span>Below are the pieces for each fragment and a brief summary of the cinema scene you can view once it is reassembled.</span></li>
+      <li><span>Assemble and view the memories with the Georama menu option inside the Gallery of Time itself, or in the main hall of <Term name="Dark Heaven Castle" />.</span></li>
+    </ul>
+  </Section>
+
+  <Section title="Crown & Campaign" id="toc-crown-campaign" icon="spirit">
+    <BuildCard b={crowning} {...event}>
+      <Fragment slot="reward">How <Term name="Seda" /> became King when his father died.</Fragment>
+    </BuildCard>
+    <BuildCard b={ceremony} {...event}>
+      <Fragment slot="reward">Seda’s crowning day, when he first saw <Term name="Sophia" />.</Fragment>
+    </BuildCard>
+    <BuildCard b={storm} {...event}>
+      <Fragment slot="reward">Seda is consumed by thoughts of Sophia when the Minister comes to inform him that the princess of a neighboring kingdom has gone missing in the storm. Seda is reunited with Sophia an hour later.</Fragment>
+    </BuildCard>
+    <BuildCard b={campaign} {...event}>
+      <Fragment slot="reward">Seda goes to battle for the first time and wonders if this is what war is like. Then he hears his father’s voice telling him that it is his duty to defend the kingdom.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <Section title="War & Dark Power" id="toc-war-dark-power" icon="swords">
+    <BuildCard b={menace} {...event}>
+      <Fragment slot="reward">The war with the west is going badly and their wizard seems too powerful to be stopped. Seda is determined to hold them off and keep them from invading the castle and reaching Sophia.</Fragment>
+    </BuildCard>
+    <BuildCard b={deal} {...event}>
+      <Fragment slot="reward">Seda is resting after his army’s latest defeat. A man in a black robe approaches and offers him the power to defeat the armies of the west.</Fragment>
+    </BuildCard>
+    <BuildCard b={power} {...event}>
+      <Fragment slot="reward">Seda uses the power he got from the black robed man, and light from his hands destroys the armies of the west. He wonders if this is Dark Power, then vows never to let his enemies harm Sophia.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <Section title="Loss & Departure" id="toc-loss-departure" icon="moon">
+    <BuildCard b={assassin} {...event}>
+      <Fragment slot="reward">Seda returns to his castle after the battle. Then Sophia comes to visit him, but is it really her, or an assassin sent to take Seda’s life…?</Fragment>
+    </BuildCard>
+    <BuildCard b={protect} {...event}>
+      <Fragment slot="reward">Sophia is killed as she protects Seda from the assassin’s blade. Seda wonders who he will fight to protect now.</Fragment>
+    </BuildCard>
+    <BuildCard b={birth} {...event}>
+      <Fragment slot="reward">The birth of the <Term name="Dark Genie" /> from the black blood in Seda and the negative emotions that consume him after Sophia’s death.</Fragment>
+    </BuildCard>
+    <BuildCard b={lost} {...event}>
+      <Fragment slot="reward">Seda thinks about the things he has lost and realizes that not only has he lost his kingdom and Sophia, he also lost something more important: himself.</Fragment>
+    </BuildCard>
+    <BuildCard b={departure} {...event}>
+      <Fragment slot="reward">Seda uses the forbidden magic to open the portal to the future, determined to stop the Dark Genie even if it means scarring the world itself.</Fragment>
+    </BuildCard>
+  </Section>
+</div>

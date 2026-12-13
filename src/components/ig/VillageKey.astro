@@ -1,0 +1,36 @@
+---
+/* Below a village map: what its symbols mean, and the numbered list of builds. */
+import type { Build } from './BuildCard.astro';
+
+type Symbol = 'exit' | 'door' | 'mill' | 'tree' | 'palm' | 'bridge' | 'well' | 'water' | 'totem' | 'mound';
+
+interface Props {
+  builds?: Build[];
+  legend: [Symbol, string][];
+}
+const { builds = [], legend } = Astro.props;
+---
+
+<ul class="ig-village-legend">
+  {legend.map(([kind, text]) => (
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {kind === 'exit' && <path d="M5 5l14 14M19 5L5 19" stroke="#ff9a86" stroke-width="3" stroke-linecap="round" />}
+        {kind === 'door' && <path d="M3 21v-7a9 9 0 0 1 18 0v7Z" fill="#05040d" stroke="#ffc861" stroke-width="2" />}
+        {kind === 'mill' && <><circle cx="12" cy="12" r="10" fill="#3a2c63" stroke="#e8dcff" stroke-width="2" /><path d="M4 12h16M12 4v16M6 6l12 12M18 6L6 18" stroke="#e8dcff" stroke-width="1.2" /></>}
+        {(kind === 'tree' || kind === 'palm') && <><circle cx="12" cy="12" r="9" fill="#2f6b4f" /><circle cx="9.5" cy="9.5" r="4" fill="#4c9470" /></>}
+        {kind === 'bridge' && <><rect x="6" y="2" width="12" height="20" rx="2" fill="#8a6437" /><path d="M6 7h12M6 12h12M6 17h12" stroke="#5a3f22" stroke-width="2" /></>}
+        {kind === 'well' && <><circle cx="12" cy="12" r="9" fill="#2b5c9e" stroke="#cfc8ea" stroke-width="3" /></>}
+        {kind === 'water' && <><rect x="2" y="4" width="20" height="16" rx="4" fill="#2b5c9e" stroke="#6ea8e8" stroke-width="1.5" /><path d="M6 12q3-3 6 0t6 0" fill="none" stroke="#9cc8f5" stroke-width="2" /></>}
+        {kind === 'totem' && <><rect x="7" y="2" width="10" height="20" rx="3" fill="#8a6437" /><path d="M7 9h10M7 15h10" stroke="#ffc861" stroke-width="1.5" /></>}
+        {kind === 'mound' && <ellipse cx="12" cy="13" rx="11" ry="8" fill="#6b5a44" />}
+      </svg>
+      {text}
+    </li>
+  ))}
+</ul>
+{builds.length > 0 && (
+  <ol class="ig-village-key">
+    {builds.map((b) => <li><a href={`#build-${b.slug}`}><span class="ig-village-num">{b.n}</span>{b.title}</a></li>)}
+  </ol>
+)}

@@ -1,0 +1,158 @@
+---
+import { ArrowDown, ArrowLeft, ArrowRight, Binoculars, MoveVertical } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import BuildCard from '../../components/ig/BuildCard.astro';
+import VillageMap from '../../components/ig/VillageMap.astro';
+import VillageKey from '../../components/ig/VillageKey.astro';
+
+/* In the guide's order; the number is the pin on the map and the badge on the build card.
+   "Right" and "left" side are the Sun Giant's own, so they are mirrored on the map. */
+const builds = [
+  { slug: 'hd', title: 'Parts HD', icon: ArrowDown, spot: 'Head: neck toward the platform', who: [], parts: ['Crown', 'Eye'] },
+  { slug: 'ct', title: 'Parts CT', icon: MoveVertical, spot: 'Below the head', who: [], parts: ['Scale', 'Crest Armor', 'Sun Sphere'] },
+  { slug: 'wt', title: 'Parts WT', icon: MoveVertical, spot: 'Below the waist', who: [], parts: ['Buffalo’s Horn', 'Skirt', 'Skull'] },
+  { slug: 'hgr', title: 'Parts HGR', icon: ArrowLeft, spot: 'Beside the chest, giant’s right', who: ['Amuleo'], parts: ['Eagle Head', 'Eagle Feather', 'Big Urn'] },
+  { slug: 'hgl', title: 'Parts HGL', icon: ArrowRight, spot: 'Beside the chest, giant’s left', who: ['Gotch'], parts: ['Big Urn', 'Eagle Feather', 'Eagle Head'] },
+  { slug: 'hgr2', title: 'Parts HGR2', icon: ArrowDown, spot: 'Below Parts HGR', who: [], parts: ['Urn'] },
+  { slug: 'hgl2', title: 'Parts HGL2', icon: ArrowDown, spot: 'Below Parts HGL', who: [], parts: ['Urn'] },
+  { slug: 'amr', title: 'Parts AMR', icon: ArrowDown, spot: 'Below Parts HGR2', who: [], parts: ['Ammonite', 'Twisted Horn', 'Elephant Emblem', 'Mammoth Tusk', 'Finger'] },
+  { slug: 'aml', title: 'Parts AML', icon: ArrowDown, spot: 'Below Parts HGL2', who: [], parts: ['Ammonite', 'Twisted Horn', 'Elephant Emblem', 'Mammoth Tusk', 'Finger'] },
+  { slug: 'tir', title: 'Parts TIR', icon: ArrowDown, spot: 'Below the waist, right thigh', who: ['Tomahon'], parts: ['Urn'] },
+  { slug: 'til', title: 'Parts TIL', icon: ArrowDown, spot: 'Below the waist, left thigh', who: ['Boon'], parts: ['Urn'] },
+  { slug: 'ftr', title: 'Parts FTR', icon: ArrowDown, spot: 'Below Parts TIR', who: [], parts: ['Nail', 'Big Urn', 'Turtle Shell', 'Spine of Shell'] },
+  { slug: 'ftl', title: 'Parts FTL', icon: ArrowDown, spot: 'Below Parts TIL', who: [], parts: ['Nail', 'Big Urn', 'Turtle Shell', 'Spine of Shell'] },
+  { slug: 'lookout', title: 'Lookout', icon: Binoculars, spot: 'Right or left of the Sun Giant', who: [], parts: ['Second Floor', 'Ladder ×2'] },
+].map((b, i) => ({ ...b, n: i + 1 }));
+const [hd, ct, wt, hgr, hgl, hgr2, hgl2, amr, aml, tir, til, ftr, ftl, lookout] = builds;
+
+/* The Sun Giant's pieces as they sit on the factory floor: outline and pin. */
+const pieces: [string, number, number][] = [
+  ['M330 16h80v56h-80Z', 370, 44],
+  ['M284 76h172v26l-36 56h-100l-36-56Z', 370, 108],
+  ['M336 164h68v60h-68Z', 370, 194],
+  ['M214 80h66v54h-66Z', 247, 107],
+  ['M460 80h66v54h-66Z', 493, 107],
+  ['M226 140h40v66h-40Z', 246, 172],
+  ['M474 140h40v66h-40Z', 494, 172],
+  ['M212 212h62v92h-62Z', 243, 258],
+  ['M466 212h62v92h-62Z', 497, 258],
+  ['M322 230h44v100h-44Z', 344, 280],
+  ['M374 230h44v100h-44Z', 396, 280],
+  ['M318 336h48v96h-48Z', 342, 384],
+  ['M374 336h48v96h-48Z', 398, 384],
+  ['M40 390h130v80h-130Z', 105, 430],
+];
+---
+
+<div class="ig">
+  <Section title="Rebuilding the Sun Giant" id="toc-rebuilding-the-sun-giant" icon="sun">
+    <div class="ig-beside">
+      <figure class="ig-village-pattern">
+        <svg viewBox="0 0 200 220" role="img" aria-label="The head square at the top of the circle; below it a W-shaped zigzag above a large point">
+          <circle cx="100" cy="112" r="96" fill="#17213a" stroke="#e6c872" stroke-width="2" />
+          <rect x="84" y="28" width="32" height="28" rx="3" fill="#6d4a9e" stroke="#c9b8ff" stroke-width="1.5" />
+          <path d="M44 72l28 40 28-40 28 40 28-40M56 178l44-62 44 62" fill="none" stroke="#ffc861" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+        </svg>
+        <figcaption>The pattern inside the circle should face this way; the square is the correct placement of <Term name="Sun Giant">Parts HD</Term>.</figcaption>
+      </figure>
+      <ul class="ig-list">
+        <li><span>Orient the head so the top of the head is towards the top of the drawing, with Parts HD in the correct position: the map below assumes you have done both.</span></li>
+        <li><span>The <Term name="Sun Giant" /> has just enough room to fit inside the factory when positioned correctly.</span></li>
+        <li><span>Parts HD will not be at the very top and center of the circle: that is the upper limit of the factory floor.</span></li>
+        <li><span>The raised platform with the ramp at the bottom of the circle is the lower limit of the factory floor.</span></li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section title="Factory Map" id="toc-factory-map" icon="map">
+    <VillageMap
+      width={740} height={560} builds={builds}
+      label="Plan of the Moon Factory floor with the Sun Giant laid out"
+      caption="The Sun Giant laid out, drawn after the authors’ map. Numbers jump to each part."
+      smallNames={[[446, 40, 'HD'], [472, 72, 'CT'], [310, 190, 'WT'], [188, 108, 'HGR'], [552, 108, 'HGL'], [188, 176, 'HGR2'], [552, 176, 'HGL2'], [182, 262, 'AMR'], [558, 262, 'AML'], [292, 284, 'TIR'], [448, 284, 'TIL'], [288, 388, 'FTR'], [452, 388, 'FTL'], [105, 488, 'Lookout Tower'], [370, 512, 'Platform'], [494, 512, 'Ramp']]}
+    >
+      <Fragment slot="under">
+        <rect x="8" y="8" width="724" height="544" rx="10" fill="#121a30" stroke="#5a5480" stroke-width="3" />
+        <rect x="300" y="478" width="140" height="56" rx="4" fill="#4b3f6e" stroke="#c9b8ff" stroke-width="1.5" />
+        <path d="M444 534h100v-40h-100Z" fill="#6b5a44" />
+        <path d="M444 534l100-40" stroke="#ffc861" stroke-width="2" />
+      </Fragment>
+      <Fragment slot="over">
+        {pieces.map(([d]) => <path d={d} fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" stroke-linejoin="round" />)}
+        {pieces.map(([, x, y], i) => (
+          <a class="ig-village-pin" href={`#build-${builds[i].slug}`} aria-label={`${builds[i].n}. ${builds[i].title}`}>
+            <circle cx={x} cy={y} r="15" />
+            <text x={x} y={y}>{builds[i].n}</text>
+          </a>
+        ))}
+      </Fragment>
+    </VillageMap>
+    <VillageKey builds={builds} legend={[]} />
+  </Section>
+
+  <Section title="Head & Torso" id="toc-head-torso" icon="spirit">
+    <BuildCard b={hd}>
+      <Fragment slot="where">Place it at the end of the factory opposite the high platform on the south end, oriented so the neck is down towards the platform.</Fragment>
+      <Fragment slot="reward">After a short cinema sequence with <Term name="Osmond" /> and <Term name="Toan" /> on the head of the Sun Giant, you receive the <Term name="Admission Ticket" /> to enter the contest at the <Term name="Coliseum" />.</Fragment>
+    </BuildCard>
+    <BuildCard b={ct}>
+      <Fragment slot="where">Place this directly below the head of the Sun Giant.</Fragment>
+      <Fragment slot="reward">You can only rebuild the chest once you have won the contest at the <Term name="Coliseum" />. This completes the Sun Giant and lets you travel to <Term name="Dark Heaven Castle" />.</Fragment>
+    </BuildCard>
+    <BuildCard b={wt}>
+      <Fragment slot="where">Place this directly below the waist of the Sun Giant.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <Section title="Arms" id="toc-arms" icon="swords">
+    <BuildCard b={hgr}>
+      <Fragment slot="where">Place this directly beside the chest, on the Sun Giant’s right side.</Fragment>
+      <Fragment slot="reward">A very short cinema sequence shows <Term name="Amuleo" /> surveying the floor of the Moon Factory. Afterwards he is on the floor of the factory.</Fragment>
+    </BuildCard>
+    <BuildCard b={hgl}>
+      <Fragment slot="where">Place this directly beside the chest, on the Sun Giant’s left side.</Fragment>
+      <Fragment slot="reward">Another short cinema sequence shows <Term name="Gotch" /> trying to leave the project, but Osmond talks him into staying.</Fragment>
+    </BuildCard>
+    <BuildCard b={hgr2}>
+      <Fragment slot="where">Place this directly below the Parts HGR of the Sun Giant.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <BuildCard b={hgl2}>
+      <Fragment slot="where">Place this directly below the Parts HGL of the Sun Giant.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <BuildCard b={amr}>
+      <Fragment slot="where">Place this directly below the Parts HGR2 of the Sun Giant.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <BuildCard b={aml}>
+      <Fragment slot="where">Place this directly below the Parts HGL2 of the Sun Giant.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <Section title="Legs & Lookout" id="toc-legs-lookout" icon="floors">
+    <BuildCard b={tir}>
+      <Fragment slot="where">Place this directly below the waist, on the right side of the Sun Giant, forming the thigh area of the right leg.</Fragment>
+      <Fragment slot="reward">A cinema sequence: <Term name="Tomahon" /> and Osmond discuss why the Sun Giant fell apart the first time and why it is important to acquire the <Term name="Sun Sphere" /> at the Coliseum.</Fragment>
+    </BuildCard>
+    <BuildCard b={til}>
+      <Fragment slot="where">Place this directly below the waist, on the left side of the Sun Giant, forming the thigh area of the left leg.</Fragment>
+      <Fragment slot="reward">A cinema sequence where <Term name="Boon" /> tries to run away, but Osmond convinces him that it would be better to stick around.</Fragment>
+    </BuildCard>
+    <BuildCard b={ftr}>
+      <Fragment slot="where">Place this directly below the Parts TIR of the Sun Giant.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <BuildCard b={ftl}>
+      <Fragment slot="where">Place this directly below the Parts TIL of the Sun Giant.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+    <BuildCard b={lookout}>
+      <Fragment slot="where">Place it to the right or left of the Sun Giant: there are only two spots for it once the Sun Giant has been correctly assembled.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+  </Section>
+</div>

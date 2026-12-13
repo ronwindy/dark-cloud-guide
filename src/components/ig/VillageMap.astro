@@ -1,0 +1,65 @@
+---
+/* A rebuilt village from above, redrawn from the authors' ASCII maps. Numbered pins link to the build
+   cards. Slots: `under` (ground and water, drawn first) and `over` (anything on top of the houses). */
+import type { Build } from './BuildCard.astro';
+
+interface Props {
+  width: number;
+  height: number;
+  label: string;
+  caption: string;
+  builds?: Build[];
+  /** [build number, x, y]. */
+  pins?: [number, number, number][];
+  /** x, y, width, height. */
+  houses?: [number, number, number, number][];
+  names?: [number, number, string][];
+  smallNames?: [number, number, string][];
+  trees?: [number, number][];
+  /** Centre of each bridge; the third value turns it to cross a river that runs sideways. */
+  bridges?: [number, number, boolean?][];
+  mills?: [number, number][];
+}
+const {
+  width, height, label, caption, builds = [], pins = [], houses = [], names = [], smallNames = [],
+  trees = [], bridges = [], mills = [],
+} = Astro.props;
+---
+
+<figure class="ig-village-map">
+  <svg viewBox={`0 0 ${width} ${height}`} role="group" aria-label={label}>
+    <rect width={width} height={height} fill="#17213a" />
+    <slot name="under" />
+    {bridges.map(([x, y, turned]) => (
+      <g transform={`translate(${x} ${y})${turned ? ' rotate(90)' : ''}`}>
+        <rect x="-26" y="-11" width="52" height="22" rx="3" fill="#8a6437" />
+        <path d="M-14-11v22M0-11v22M14-11v22" stroke="#5a3f22" stroke-width="2" />
+      </g>
+    ))}
+    {houses.map(([x, y, w, h]) => (
+      <g>
+        <rect x={x} y={y} width={w} height={h} rx="6" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+        <path d={`M${x + 3 + h * 0.225} ${y + h / 2}H${x + w - 3 - h * 0.225}`} stroke="#6d4a9e" stroke-width={h * 0.45} stroke-linecap="round" />
+      </g>
+    ))}
+    {trees.map(([x, y]) => (
+      <g><circle cx={x} cy={y} r="11" fill="#2f6b4f" /><circle cx={x - 3} cy={y - 3} r="5" fill="#4c9470" /></g>
+    ))}
+    {mills.map(([x, y]) => (
+      <g stroke="#e8dcff" stroke-width="2.5" stroke-linecap="round">
+        <circle cx={x} cy={y} r="14" fill="#3a2c63" />
+        <path d={`M${x - 12} ${y}h24M${x} ${y - 12}v24M${x - 9} ${y - 9}l18 18M${x + 9} ${y - 9}l-18 18`} stroke-width="1.5" />
+      </g>
+    ))}
+    <slot name="over" />
+    {names.map(([x, y, t]) => <text class="ig-village-name" x={x} y={y} text-anchor="middle">{t}</text>)}
+    {smallNames.map(([x, y, t]) => <text class="ig-village-name ig-village-small" x={x} y={y} text-anchor="middle">{t}</text>)}
+    {pins.map(([n, x, y]) => (
+      <a class="ig-village-pin" href={`#build-${builds[n - 1].slug}`} aria-label={`${n}. ${builds[n - 1].title}`}>
+        <circle cx={x} cy={y} r="15" />
+        <text x={x} y={y}>{n}</text>
+      </a>
+    ))}
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
