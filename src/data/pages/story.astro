@@ -6,6 +6,9 @@ import Callout from '../../components/ig/Callout.astro';
 import Timeline from '../../components/ig/Timeline.astro';
 import Beat from '../../components/ig/Beat.astro';
 
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
 const contents = [
   { icon: Users, label: 'Fellow cronies' },
   { icon: TreePine, label: 'Trees' },
@@ -21,31 +24,10 @@ const contents = [
 <div class="ig">
   <Section title="The World" id="toc-the-world" icon="world">
     <div class="ig-panel ig-story-art">
-      <svg viewBox="0 0 170 120" aria-hidden="true">
-        <defs>
-          <radialGradient id="ig-story-moon1" cx=".38" cy=".34" r=".8">
-            <stop offset="0" stop-color="#fff" />
-            <stop offset=".55" stop-color="#f6e7b4" />
-            <stop offset="1" stop-color="#96742c" />
-          </radialGradient>
-          <radialGradient id="ig-story-moon2" cx=".38" cy=".34" r=".8">
-            <stop offset="0" stop-color="#fff" />
-            <stop offset=".55" stop-color="#cdc3f0" />
-            <stop offset="1" stop-color="#5338a0" />
-          </radialGradient>
-        </defs>
-        <circle cx="66" cy="62" r="50" fill="#e6c872" opacity=".12" />
-        <circle cx="66" cy="62" r="38" fill="url(#ig-story-moon1)" />
-        <circle cx="132" cy="34" r="30" fill="#8b6fd8" opacity=".18" />
-        <circle cx="132" cy="34" r="20" fill="url(#ig-story-moon2)" />
-        <g fill="#f6e7b4">
-          <path d="M145 82c.4 5 2 6.600 7 7-5 .4-6.600 2-7 7-.4-5-2-6.600-7-7 5-.4 6.600-2 7-7z" />
-          <circle cx="14" cy="22" r="1.800" />
-          <circle cx="96" cy="10" r="1.300" />
-          <circle cx="120" cy="108" r="1.500" />
-          <circle cx="24" cy="104" r="1.200" />
-        </g>
-      </svg>
+      <figure class="ig-shot">
+        <img src={shot('007')} alt="A stone cottage and windmill at night under a large moon and a smaller second one" width="560" height="420" loading="lazy" />
+        <figcaption>Two moons over the village.</figcaption>
+      </figure>
       <div>
         <p>The story takes place on an <strong>unspecified world</strong>, much different from ours, that’s for sure.</p>
         <ul class="ig-chips">
@@ -61,6 +43,10 @@ const contents = [
   </Section>
 
   <Section title="400 Years Ago" id="toc-400-years-ago" icon="kingdom">
+    <figure class="ig-shot">
+      <img src={shot('002')} alt="An open old book on a desk with a pocket watch, captioned in-game with the start of a story" width="560" height="420" loading="lazy" />
+      <figcaption>The game opens on an ancient book.</figcaption>
+    </figure>
     <Timeline>
       <Beat icon={Flame} title="A kingdom in ashes">A king could not bear to watch his kingdom burn. His anguish was great enough to bring forth a dark power that can grant one’s wish.</Beat>
       <Beat icon={Shield} title="The wish">He wished for the <strong>safety of his kingdom</strong>, and that is what he got. The king breathed a sigh of relief and started to kick back upon a fortunate victory.</Beat>
@@ -72,6 +58,10 @@ const contents = [
   </Section>
 
   <Section title="The Harvest Festival" id="toc-the-harvest-festival" icon="festival">
+    <figure class="ig-shot">
+      <img src={shot('012')} alt="Villagers dancing around a tall stone bonfire at night" width="560" height="420" loading="lazy" />
+      <figcaption>Dancing at the Harvest Festival.</figcaption>
+    </figure>
     <div class="ig-grid ig-grid--wide">
       <div class="ig-panel ig-card">
         <div class="ig-card-head"><span class="ig-badge"><House aria-hidden="true" /></span><h3 class="ig-label">The present, Norune</h3></div>
@@ -85,6 +75,10 @@ const contents = [
   </Section>
 
   <Section title="The Dark Shrine" id="toc-the-dark-shrine" icon="urn">
+    <figure class="ig-shot">
+      <img src={shot('005')} alt="The Dark Genie, a huge purple figure with pointed ears, tusks and gold earrings" width="560" height="420" loading="lazy" />
+      <figcaption>The Dark Genie.</figcaption>
+    </figure>
     <Timeline>
       <Beat icon={Landmark} title="Elsewhere">In a secluded area where the <Term name="Dark Shrine" /> bears its ominous shadows, the air is warm but sullen and creepy, nothing like the mirth of Norune Village.</Beat>
       <Beat icon={Users} title="The ritual">An army of what seem to be armored mages pray and perform rituals for the figure at the foot of an urn: <Term name="Colonel Flag" />, the most ridiculous name a video game character has ever been given. They have gathered to resurrect a dark god, the <Term name="Dark Genie" /> (that shows how talented Level 5 is with names).</Beat>
@@ -94,6 +88,10 @@ const contents = [
   </Section>
 
   <Section title="The Night of Destruction" id="toc-the-night-of-destruction" icon="destruction">
+    <figure class="ig-shot">
+      <img src={shot('014')} alt="A bright bolt falling on the village square as flames leap up" width="560" height="420" loading="lazy" />
+      <figcaption>The festival goes up in flames.</figcaption>
+    </figure>
     <Timeline>
       <Beat icon={UsersRound} title="Meanwhile, in Norune"><Term name="Toan" /> searches for <Term name="Paige" /> in a village teeming with dancers and jostling people.</Beat>
       <Beat icon={Moon} title="Total darkness">The shadow of the incoming <Term name="Dark Genie" /> covers the night sky and fills the land with complete darkness until... <strong>BOOM!</strong></Beat>
@@ -108,19 +106,10 @@ const contents = [
       <Beat icon={MessageCircleQuestionMark} title="“Why me? Why am I the only survivor?”">Surprise! You’re not. You’re not that special.</Beat>
     </Timeline>
     <div class="ig-panel ig-story-art">
-      <svg viewBox="0 0 150 150" aria-hidden="true">
-        <defs>
-          <radialGradient id="ig-story-orb" cx=".38" cy=".34" r=".75">
-            <stop offset="0" stop-color="#fff" />
-            <stop offset=".3" stop-color="#cdc3f0" />
-            <stop offset=".7" stop-color="#6d4fc2" />
-            <stop offset="1" stop-color="#1b1145" />
-          </radialGradient>
-        </defs>
-        <circle cx="75" cy="75" r="68" fill="#6d4fc2" opacity=".18" />
-        <circle cx="75" cy="75" r="50" fill="url(#ig-story-orb)" stroke="#e6c872" stroke-width="1.5" />
-        <ellipse cx="75" cy="75" rx="70" ry="20" fill="none" stroke="#e6c872" stroke-opacity=".65" transform="rotate(-22 75 75)" />
-      </svg>
+      <figure class="ig-shot">
+        <img src={shot('016')} alt="In-game tutorial: the Spirit King explains that buildings and people were sealed into spheres called Atla" width="560" height="420" loading="lazy" />
+        <figcaption>The game's own explanation of Atla.</figcaption>
+      </figure>
       <div>
         <p>The <Term name="Spirit King" /> made last-minute efforts to save the village and other parts of the world, encapsulating them in balls (that resemble dragonballs) called <Term name="Atla" />.</p>
         <h3 class="ig-label"><Backpack aria-hidden="true" />Encased in the balls</h3>
@@ -145,4 +134,6 @@ const contents = [
       </li>
     </ol>
   </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
 </div>

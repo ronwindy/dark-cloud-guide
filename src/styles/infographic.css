@@ -706,6 +706,6 @@ a.ig-chip:hover { border-color: #e6c872; }
 
 /* A drawing beside its text: the two moons, the Atla. */
 .ig-story-art { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem; padding: 1.25rem; color: #d9d4ee; }
-.ig-story-art > svg { flex: none; width: 10.5rem; max-width: 100%; height: auto; }
+.ig-story-art > figure { flex: 0 1 20rem; }
 .ig-story-art > div { flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .ig-story-art p { margin: 0; }
