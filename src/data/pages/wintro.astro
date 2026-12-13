@@ -1,0 +1,56 @@
+---
+import { Backpack, Fish, Gift, Hourglass, Skull, Sparkles, Swords, Target, Wand, Zap } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+
+const counters: [string, string][] = [
+  ['Monster', 'Counter'], ['Fire', 'Ice'], ['Ice', 'Fire'], ['Wind', 'Thunder'], ['Evil / Undead', 'Holy'], ['Thunder', 'Wind'],
+];
+const monsters = ['Beast', 'Dino', 'Metal', 'Plant', 'Sea', 'Sky', 'Mage', 'Stone', 'Undead', 'Mimic'];
+---
+
+<div class="ig">
+  <Section title="Your Best Friend" id="toc-your-best-friend" icon="sword">
+    <p>A fighter is only as good as their weapon. You need weapons to battle the hostile savages skulking in dungeons, which can be anything from extremely tough to ridiculously easy.</p>
+    <p>Dark Cloud has an intricate weapon system pulled out of Vagrant Story. You don’t just buy weapons at a store as in most RPGs: this system lets you <strong>customize</strong> your weapons and <strong>develop</strong> them into much more lethal ones.</p>
+    <ul class="ig-list">
+      <li><span><strong>Never let a weapon break.</strong> Keep plenty of <Term name="Repair Powder" /> in stock.</span></li>
+      <li><span>The only way to forge powerful weapons is to let them <strong>“mature”</strong>; when the time comes, choose to upgrade.</span></li>
+      <li><span>Slashing and hacking alone won’t take strength and endurance far. Attach <strong>stones</strong> to a weapon, maybe even letting it evolve into a rare, valuable one that outstrips others.</span></li>
+    </ul>
+  </Section>
+
+  <Section title="Weapon Stats" id="toc-weapon-stats" icon="star">
+    <p>Your weapon is your new best friend: don’t leave home without it. But check it is strong enough to vanquish evil. First consider its typical characteristics:</p>
+    <div class="ig-stats">
+      <StatTile icon={Swords} label="Attack (AT)">The attack power of the weapon</StatTile>
+      <StatTile icon={Hourglass} label="Endurance (ED)">Higher means the weapon lasts longer</StatTile>
+      <StatTile icon={Zap} label="Speed (SP)">Higher means more combos</StatTile>
+      <StatTile icon={Wand} label="Magic (MP)">Higher means more from elements and attributes</StatTile>
+    </div>
+    <p>You might want to use items that boost those stats to be the cream of the crop around these parts.</p>
+  </Section>
+
+  <Section title="Elements & Monsters" id="toc-elements-monsters" icon="boss">
+    <p>Use the attribute on the right against each of the six on the left.</p>
+    <table class="ig-table">
+      <thead><tr><th>Against</th><th>Use</th></tr></thead>
+      <tbody>{counters.map(([a, b]) => <tr><th>{a}</th><td>{b}</td></tr>)}</tbody>
+    </table>
+    <p>There are also ten monster categories. If you have something to overpower each one, you deal more damage to them; you’ll meet all of them as you play, so be prepared.</p>
+    <ul class="ig-chips">{monsters.map((m) => <li class="ig-chip"><Target aria-hidden="true" />{m}</li>)}</ul>
+  </Section>
+
+  <Section title="Finding Attachments" id="toc-finding-attachments" icon="gift">
+    <ul class="ig-chips">
+      <li class="ig-chip"><Backpack aria-hidden="true" />Found while exploring dungeons</li>
+      <li class="ig-chip"><Skull aria-hidden="true" />Dropped by monsters on occasion</li>
+      <li class="ig-chip"><Sparkles aria-hidden="true" />Defeat a monster with a special item: almost always a drop</li>
+      <li class="ig-chip"><Gift aria-hidden="true" />Gifts from grateful villagers</li>
+      <li class="ig-chip"><Fish aria-hidden="true" />Fishing points, traded in for decent items</li>
+    </ul>
+    <Callout kind="tip" title="Tip of the day">Performing <strong>Status Break</strong> on old, redundant weapons nets you fairly valuable attachments to add to new ones. Recycle. Reduce. Reuse. Develop weapons properly and you may end up with an unattainable, fantastic, super-strong weapon.</Callout>
+  </Section>
+</div>

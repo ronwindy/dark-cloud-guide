@@ -1,0 +1,70 @@
+---
+/* An upgrade tree: the goal weapon on top, what it is built from below, arrows pointing the way up.
+   Nodes are placed by hand as [name, column, row, small second line?]; edges join node indexes
+   [from, to]. Column numbers may be fractions. A weapon drawn twice is simply listed twice. */
+interface Props {
+  nodes: [string, number, number, string?][];
+  edges: [number, number][];
+  /** Said by screen readers in place of the drawing. */
+  label: string;
+}
+const { nodes, edges, label } = Astro.props;
+
+const COL = 116, ROW = 82, W = 106, H = 46, PAD = 6;
+const x = (i: number) => PAD + nodes[i][1] * COL + W / 2;
+const y = (i: number) => PAD + nodes[i][2] * ROW;
+const width = Math.max(...nodes.map((n) => n[1])) * COL + W + PAD * 2;
+const height = Math.max(...nodes.map((n) => n[2])) * ROW + H + PAD * 2;
+
+/* Two lines for names too long for one. */
+const wrap = (name: string) => {
+  if (name.length <= 13) return [name];
+  const words = name.split(' ');
+  let best = [name];
+  let score = name.length;
+  for (let k = 1; k < words.length; k++) {
+    const lines = [words.slice(0, k).join(' '), words.slice(k).join(' ')];
+    const longest = Math.max(...lines.map((l) => l.length));
+    if (longest < score) { best = lines; score = longest; }
+  }
+  return best;
+};
+const base = (i: number) => !edges.some(([, to]) => to === i);
+const path = ([a, b]: [number, number]) => {
+  const x1 = x(a), y1 = y(a), x2 = x(b), y2 = y(b) + H + 6;
+  const bend = (y1 - y2) * 0.55;
+  return `M${x1} ${y1}C${x1} ${y1 - bend} ${x2} ${y2 + bend} ${x2} ${y2}`;
+};
+---
+
+<div class="ig-tree">
+  <svg viewBox={`0 0 ${width} ${height}`} style={`min-width:${Math.round(width * 0.83)}px;max-width:${width}px`} role="img" aria-label={label}>
+    {edges.map((e) => (
+      <Fragment>
+        <path class="ig-tree-line" d={path(e)} />
+        <path class="ig-tree-tip" d={`M${x(e[1])} ${y(e[1]) + H + 1}l-4.5 7h9Z`} />
+      </Fragment>
+    ))}
+    {nodes.map(([name, , row, sub], i) => {
+      const lines = [...wrap(name), ...(sub ? [sub] : [])];
+      return (
+        <g class:list={['ig-tree-node', { 'ig-tree-goal': row === 0, 'ig-tree-base': base(i) }]}>
+          <rect x={x(i) - W / 2} y={y(i)} width={W} height={H} rx="9" />
+          {lines.map((line, k) => (
+            <text class:list={{ 'ig-tree-sub': sub && k === lines.length - 1 }} x={x(i)} y={y(i) + H / 2 + (k - (lines.length - 1) / 2) * 15}>{line}</text>
+          ))}
+        </g>
+      );
+    })}
+  </svg>
+</div>
+
+<script>
+  // A tree wider than its box starts scrolled to the goal weapon.
+  for (const box of document.querySelectorAll<HTMLElement>('.ig-tree')) {
+    const goal = box.querySelector('.ig-tree-goal rect');
+    if (!goal || box.scrollWidth <= box.clientWidth) continue;
+    const at = goal.getBoundingClientRect();
+    box.scrollLeft += at.left + at.width / 2 - box.getBoundingClientRect().left - box.clientWidth / 2;
+  }
+</script>

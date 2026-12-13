@@ -1,0 +1,44 @@
+---
+/* One set of weapon stats: the five weapon values, the elements and the monster types. A set that only
+   has AT and MG (an ultimate weapon's maximum) shows just those. */
+import { Flame, Snowflake, Sparkles, Wind, Zap } from '@lucide/astro';
+import type { StatKey, Stats } from './weapons';
+
+interface Props {
+  stats: Stats;
+}
+const { stats } = Astro.props;
+
+const core: [StatKey, string][] = [['WHP', 'Weapon HP'], ['AT', 'Attack'], ['EN', 'Endurance'], ['SP', 'Speed'], ['MG', 'Magic']];
+const elements: [StatKey, string, any, string][] = [
+  ['Fi', 'Fire', Flame, 'fire'], ['Ic', 'Ice', Snowflake, 'ice'], ['Th', 'Thunder', Zap, 'thunder'],
+  ['Wi', 'Wind', Wind, 'wind'], ['Ho', 'Holy', Sparkles, 'holy'],
+];
+const monsters: [StatKey, string][] = [
+  ['Dr', 'Dragon'], ['Un', 'Undead'], ['Ma', 'Marine'], ['Ro', 'Stone'], ['Pl', 'Plant'],
+  ['Be', 'Beast'], ['Sk', 'Sky'], ['Me', 'Metal'], ['Mi', 'Mimic'], ['Mg', 'Mage'],
+];
+const has = (k: StatKey) => stats[k] !== undefined;
+---
+
+<dl class="ig-weapon-core">
+  {core.filter(([k]) => has(k)).map(([k, full]) => (
+    <div><dt title={full}>{k}</dt><dd>{stats[k]}</dd></div>
+  ))}
+</dl>
+{elements.some(([k]) => has(k)) && (
+  <dl class="ig-weapon-grid ig-weapon-elements">
+    {elements.map(([k, full, Icon, tone]) => (
+      <div class={`ig-weapon-${tone}`} data-zero={stats[k] === 0 ? '' : undefined}>
+        <dt><Icon aria-hidden="true" />{full}</dt><dd>{stats[k]}</dd>
+      </div>
+    ))}
+  </dl>
+)}
+{monsters.some(([k]) => has(k)) && (
+  <dl class="ig-weapon-grid">
+    {monsters.map(([k, full]) => (
+      <div data-zero={stats[k] === 0 ? '' : undefined}><dt>{full}</dt><dd>{stats[k]}</dd></div>
+    ))}
+  </dl>
+)}

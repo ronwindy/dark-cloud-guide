@@ -274,85 +274,177 @@
       "id": "wintro",
       "title": "Weapons: The Basics",
       "group": "All Things Weapons",
-      "file": "wintro.txt"
+      "file": "wintro.astro",
+      "lead": { "icon": "sword", "text": "What makes a weapon good, what beats what, and where attachments come from." },
+      "toc": [
+        { "id": "toc-your-best-friend", "title": "Your Best Friend", "icon": "sword" },
+        { "id": "toc-weapon-stats", "title": "Weapon Stats", "icon": "star" },
+        { "id": "toc-elements-monsters", "title": "Elements & Monsters", "icon": "boss" },
+        { "id": "toc-finding-attachments", "title": "Finding Attachments", "icon": "gift" }
+      ]
     },
     {
       "id": "wtoan",
       "title": "Weapon Statistics: Toan",
       "group": "All Things Weapons",
-      "file": "wtoan.txt"
+      "file": "wtoan.astro",
+      "lead": { "icon": "sword", "text": "Every sword the authors know, from the ultimate blades down to the Dagger." },
+      "toc": [
+        { "id": "toc-ultimate-weapons", "title": "Ultimate Weapons", "icon": "spirit" },
+        { "id": "toc-tier-five", "title": "Tier Five", "icon": "star" },
+        { "id": "toc-tier-four", "title": "Tier Four", "icon": "medal" },
+        { "id": "toc-tier-three", "title": "Tier Three", "icon": "award" },
+        { "id": "toc-tier-two", "title": "Tier Two", "icon": "shield" },
+        { "id": "toc-tier-one", "title": "Tier One", "icon": "sprout" },
+        { "id": "toc-base-weapon", "title": "Base Weapon", "icon": "anchor" }
+      ]
     },
     {
       "id": "wxiao",
       "title": "Weapon Statistics: Xiao",
       "group": "All Things Weapons",
-      "file": "wxiao.txt"
+      "file": "wxiao.astro",
+      "lead": { "icon": "sword", "text": "Every slingshot, from the Angel Gear down to the wooden one." },
+      "toc": [
+        { "id": "toc-ultimate-weapons", "title": "Ultimate Weapons", "icon": "spirit" },
+        { "id": "toc-tier-four", "title": "Tier Four", "icon": "medal" },
+        { "id": "toc-tier-three", "title": "Tier Three", "icon": "award" },
+        { "id": "toc-tier-two", "title": "Tier Two", "icon": "shield" },
+        { "id": "toc-tier-one", "title": "Tier One", "icon": "sprout" },
+        { "id": "toc-base-weapon", "title": "Base Weapon", "icon": "anchor" }
+      ]
     },
     {
       "id": "wgoro",
       "title": "Weapon Statistics: Goro",
       "group": "All Things Weapons",
-      "file": "wgoro.txt"
+      "file": "wgoro.astro",
+      "lead": { "icon": "sword", "text": "Every hammer and axe, from the Inferno down to the Mallet." },
+      "toc": [
+        { "id": "toc-ultimate-weapons", "title": "Ultimate Weapons", "icon": "spirit" },
+        { "id": "toc-tier-four", "title": "Tier Four", "icon": "medal" },
+        { "id": "toc-tier-three", "title": "Tier Three", "icon": "award" },
+        { "id": "toc-tier-two", "title": "Tier Two", "icon": "shield" },
+        { "id": "toc-tier-one", "title": "Tier One", "icon": "sprout" },
+        { "id": "toc-base-weapon", "title": "Base Weapon", "icon": "anchor" }
+      ]
     },
     {
       "id": "wruby",
       "title": "Weapon Statistics: Ruby",
       "group": "All Things Weapons",
-      "file": "wruby.txt"
+      "file": "wruby.astro",
+      "lead": { "icon": "sword", "text": "Every ring and armlet, from the Secret Armlet down to the Gold Ring." },
+      "toc": [
+        { "id": "toc-ultimate-weapons", "title": "Ultimate Weapons", "icon": "spirit" },
+        { "id": "toc-tier-four", "title": "Tier Four", "icon": "medal" },
+        { "id": "toc-tier-three", "title": "Tier Three", "icon": "award" },
+        { "id": "toc-tier-two", "title": "Tier Two", "icon": "shield" },
+        { "id": "toc-tier-one", "title": "Tier One", "icon": "sprout" },
+        { "id": "toc-base-weapon", "title": "Base Weapon", "icon": "anchor" }
+      ]
     },
     {
       "id": "wungaga",
       "title": "Weapon Statistics: Ungaga",
       "group": "All Things Weapons",
-      "file": "wungaga.txt"
+      "file": "wungaga.astro",
+      "lead": { "icon": "sword", "text": "Every spear and staff, from Babel’s Spear down to the Fighting Stick." },
+      "toc": [
+        { "id": "toc-ultimate-weapons", "title": "Ultimate Weapons", "icon": "spirit" },
+        { "id": "toc-tier-four", "title": "Tier Four", "icon": "medal" },
+        { "id": "toc-tier-three", "title": "Tier Three", "icon": "award" },
+        { "id": "toc-tier-two", "title": "Tier Two", "icon": "shield" },
+        { "id": "toc-tier-one", "title": "Tier One", "icon": "sprout" },
+        { "id": "toc-base-weapon", "title": "Base Weapon", "icon": "anchor" }
+      ]
     },
     {
       "id": "wosmond",
       "title": "Weapon Statistics: Osmond",
       "group": "All Things Weapons",
-      "file": "wosmond.txt"
+      "file": "wosmond.astro",
+      "lead": { "icon": "sword", "text": "Every gun, from the Supernova down to the Machine Gun." },
+      "toc": [
+        { "id": "toc-ultimate-weapons", "title": "Ultimate Weapons", "icon": "spirit" },
+        { "id": "toc-tier-four", "title": "Tier Four", "icon": "medal" },
+        { "id": "toc-tier-three", "title": "Tier Three", "icon": "award" },
+        { "id": "toc-tier-two", "title": "Tier Two", "icon": "shield" },
+        { "id": "toc-tier-one", "title": "Tier One", "icon": "sprout" },
+        { "id": "toc-base-weapon", "title": "Base Weapon", "icon": "anchor" }
+      ]
     },
     {
       "id": "wevo",
       "title": "Weapon Evolutions",
       "group": "All Things Weapons",
-      "file": "wevo.txt"
+      "file": "wevo.astro",
+      "lead": { "icon": "hammer", "text": "What each weapon can turn into, path by path." },
+      "toc": [
+        { "id": "toc-how-weapons-evolve", "title": "How Weapons Evolve", "icon": "contents" },
+        { "id": "toc-toan", "title": "Toan", "icon": "sword" },
+        { "id": "toc-xiao", "title": "Xiao", "icon": "cat" },
+        { "id": "toc-goro", "title": "Goro", "icon": "hammer" },
+        { "id": "toc-ruby", "title": "Ruby", "icon": "gem" },
+        { "id": "toc-ungaga", "title": "Ungaga", "icon": "sun" },
+        { "id": "toc-osmond", "title": "Osmond", "icon": "moon" }
+      ]
     },
     {
-      "id": "wflow1",
-      "title": "Weapon Flowcharts (1/2)",
+      "id": "wflow",
+      "title": "Weapon Flowcharts",
       "group": "All Things Weapons",
-      "file": "wflow1.txt"
-    },
-    {
-      "id": "wflow2",
-      "title": "Weapon Flowcharts (2/2)",
-      "group": "All Things Weapons",
-      "file": "wflow2.txt"
+      "file": "wflow.astro",
+      "lead": { "icon": "hammer", "text": "The road to each ultimate weapon, drawn as a tree. Read upward." },
+      "toc": [
+        { "id": "toc-toan", "title": "Toan", "icon": "sword" },
+        { "id": "toc-xiao", "title": "Xiao", "icon": "cat" },
+        { "id": "toc-goro", "title": "Goro", "icon": "hammer" },
+        { "id": "toc-ruby", "title": "Ruby", "icon": "gem" },
+        { "id": "toc-ungaga", "title": "Ungaga", "icon": "sun" },
+        { "id": "toc-osmond", "title": "Osmond", "icon": "moon" }
+      ]
     },
     {
       "id": "wabil",
       "title": "Weapon Abilities",
       "group": "All Things Weapons",
-      "file": "wabil.txt"
+      "file": "wabil.astro",
+      "lead": { "icon": "sword", "text": "The special powers a weapon can carry, and how to collect them all." }
     },
     {
       "id": "wsecret",
       "title": "Secret Weapons",
       "group": "All Things Weapons",
-      "file": "wsecret.txt"
+      "file": "wsecret.astro",
+      "lead": { "icon": "fish", "text": "A sword you fish for, and a rumor about moonlight." }
     },
     {
       "id": "wattach",
       "title": "Attachments",
       "group": "All Things Weapons",
-      "file": "wattach.txt"
+      "file": "wattach.astro",
+      "lead": { "icon": "hammer", "text": "Attributes, elements, busters and gems." },
+      "toc": [
+        { "id": "toc-about-attachments", "title": "About Attachments", "icon": "contents" },
+        { "id": "toc-attributes", "title": "Attributes", "icon": "star" },
+        { "id": "toc-elements", "title": "Elements", "icon": "sun" },
+        { "id": "toc-busters", "title": "Busters", "icon": "shield" },
+        { "id": "toc-gems", "title": "Gems", "icon": "gem" }
+      ]
     },
     {
       "id": "whints",
       "title": "Weapon-Building Hints",
       "group": "All Things Weapons",
-      "file": "whints.txt"
+      "file": "whints.astro",
+      "lead": { "icon": "hammer", "text": "For players having a hard time building up their weapons." },
+      "toc": [
+        { "id": "toc-building-abs-quickly", "title": "Building ABS Quickly", "icon": "castle" },
+        { "id": "toc-building-up-weak-weapons", "title": "Building Up Weak Weapons", "icon": "swords" },
+        { "id": "toc-gems-gems-more-gems", "title": "Gems, Gems & More Gems", "icon": "gem" },
+        { "id": "toc-use-the-statistics", "title": "Use the Statistics", "icon": "map" }
+      ]
     },
     {
       "id": "bestiary1",

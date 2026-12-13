@@ -1,0 +1,59 @@
+---
+/* A character's weapon statistics page: the ultimate weapons, then one section per tier. Weapons the
+   authors have no numbers for are listed as chips under their tier. The slot holds notes at the top of
+   the first section. */
+import { Crosshair, Gem, Hammer, Hourglass, Sword, Target, Wand } from '@lucide/astro';
+import Section from './Section.astro';
+import WeaponCard from './WeaponCard.astro';
+import type { HeadingIconName } from './headingIcons';
+import type { Tier, Weapon } from './weapons';
+
+interface Props {
+  ultimate: Weapon[];
+  tiers: Tier[];
+  /** Picks the mark beside each weapon name. */
+  kind: 'sword' | 'slingshot' | 'hammer' | 'ring' | 'spear' | 'gun';
+}
+const { ultimate, tiers, kind } = Astro.props;
+
+const Mark = { sword: Sword, slingshot: Target, hammer: Hammer, ring: Gem, spear: Wand, gun: Crosshair }[kind];
+
+const heads: Record<Tier['tier'], [string, string, HeadingIconName]> = {
+  five: ['toc-tier-five', 'Tier Five', 'star'],
+  four: ['toc-tier-four', 'Tier Four', 'medal'],
+  three: ['toc-tier-three', 'Tier Three', 'award'],
+  two: ['toc-tier-two', 'Tier Two', 'shield'],
+  one: ['toc-tier-one', 'Tier One', 'sprout'],
+  base: ['toc-base-weapon', 'Base Weapon', 'anchor'],
+};
+/* Without any numbers, a weapon needs no card. */
+const bare = (w: Weapon) => w.pending && !w.stats;
+---
+
+<div class="ig">
+  <Section title="Ultimate Weapons" id="toc-ultimate-weapons" icon="spirit">
+    <slot />
+    <div class="ig-weapons">
+      {ultimate.map((w) => <WeaponCard w={w} icon={Mark} />)}
+    </div>
+  </Section>
+
+  {tiers.map(({ tier, weapons }) => {
+    const [id, title, icon] = heads[tier];
+    const cards = weapons.filter((w) => !bare(w));
+    const waiting = weapons.filter(bare);
+    return (
+      <Section title={title} id={id} icon={icon}>
+        {cards.length > 0 && <div class="ig-weapons">{cards.map((w) => <WeaponCard w={w} icon={Mark} />)}</div>}
+        {waiting.length > 0 && (
+          <div class="ig-panel ig-weapon-waiting">
+            <p class="ig-label"><Hourglass aria-hidden="true" />Stats pending</p>
+            <ul class="ig-chips">
+              {waiting.map((w) => <li class="ig-chip"><Mark aria-hidden="true" />{w.name}{w.ability && ` · ${w.ability}`}</li>)}
+            </ul>
+          </div>
+        )}
+      </Section>
+    );
+  })}
+</div>

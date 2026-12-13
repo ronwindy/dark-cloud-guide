@@ -444,8 +444,8 @@ a.ig-chip:hover { border-color: #e6c872; }
   grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   gap: 0.75rem;
 }
-.ig-steps li { counter-increment: ig-step; position: relative; padding: 0.9rem 1rem 0.9rem 3rem; }
-.ig-steps li::before {
+.ig-steps > li { counter-increment: ig-step; position: relative; padding: 0.9rem 1rem 0.9rem 3rem; }
+.ig-steps > li::before {
   content: counter(ig-step);
   position: absolute;
   top: 0.75rem;
@@ -864,3 +864,94 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig .ig-table tbody tr:nth-child(odd){background:rgba(11,9,25,.45)}
 .ig .ig-table tbody tr.ig-table-hot{background:rgba(150,116,44,.28)}
 @container (max-width:40rem){.ig .ig-table{font-size:.82rem}.ig .ig-table th,.ig .ig-table td{padding:.4rem .4rem}.ig .ig-table thead th{letter-spacing:.04em;font-size:.65rem}.ig .ig-table tbody th{font-size:.85rem}}
+
+/* ---------- Weapon statistics (WeaponStats / WeaponCard / WeaponBlock) ---------- */
+
+.ig-weapons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); align-items: start; gap: 0.75rem; }
+.ig-weapon { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; padding: 0.8rem; color: #d9d4ee; }
+.ig-weapon p { margin: 0; }
+.ig-weapon-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.ig-weapon-head h3 { margin: 0; font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-weight: 400; font-size: 1.3rem; line-height: 1.2; color: #f6e7b4; }
+.ig-weapon-mark { flex: none; width: 1.15rem; height: 1.15rem; color: #e6c872; }
+.ig-weapon-tags { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; }
+.ig-weapon-tags:empty { display: none; }
+.ig-weapon-tags .ig-chip { min-height: 1.75rem; padding: 0 0.6rem; font-size: 0.78rem; gap: 0.35rem; }
+.ig .ig-weapon-ability { border-color: rgba(230, 200, 114, 0.65); background: rgba(150, 116, 44, 0.3); color: #f6e7b4; }
+.ig-weapon-set { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.ig .ig-weapon dl,
+.ig .ig-weapon dd { margin: 0; }
+.ig .ig-weapon-core { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; }
+.ig-weapon-core > div { grid-row: 1; display: flex; flex-direction: column; align-items: center; padding: 0.25rem 0.1rem; border-radius: 8px; background: rgba(11, 9, 25, 0.65); }
+.ig-weapon-core dt { font: 600 0.65rem 'Cinzel', Georgia, serif; letter-spacing: 0.08em; color: #e6c872; }
+.ig-weapon-core dd { font-weight: 600; font-size: 1.1rem; line-height: 1.3; font-variant-numeric: tabular-nums; color: #f3eefc; }
+.ig .ig-weapon-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+.ig-weapon-grid > div { display: flex; flex-direction: column; align-items: center; padding: 0.15rem 0; border-radius: 6px; background: rgba(83, 56, 160, 0.28); }
+.ig-weapon-grid dt { display: flex; align-items: center; gap: 0.15rem; font-size: 0.68rem; line-height: 1.3; color: #bdb6dc; }
+.ig-weapon-grid dt svg { width: 0.7rem; height: 0.7rem; }
+.ig-weapon-grid dd { font-weight: 600; font-size: 0.9rem; line-height: 1.25; font-variant-numeric: tabular-nums; color: #f3eefc; }
+.ig-weapon-grid > div[data-zero] { background: rgba(83, 56, 160, 0.1); }
+.ig-weapon-grid > div[data-zero] dd { font-weight: 400; color: #7d769f; }
+.ig-weapon-fire { --tone: #ff9d74; }
+.ig-weapon-ice { --tone: #8fd8ff; }
+.ig-weapon-thunder { --tone: #ffe066; }
+.ig-weapon-wind { --tone: #8ff0b4; }
+.ig-weapon-holy { --tone: #f6e7b4; }
+.ig-weapon-elements dt { color: var(--tone); }
+.ig-weapon-elements > div[data-zero] dt { opacity: 0.6; }
+
+.ig-weapon-waiting { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.8rem 1rem; }
+.ig-weapon-waiting .ig-label { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+
+/* ---------- Upgrade trees (Tree.astro) ---------- */
+
+.ig-trees { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.75rem; }
+.ig-tree-card { flex: 1 1 24rem; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 0.9rem; }
+.ig-tree-card--wide { flex-basis: 100%; }
+.ig-tree-card figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1rem; }
+.ig-tree-card h3 { margin: 0; font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-weight: 400; font-size: 1.45rem; color: #f6e7b4; }
+.ig-tree-card .ig-chip { min-height: 1.75rem; font-variant-numeric: tabular-nums; }
+/* Wide trees scroll sideways on narrow screens rather than shrinking out of reading size. */
+.ig-tree { overflow-x: auto; }
+.ig-tree svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.ig-tree-line { fill: none; stroke: #c8a95a; stroke-width: 1.5; stroke-opacity: 0.85; }
+.ig-tree-tip { fill: #e6c872; }
+.ig-tree-node rect { fill: #1b1145; stroke: rgba(177, 162, 230, 0.6); stroke-width: 1.2; }
+.ig-tree-node text { fill: #f3eefc; font-family: 'Jost', system-ui, sans-serif; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.ig-tree-base rect { fill: #0b0919; stroke-dasharray: 4 3; }
+.ig-tree-goal rect { fill: #62491b; stroke: #ffe08a; stroke-width: 1.8; }
+.ig-tree-goal text { fill: #fff3c4; font-weight: 600; }
+.ig-tree-node text.ig-tree-sub { font-size: 11px; font-weight: 400; fill: #ffe08a; }
+
+/* ---------- Weapon evolutions ---------- */
+
+.ig-evo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); align-items: start; gap: 0.75rem; }
+.ig-evo-group { padding: 0.8rem 0.9rem; scroll-margin-top: 4.5rem; }
+.ig-evo-group:target { box-shadow: 0 0 0 2px #e6c872, 0 0 18px rgba(230, 200, 114, 0.5); }
+.ig-evo-group h3 { margin: 0 0 0.5rem; font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-weight: 400; font-size: 1.25rem; color: #f6e7b4; }
+.ig-evo-group > ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.ig-evo-group .ig-flow { gap: 0.35rem; padding-left: 0.6rem; border-left: 2px solid rgba(230, 200, 114, 0.35); }
+.ig-evo-group .ig-flow li { gap: 0.35rem; }
+.ig-evo-group .ig-chip { min-height: 1.85rem; padding: 0 0.6rem; gap: 0.3rem; }
+.ig-evo-group .ig-chip > svg { width: 0.85rem; height: 0.85rem; }
+.ig .ig-evo-more { border-color: rgba(230, 200, 114, 0.65); background: rgba(150, 116, 44, 0.3); color: #f6e7b4; }
+.ig-evo-mark svg { display: inline-block; width: 1rem; height: 1rem; vertical-align: -0.15em; color: #e6c872; }
+@media (pointer: coarse) { .ig-evo-group a.ig-chip { min-height: 2.75rem; } }
+
+/* ---------- Weapon abilities, gems ---------- */
+
+.ig .ig-abil { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 0.75rem; }
+.ig-abil dt { font-weight: 600; color: #f6e7b4; }
+.ig .ig-abil dd { margin: 0; }
+.ig .ig-abil-cancel { font-size: 0.85rem; color: #a39cc6; }
+.ig-steps h3 + .ig-chips { margin-top: 0.25rem; }
+.ig-steps .ig-chip { min-height: 1.75rem; }
+
+.ig-gems { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 0.6rem; }
+.ig-gems li { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.9rem; }
+.ig-gems svg { flex: none; width: 1.75rem; height: 1.75rem; filter: drop-shadow(0 0 6px currentColor); }
+.ig-gems h3 { margin: 0; font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-weight: 400; font-size: 1.15rem; color: #f6e7b4; }
+.ig-gems p { margin: 0; font-size: 0.9rem; line-height: 1.45; color: #d9d4ee; }
+
+.ig a.ig-link { text-decoration: underline; color: #f6e7b4; }
+.ig-card > .ig-steps { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }

@@ -1,0 +1,112 @@
+---
+import Section from '../../components/ig/Section.astro';
+import Tree from '../../components/ig/Tree.astro';
+import type { HeadingIconName } from '../../components/ig/headingIcons';
+
+/* One entry per chart. Nodes: [name, column, row (0 = the goal), second line]; edges: [from, to].
+   `wide` charts take a whole row. */
+type Chart = {
+  name: string;
+  stats: string[];
+  wide?: boolean;
+  nodes: [string, number, number, string?][];
+  edges: [number, number][];
+};
+const chain = (names: string[]): Pick<Chart, 'nodes' | 'edges'> => ({
+  nodes: names.map((n, i) => [n, 0, i]),
+  edges: names.slice(1).map((_, i) => [i + 1, i]),
+});
+
+const charts: { who: string; id: string; icon: HeadingIconName; list: Chart[] }[] = [
+  { who: 'Toan', id: 'toc-toan', icon: 'sword', list: [
+    { name: 'Chronicle Sword', stats: ['AT 260', 'EN 99', 'SP 99', 'MG 150'], wide: true,
+      nodes: [
+        ['Chronicle Sword', 2, 0], ['Atlamillia Sword', 2, 1],
+        ['Aga’s Sword', 0, 2], ['Lamb’s Sword', 1.15, 2], ['Maneater', 2.6, 2], ['7 Branch Sword', 3.8, 2],
+        ['Macho Sword', 0, 3], ['Wise Owl Sword', 1.15, 3], ['Choora', 2.6, 3], ['Dusack', 3.8, 3],
+        ['Chopper', 2.3, 4], ['Shamshir', 3.45, 4], ['Sax', 4.6, 4],
+        ['Gladius', 1.7, 5], ['Kitchen Knife', 3.1, 5], ['Baselard', 4.6, 5],
+      ],
+      edges: [[1, 0], [2, 1], [3, 1], [4, 1], [5, 1], [6, 2], [7, 3], [8, 4], [9, 5], [10, 8], [10, 9], [11, 9], [12, 9], [13, 10], [14, 10], [14, 12], [15, 12]],
+    },
+    { name: '7th Heaven', stats: ['AT 240', 'EN 99', 'SP 99', 'MG 110'], wide: true,
+      nodes: [
+        ['7th Heaven', 3.2, 0], ['Dark Cloud', 3.2, 1],
+        ['Brave Ark', 0.8, 2], ['Heaven’s Cloud', 3.6, 2], ['Drainseeker', 5.6, 2],
+        ['Antique Sword', 0, 3], ['Dusack', 1.7, 3], ['Choora', 3, 3], ['Tsukikage', 4.3, 3], ['Evilcise', 5.6, 3],
+        ['Sandbreaker', 0, 4], ['Sax', 1, 4], ['Shamshir', 2, 4], ['Chopper', 3, 4], ['Small Sword', 4, 4], ['Serpent Sword', 5, 4], ['Bone Rapier', 6, 4],
+        ['CrysKnife', 0, 5], ['Baselard', 1, 5], ['Kitchen Knife', 2, 5], ['Gladius', 3.2, 5], ['CrysKnife', 4.4, 5],
+      ],
+      edges: [[1, 0], [2, 1], [3, 1], [4, 1], [5, 2], [6, 2], [7, 3], [8, 3], [9, 4], [10, 5], [11, 6], [12, 6], [13, 6], [13, 7], [14, 8], [15, 8], [15, 9], [16, 9], [17, 10], [18, 11], [19, 11], [19, 13], [20, 13], [20, 14], [21, 14]],
+    },
+    { name: 'Sword of Zeus', stats: ['AT 199', 'EN 99', 'SP 99', 'MG 176'],
+      nodes: [['Sword of Zeus', 1.3, 0], ['Big Bang', 1.3, 1], ['Cross Hinder', 0.5, 2], ['Sun Sword', 2.1, 2], ['Macho Sword', 0, 3], ['Claymore', 1.1, 3], ['Buster Sword', 1.1, 4]],
+      edges: [[1, 0], [2, 1], [3, 1], [4, 2], [5, 2], [6, 5]],
+    },
+  ] },
+  { who: 'Xiao', id: 'toc-xiao', icon: 'cat', list: [
+    { name: 'Angel Gear', stats: ['AT 256', 'MG 103'],
+      nodes: [
+        ['Angel Gear', 1.4, 0], ['Angel Shooter', 1.4, 1, 'AT 182 · MG 99'], ['Divine Beast Title', 1.4, 2],
+        ['Double Impact', 0.3, 3], ['Matador', 1.4, 3], ['Dragon Y', 2.5, 3],
+        ['Hardshooter', 0.85, 4], ['Flamingo', 2.5, 4],
+        ['Bandit Slingshot', 0, 5], ['Steel Slingshot', 1.25, 5], ['Bone Slingshot', 2.5, 5],
+      ],
+      edges: [[1, 0], [2, 1], [3, 2], [4, 2], [5, 2], [6, 3], [6, 4], [7, 5], [8, 6], [9, 6], [10, 7]],
+    },
+    { name: 'Super Steve', stats: ['AT 130', 'MG 80'], ...chain(['Super Steve', 'Steve']) },
+  ] },
+  { who: 'Goro', id: 'toc-goro', icon: 'hammer', list: [
+    { name: 'Inferno', stats: ['AT 350', 'MG 300'], ...chain(['Inferno', 'Satan’s Ax', 'Battle Ax', 'Turtle Shell', 'Frozen Tuna']) },
+    { name: 'Tall Hammer', stats: ['AT 260', 'MG 200'],
+      nodes: [['Tall Hammer', 1.3, 0], ['Gaia Hammer', 0.4, 1], ['Last Judgement', 2.2, 1], ['Magical Hammer', 1.4, 2], ['Big Bucks', 0.2, 3], ['Plate Hammer', 1.4, 3], ['Turtle Shell', 2.6, 3], ['Steel Hammer', 1.4, 4], ['Frozen Tuna', 2.6, 4]],
+      edges: [[1, 0], [2, 0], [3, 1], [3, 2], [4, 1], [4, 3], [5, 3], [6, 3], [7, 5], [8, 6]],
+    },
+  ] },
+  { who: 'Ruby', id: 'toc-ruby', icon: 'gem', list: [
+    { name: 'Secret Armlet', stats: ['AT 155', 'MG 300'],
+      nodes: [['Secret Armlet', 1, 0], ['Athena’s Armlet', 1, 1], ['Goddess Ring', 1, 2], ['Crystal Ring', 1, 3], ['Platinum Ring', 0, 4], ['Thorn Armlet', 1, 4], ['Bandit’s Ring', 2, 4]],
+      edges: [[1, 0], [2, 1], [3, 2], [4, 3], [5, 3], [6, 3]],
+    },
+    { name: 'Mobius Ring', stats: ['AT 99', 'MG 250'], wide: true,
+      nodes: [['Mobius Ring', 2, 0], ['Satan’s Ring', 0.9, 1], ['Destruction Ring', 3, 1], ['Crystal Ring', 0.9, 2], ['Fairy’s Ring', 3, 2], ['Bandit’s Ring', 0, 3], ['Thorn Armlet', 1.15, 3], ['Platinum Ring', 2.3, 3], ['Pocklekul', 3.6, 3], ['Bandit’s Ring', 3.6, 4]],
+      edges: [[1, 0], [2, 0], [3, 1], [4, 2], [5, 3], [6, 3], [7, 3], [6, 4], [7, 4], [8, 4], [9, 8]],
+    },
+  ] },
+  { who: 'Ungaga', id: 'toc-ungaga', icon: 'sun', list: [
+    { name: 'Babel’s Spear', stats: ['AT 321', 'MG 80'], wide: true,
+      nodes: [['Babel’s Spear', 2, 0], ['Terra Sword', 2, 1], ['Cactus', 1.1, 2], ['Mirage', 2.9, 2], ['Desanga', 0, 3], ['Partisan', 1.2, 3], ['Scorpion', 2.5, 3], ['Javelin', 0.4, 4], ['5 Foot Nail', 1.8, 4], ['Halberd', 3.2, 4]],
+      edges: [[1, 0], [2, 1], [3, 1], [4, 2], [5, 2], [6, 2], [6, 3], [7, 4], [7, 5], [8, 5], [8, 6], [9, 6]],
+    },
+    { name: 'Hercules’ Wrath', stats: ['AT 256', 'MG 50'],
+      nodes: [['Hercules’ Wrath', 0.6, 0], ['Mirage', 0.6, 1], ['Scorpion', 0.6, 2], ['Halberd', 0, 3], ['5 Foot Nail', 1.2, 3]],
+      edges: [[1, 0], [2, 1], [3, 2], [4, 2]],
+    },
+  ] },
+  { who: 'Osmond', id: 'toc-osmond', icon: 'moon', list: [
+    { name: 'Supernova', stats: ['AT 256', 'MG 128'],
+      nodes: [['Supernova', 0.7, 0], ['Hexa Blaster', 0.7, 1], ['Snail', 0, 2], ['Skunk', 1.4, 2], ['Blessing Gun', 1.4, 3], ['Jackal', 1.4, 4]],
+      edges: [[1, 0], [2, 1], [3, 1], [4, 2], [4, 3], [5, 4]],
+    },
+    { name: 'Star Breaker', stats: ['AT 120', 'MG 45'], ...chain(['Star Breaker', 'G Crusher', 'Swallow', 'Jackal']) },
+  ] },
+];
+---
+
+<div class="ig">
+  {charts.map(({ who, id, icon, list }) => (
+    <Section title={who} id={id} icon={icon}>
+      <div class="ig-trees">
+        {list.map((c) => (
+          <figure class:list={['ig-panel', 'ig-tree-card', { 'ig-tree-card--wide': c.wide }]}>
+            <figcaption>
+              <h3>{c.name}</h3>
+              <ul class="ig-chips">{c.stats.map((s) => <li class="ig-chip">{s}</li>)}</ul>
+            </figcaption>
+            <Tree nodes={c.nodes} edges={c.edges} label={`Upgrade tree for ${c.name}: ${c.edges.map(([a, b]) => `${c.nodes[a][0]} into ${c.nodes[b][0]}`).join(', ')}`} />
+          </figure>
+        ))}
+      </div>
+    </Section>
+  ))}
+</div>

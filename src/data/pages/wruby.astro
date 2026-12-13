@@ -1,0 +1,36 @@
+---
+import WeaponStats from '../../components/ig/WeaponStats.astro';
+import type { Weapon, Tier } from '../../components/ig/weapons';
+
+/* Ruby: an asterisk in the original is `approx`. */
+const ultimate: Weapon[] = [
+  { name: 'Secret Armlet', max: { AT: 155, MG: 300 }, pending: true },
+  { name: 'Mobius Ring', max: { AT: 99, MG: 250 }, pending: true },
+];
+
+const tiers: Tier[] = [
+  { tier: 'four', weapons: [
+    { name: 'Athena\'s Armlet', pending: true },
+    { name: 'Destruction Ring', pending: true },
+  ] },
+  { tier: 'three', weapons: [
+    { name: 'Goddess Ring', stats: { WHP: 62, Fi: 10, Dr: 0, Be: 0, AT: 38, Ic: 10, Un: 30, Sk: 0, EN: 40, Th: 26, Ma: 0, Me: 0, SP: 58, Wi: 10, Ro: 0, Mi: 0, MG: 60, Ho: 55, Pl: 0, Mg: 30 } },
+    { name: 'Satan\'s Ring', stats: { WHP: 70, Fi: 55, Dr: 30, Be: 0, AT: 40, Ic: 25, Un: 0, Sk: 0, EN: 40, Th: 18, Ma: 0, Me: 0, SP: 44, Wi: 18, Ro: 0, Mi: 30, MG: 60, Ho: 0, Pl: 0, Mg: 0 } },
+    { name: 'Fairy\'s Ring', stats: { WHP: 64, Fi: 0, Dr: 0, Be: 0, AT: 35, Ic: 0, Un: 0, Sk: 0, EN: 40, Th: 0, Ma: 0, Me: 0, SP: 69, Wi: 15, Ro: 0, Mi: 0, MG: 65, Ho: 20, Pl: 0, Mg: 0 } },
+  ] },
+  { tier: 'two', weapons: [
+    { name: 'Crystal Ring', stats: { WHP: 53, Fi: 0, Dr: 0, Be: 0, AT: 38, Ic: 0, Un: 0, Sk: 0, EN: 40, Th: 0, Ma: 0, Me: 0, SP: 64, Wi: 0, Ro: 0, Mi: 0, MG: 55, Ho: 20, Pl: 0, Mg: 0 } },
+    { name: 'Pocklekul', stats: { WHP: 50, Fi: 0, Dr: 0, Be: 0, AT: 35, Ic: 0, Un: 0, Sk: 0, EN: 40, Th: 0, Ma: 0, Me: 0, SP: 69, Wi: 10, Ro: 0, Mi: 0, MG: 55, Ho: 10, Pl: 0, Mg: 0 } },
+  ] },
+  { tier: 'one', weapons: [
+    { name: 'Bandit\'s Ring', stats: { WHP: 45, Fi: 0, Dr: 0, Be: 0, AT: 12, Ic: 0, Un: 0, Sk: 0, EN: 44, Th: 0, Ma: 0, Me: 0, SP: 67, Wi: 18, Ro: 0, Mi: 0, MG: 25, Ho: 0, Pl: 0, Mg: 0 }, ability: 'Steal' },
+    { name: 'Thorn Armlet', stats: { WHP: 67, Fi: 15, Dr: 0, Be: 0, AT: 50, Ic: 10, Un: 0, Sk: 0, EN: 40, Th: 10, Ma: 0, Me: 0, SP: 65, Wi: 10, Ro: 0, Mi: 0, MG: 35, Ho: 10, Pl: 0, Mg: 0 } },
+    { name: 'Platinum Ring', stats: { WHP: 55, Fi: 0, Dr: 0, Be: 0, AT: 17, Ic: 20, Un: 0, Sk: 0, EN: 40, Th: 0, Ma: 0, Me: 0, SP: 66, Wi: 0, Ro: 0, Mi: 0, MG: 40, Ho: 0, Pl: 0, Mg: 0 } },
+  ] },
+  { tier: 'base', weapons: [
+    { name: 'Gold Ring', stats: { WHP: 45, Fi: 15, Dr: 0, Be: 0, AT: 10, Ic: 0, Un: 0, Sk: 0, EN: 40, Th: 0, Ma: 0, Me: 0, SP: 65, Wi: 0, Ro: 0, Mi: 0, MG: 20, Ho: 0, Pl: 0, Mg: 0 }, fixed: true },
+  ] },
+];
+---
+
+<WeaponStats kind="ring" ultimate={ultimate} tiers={tiers} />

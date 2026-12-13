@@ -1,0 +1,57 @@
+---
+import { ChartColumn, Flame, Gem, Shield } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+
+/* Name, stone colour, what it adds. */
+const gems: [string, string, string][] = [
+  ['Amethyst', '#c39bff', '+10 Ice, +10 Anti-Dragon and Anti-Mage'],
+  ['Aquamarine', '#7fe0e8', '+10 Ice, +10 Anti-Sky and Anti-Marine'],
+  ['Diamond', '#f3f6ff', '+10 Anti-Metal, +5 vs. all other creature types'],
+  ['Emerald', '#5fe39a', '+10 Magic, +10 Anti-Dragon and Anti-Plant'],
+  ['Garnet', '#e2546b', '+5 Attack, +10 Fire, +10 Anti-Beast and Anti-Stone'],
+  ['Opal', '#f4d7ee', '+10 Endurance, +10 Anti-Metal and Anti-Mage'],
+  ['Pearl', '#e9e2d0', '+10 Endurance, +10 Thunder, +10 Anti-Undead'],
+  ['Peridot', '#b9e060', '+5 Attack, +10 Holy, +10 Anti-Beast and Anti-Plant'],
+  ['Ruby', '#ff5c6c', '+10 Speed, +10 Fire, +10 Anti-Mimic'],
+  ['Sapphire', '#5f8dff', '+10 Magic, +10 Wind, +10 Anti-Sky'],
+  ['Topaz', '#ffc34d', '+5 Attack, +10 Speed, +10 Anti-Undead and Anti-Sky'],
+  ['Turquoise', '#3fd0c0', '+10 Ice, +10 Anti-Stone and Anti-Mimic'],
+  ['Sun', '#ffd84d', '+10 Attack, +10 all Elements, +3 all Anti-Creature stats'],
+];
+---
+
+<div class="ig">
+  <Section title="About Attachments" id="toc-about-attachments" icon="contents">
+    <p>Demand for a gem and attachment upgrade list built this section. Thanks to everyone whose e-mails saved hours of keeping track; anything not yet mentioned will be added.</p>
+  </Section>
+
+  <Section title="Attributes" id="toc-attributes" icon="star">
+    <ul class="ig-chips"><li class="ig-chip"><ChartColumn aria-hidden="true" />+1 to +3 on one of the four primary stats</li></ul>
+    <p>Most often found inside the dungeons. The +1 variety can also be bought in <Term name="Queens" /> if you choose the name “Freshen Up Watery” when Suzy asks you to suggest a new name for her shop.</p>
+  </Section>
+
+  <Section title="Elements" id="toc-elements" icon="sun">
+    <ul class="ig-chips"><li class="ig-chip"><Flame aria-hidden="true" />+3 to the matching element</li></ul>
+    <p>All five elemental attachments are easy to find: <Term name="Gaffer" /> in the first town sells them if you wait to activate the event at his shop until after you have placed <Term name="Paige" />’s House.</p>
+  </Section>
+
+  <Section title="Busters" id="toc-busters" icon="shield">
+    <ul class="ig-chips"><li class="ig-chip"><Shield aria-hidden="true" />+3 to an Anti-Monster stat</li></ul>
+    <p>Relatively easy to find: some are sold in the stores of each town. Killing a monster of the matching type in the dungeon with an attack item, such as a bomb, drops a buster attachment a little over half the time.</p>
+  </Section>
+
+  <Section title="Gems" id="toc-gems" icon="gem">
+    <p>Used well, one gem does the work of up to <strong>15 other attachments</strong> at once (diamonds are so nice for the anti-monster stats).</p>
+    <Callout title="Where to get them" icon={Gem}>Only in the back levels of the dungeons, or bought with fishing points at <strong>100 per gem</strong>.</Callout>
+    <ul class="ig-gems">
+      {gems.map(([name, color, adds]) => (
+        <li class="ig-panel">
+          <Gem style={`color:${color}`} aria-hidden="true" />
+          <div><h3>{name}</h3><p>{adds}</p></div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</div>

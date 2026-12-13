@@ -1,0 +1,63 @@
+---
+import { Apple, CakeSlice, Clock, Coins, Fish, MapPin, Ruler } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="ig">
+  <Section title="Building ABS Quickly" id="toc-building-abs-quickly" icon="dungeon">
+    <p>This section was added on a reader’s suggestion for people having a hard time building up their weapons, with thanks to <strong>Steadybopin03</strong>.</p>
+    <p>Whichever dungeon you are exploring, there are easy ways to fill your weapons’ Abs meter.</p>
+    <ul class="ig-list">
+      <li><span>Use your <strong>back level keys</strong>. Monsters on the back levels are worth <strong>twice the Abs</strong> of those on the front levels, and re-spawn every time you journey between the front and back levels.</span></li>
+      <li><span>Used well, this builds two or three weapons to around <strong>+5 in the first dungeon</strong> at the very start of the game, a good boost to your main weapon’s attack.</span></li>
+      <li><span>The best place for it is <Term name="Queens" />: the monsters give good base Abs, and the back levels run from around 64 to over 180 Abs points for clearing them out once.</span></li>
+      <li><span>That is a good return on the money for a <Term name="Flapping Fish" /> and a block of ice from town, especially as you can keep going back and forth, clearing both parts of the level, until your weapons are built up or you run out of supplies.</span></li>
+    </ul>
+  </Section>
+
+  <Section title="Building Up Weak Weapons" id="toc-building-up-weak-weapons" icon="swords">
+    <p>In a later area like <Term name="Queens" />, kill an enemy with a powerful weapon, then <strong>equip the weaker weapon before the monster disappears</strong> from the screen: the Abs points go to the weaker one.</p>
+    <p>A well known tip by now, but useful if you have the patience for the constant weapon switching.</p>
+  </Section>
+
+  <Section title="Gems, Gems & More Gems" id="toc-gems-gems-more-gems" icon="gem">
+    <p>Early on, the normal attribute, element and buster attachments will build up a weapon the first time. After that you almost have to get gems, or spend countless hours earning the Abs to reach +15 and put in another nine points of fire, anti-beast or whatever. It gets very hard late in the game, when several stats must be over 60 and some as high as 90.</p>
+    <ul class="ig-list">
+      <li><span>Gems only appear in back levels, so they can be hard to find in dungeons.</span></li>
+      <li><span>By the time you reach <Term name="Dark Heaven Castle" /> and can buy them from the <Term name="Fairy King" /> you shouldn’t need them, and at 3,000 each they are a bit expensive.</span></li>
+      <li><span><strong>Fishing for points</strong> to buy gems is the simplest way, if you have the patience, to build very powerful weapons as early as <Term name="Matataki Village" />.</span></li>
+    </ul>
+
+    <h3 class="ig-label"><MapPin aria-hidden="true" />Matataki</h3>
+    <p>Save any <strong>Poisonous Apples</strong> you find early on until you get to Matataki, then fish for <Term name="Mardan Garayan" /> at night from the dock by the waterfall.</p>
+    <div class="ig-stats">
+      <StatTile icon={Fish} label="Chance">About 5%</StatTile>
+      <StatTile icon={Coins} label="Per fish">150–300 points</StatTile>
+      <StatTile icon={Clock} label="In about 45 minutes">Over 1,500 points</StatTile>
+    </div>
+    <p>The authors never went more than twenty casts in a row without finding one, and after a long wait another usually showed up within a couple of casts. Luck varies. The other spot is the <strong>peanut pond</strong>, home to Tartans averaging about fifty fishing points each.</p>
+    <Callout title="The Umadakara (thanks to Quamp)" icon={Ruler}>Found in the peanut pond (as far as Quamp can tell, <strong>not</strong> by the waterfall). It responds only to the <strong>carrot</strong>, and seems to be the only fish that does. Quamp and a friend each caught one mid-afternoon: Quamp’s measured 113 cm and was worth 142 fishing points; in Quamp’s words, “The day I caught mine on was 110.”</Callout>
+
+    <h3 class="ig-label"><MapPin aria-hidden="true" />Muska Lacka oasis</h3>
+    <p>Fish here if you are upgrading later in the game: <Term name="Mardan Garayan" /> appears much more often, sometimes around 30% of the time. Best at <strong>dusk</strong>, but also at night. <Term name="Baron Garayan" /> turns up too, less often, netting around 300 to 900 points depending on size.</p>
+    <ol class="ig-steps">
+      <li class="ig-panel"><h3><Fish aria-hidden="true" />Probe</h3><p>Throw in something other than a Potato Cake or Poisonous Apple and see if some fish don’t go for it.</p></li>
+      <li class="ig-panel"><h3><Apple aria-hidden="true" />Try the apple</h3><p>Throw a Poisonous Apple to that fish. If it goes for it, you’ve found a <Term name="Mardan Garayan" />.</p></li>
+      <li class="ig-panel"><h3><CakeSlice aria-hidden="true" />Try the cake</h3><p>If not, take the chance, toss in a Potato Cake and cross your fingers: you may have found a <Term name="Baron Garayan" />.</p></li>
+    </ol>
+    <p>The normal bait can be just about anything. Throbbing Cherries are good, though others work too: everything seemed to go for them except the Barons and Mardans, and that also held for Pricklies and Mimis.</p>
+    <Callout title="Judging a Baron by size">The <Term name="Baron Garayan" /> is not only a huge fish: it appears from mid-size up. The authors mostly caught them at about 85–120 cm and never saw a huge one at the oasis, though they saw one at the Matataki waterfall (they were out of Potato Cakes and couldn’t catch it).</Callout>
+  </Section>
+
+  <Section title="Use the Statistics" id="toc-use-the-statistics" icon="map">
+    <p>The <a class="ig-link" href={`${baseUrl}/guide/wtoan`}>weapon statistics</a> help you plan the attachments you need. Some blanks remain and are steadily being filled. Compare your weapon with the one you are after and find which gems or attachments get you there in the <strong>fewest upgrades</strong>.</p>
+    <Callout kind="tip" title="Example">Your weapon has Fire 0, Ice 0, Stone 0 and Mimic 10, and builds into one listed with Fire 20, Ice 10, Stone 10 and Mimic 20. Best choice: <strong>2 Garnets and a Turquoise</strong>. That gives the required levels in all the attributes, boosts attack by 10 and adds some Beast and Stone as well.</Callout>
+    <p>The same method works for weapons not on the lists, even if you don’t know which stats you will ultimately need.</p>
+    <Callout title="Speed and endurance don’t block evolution">They will not hold you back from building a weapon into an advanced form. The authors found this out by accident while neglecting both in favor of other attributes.</Callout>
+  </Section>
+</div>

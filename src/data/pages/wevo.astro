@@ -1,0 +1,133 @@
+---
+import { ArrowDown, Gem, Route } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Callout from '../../components/ig/Callout.astro';
+import Term from '../../components/ig/Term.astro';
+import type { HeadingIconName } from '../../components/ig/headingIcons';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/* For each character: the default weapon, then every base weapon with its paths. A trailing * marks a
+   weapon that evolves further: it links to the group that starts with it. */
+type Group = [string, string[][]];
+const cast: { who: string; id: string; icon: HeadingIconName; start: string; groups: Group[] }[] = [
+  { who: 'Toan', id: 'toc-toan', icon: 'sword', start: 'Dagger', groups: [
+    ['Kitchen Knife', [['Chopper', 'Choora', 'Heaven’s Cloud*'], ['Chopper', 'Choora', 'Maneater*'], ['Chopper', 'Dusack', '7 Branch Sword*'], ['Chopper', 'Dusack', 'Brave Ark*'], ['Sax', 'Dusack', '7 Branch Sword*'], ['Sax', 'Dusack', 'Brave Ark*']]],
+    ['Baselard', [['Sax', 'Dusack', '7 Branch Sword*'], ['Sax', 'Dusack', 'Brave Ark*']]],
+    ['Gladius', [['Small Sword', 'Tsukikage', 'Heaven’s Cloud*'], ['Chopper', 'Choora', 'Heaven’s Cloud*'], ['Chopper', 'Choora', 'Maneater*'], ['Chopper', 'Dusack', '7 Branch Sword*'], ['Chopper', 'Dusack', 'Brave Ark*']]],
+    ['CrysKnife', [['Small Sword', 'Tsukikage', 'Heaven’s Cloud*'], ['Sandbreaker', 'Antique Sword', 'Brave Ark*']]],
+    ['Bone Rapier', [['Evilcise', 'Drainseeker*']]],
+    ['Shamshir', [['Dusack', '7 Branch Sword*'], ['Dusack', 'Brave Ark*']]],
+    ['Serpent Sword', [['Evilcise', 'Drainseeker*'], ['Tsukikage', 'Heaven’s Cloud*']]],
+    ['Buster Sword', [['Claymore', 'Cross Hinder', 'Big Bang*']]],
+    ['Macho Sword', [['Aga’s Sword', 'Atlamillia Sword', 'Chronicle Sword'], ['Cross Hinder', 'Big Bang', 'Sword of Zeus']]],
+    ['Wise Owl Sword', [['Lamb’s Sword', 'Atlamillia Sword', 'Chronicle Sword']]],
+    ['Maneater', [['Atlamillia Sword', 'Chronicle Sword']]],
+    ['7 Branch Sword', [['Atlamillia Sword', 'Chronicle Sword']]],
+    ['Heaven’s Cloud', [['Dark Cloud', '7th Heaven']]],
+    ['Brave Ark', [['Dark Cloud', '7th Heaven']]],
+    ['Drainseeker', [['Dark Cloud', '7th Heaven']]],
+    ['Sun Sword', [['Big Bang', 'Sword of Zeus']]],
+    ['Big Bang', [['Sword of Zeus']]],
+    ['Mardan Eins', [['Mardan Twei', 'Arise Mardan']]],
+  ] },
+  { who: 'Xiao', id: 'toc-xiao', icon: 'cat', start: 'Wooden Slingshot', groups: [
+    ['Steel Slingshot', [['Hardshooter', 'Double Impact', 'Divine Beast Title*'], ['Hardshooter', 'Matador', 'Divine Beast Title*']]],
+    ['Bone Slingshot', [['Flamingo', 'Dragon Y', 'Divine Beast Title*']]],
+    ['Bandit Slingshot', [['Hardshooter', 'Double Impact', 'Divine Beast Title*'], ['Hardshooter', 'Matador', 'Divine Beast Title*'], ['Double Impact', 'Divine Beast Title*']]],
+    ['Steve', [['Super Steve']]],
+    ['Divine Beast Title', [['Angel Shooter', 'Angel Gear']]],
+  ] },
+  { who: 'Goro', id: 'toc-goro', icon: 'hammer', start: 'Mallet', groups: [
+    ['Steel Hammer', [['Plate Hammer', 'Magical Hammer', 'Gaia Hammer*'], ['Plate Hammer', 'Magical Hammer', 'Last Judgement*']]],
+    ['Bone Slingshot', [['Gaia Hammer*']]],
+    ['Big Bucks', [['Magical Hammer', 'Gaia Hammer*'], ['Magical Hammer', 'Last Judgement*'], ['Gaia Hammer*']]],
+    ['Frozen Tuna', [['Turtle Shell', 'Magical Hammer', 'Gaia Hammer*'], ['Turtle Shell', 'Battle Ax*']]],
+    ['Battle Ax', [['Satan’s Ax', 'Inferno']]],
+    ['Gaia Hammer', [['Tall Hammer']]],
+    ['Last Judgement', [['Tall Hammer']]],
+  ] },
+  { who: 'Ruby', id: 'toc-ruby', icon: 'gem', start: 'Gold Ring', groups: [
+    ['Platinum Ring', [['Crystal Ring', 'Goddess Ring', 'Athena’s Armlet*'], ['Crystal Ring', 'Satan’s Ring', 'Mobius Ring'], ['Fairy’s Ring', 'Destruction Ring*']]],
+    ['Thorn Armlet', [['Crystal Ring', 'Goddess Ring', 'Athena’s Armlet*'], ['Crystal Ring', 'Satan’s Ring', 'Mobius Ring'], ['Fairy’s Ring', 'Destruction Ring*']]],
+    ['Pocklekul', [['Fairy’s Ring', 'Destruction Ring*']]],
+    ['Bandit’s Ring', [['Crystal Ring', 'Goddess Ring', 'Athena’s Armlet*'], ['Crystal Ring', 'Satan’s Ring', 'Mobius Ring'], ['Pocklekul', 'Fairy’s Ring', 'Destruction Ring*']]],
+    ['Athena’s Armlet', [['Secret Armlet']]],
+    ['Destruction Ring', [['Mobius Ring']]],
+  ] },
+  { who: 'Ungaga', id: 'toc-ungaga', icon: 'sun', start: 'Fighting Stick', groups: [
+    ['Javelin', [['Desanga', 'Cactus', 'Terra Sword*'], ['Partisan', 'Cactus', 'Terra Sword*']]],
+    ['Halberd', [['Scorpion', 'Mirage', 'Terra Sword*'], ['Scorpion', 'Mirage', 'Hercules’ Wrath'], ['Scorpion', 'Cactus', 'Terra Sword*']]],
+    ['5 Foot Nail', [['Scorpion', 'Mirage', 'Terra Sword*'], ['Scorpion', 'Mirage', 'Hercules’ Wrath'], ['Scorpion', 'Cactus', 'Terra Sword*'], ['Partisan', 'Cactus', 'Terra Sword*']]],
+    ['Terra Sword', [['Babel’s Spear']]],
+  ] },
+  { who: 'Osmond', id: 'toc-osmond', icon: 'moon', start: 'Machine Gun', groups: [
+    ['Jackal', [['Blessing Gun', 'Skunk', 'Hexa Blaster*'], ['Swallow', 'G Crusher', 'Star Breaker']]],
+    ['Snail', [['Blessing Gun', 'Skunk', 'Hexa Blaster*'], ['Hexa Blaster', 'Supernova']]],
+    ['Hexa Blaster', [['Supernova']]],
+  ] },
+];
+const slug = (who: string, name: string) => `evo-${who}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const chronicle: [string, [string, number][]][] = [
+  ['Macho Sword', [['Diamond', 6], ['Peridot', 3], ['Ruby', 2], ['Sapphire', 1], ['Pearl', 3]]],
+  ['Aga’s Sword', [['Garnet', 1], ['Ruby', 1], ['Aquamarine', 1], ['Amethyst', 3], ['Sapphire', 3], ['Pearl', 6]]],
+  ['Atlamillia Sword', [['Garnet', 3], ['Aquamarine', 2], ['Sapphire', 3], ['Peridot', 6]]],
+];
+---
+
+<div class="ig">
+  <Section title="How Weapons Evolve" id="toc-how-weapons-evolve" icon="contents">
+    <p>Each weapon undergoes <strong>five or fewer evolutions</strong>, growing more powerful at every stage. What you attach to it (gems and attachments) can send it into a different, nicer form.</p>
+    <p>You may find already evolved weapons in chests, and you can evolve those further into their final form.</p>
+    <Callout kind="tip" title="Collect every gem">When developing weapon power, find <strong>all</strong> of the gems and other attachments, whatever it takes.</Callout>
+    <p>Paths are listed roughly from the slowest upgrade to the fastest. A weapon with an arrow <span class="ig-evo-mark"><ArrowDown aria-hidden="true" /></span> evolves further: follow it to its own box.</p>
+    <p><a class="ig-chip" href={`${baseUrl}/guide/wflow`}><Route aria-hidden="true" />See the upgrade trees</a></p>
+  </Section>
+
+  {cast.map(({ who, id, icon, start, groups }) => (
+    <Section title={who} id={id} icon={icon}>
+      <p>Default weapon: <strong>{start}</strong></p>
+      <div class="ig-evo">
+        {groups.map(([base, paths]) => (
+          <div class="ig-panel ig-evo-group" id={slug(who, base)}>
+            <h3>{base}</h3>
+            <ul>
+              {paths.map((path) => (
+                <li>
+                  <ol class="ig-flow">
+                    {path.map((step) => {
+                      const name = step.replace('*', '');
+                      return (
+                        <li>
+                          {step.endsWith('*')
+                            ? <a class="ig-chip ig-evo-more" href={`#${slug(who, name)}`}>{name}<ArrowDown aria-hidden="true" /></a>
+                            : <span class="ig-chip">{name}</span>}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {who === 'Toan' && (
+        <div class="ig-panel ig-card">
+          <h3 class="ig-label"><Gem aria-hidden="true" />Hint: evolving the Chronicle Sword</h3>
+          <p>The quickest path from the <Term name="Macho Sword" /> to the <Term name="Chronicle Sword" /> without any SynthSphere attachments. Gems to attach to each weapon:</p>
+          <ol class="ig-steps">
+            {chronicle.map(([weapon, gems]) => (
+              <li class="ig-panel">
+                <h3>{weapon}</h3>
+                <ul class="ig-chips">{gems.map(([g, n]) => <li class="ig-chip">{g} ×{n}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+          <p>With these gems the <Term name="Macho Sword" /> is ready to evolve after four upgrades, but take it one level higher to infuse more gems, saving steps later on the <Term name="Atlamillia Sword" />. The <Term name="Aga's Sword">Aga’s Sword</Term> is also ready within four upgrades, but take it another level too: that lets you build up the <Term name="Atlamillia Sword" /> after the fifth upgrade, giving you the <Term name="Chronicle Sword" /> in <strong>fifteen total upgrades</strong>.</p>
+        </div>
+      )}
+    </Section>
+  ))}
+</div>

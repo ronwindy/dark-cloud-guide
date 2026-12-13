@@ -1,0 +1,42 @@
+---
+/* One weapon: name, tags and its stats. */
+import { Ban, Calculator, Hourglass, Sparkles } from '@lucide/astro';
+import WeaponBlock from './WeaponBlock.astro';
+import type { Weapon } from './weapons';
+
+interface Props {
+  w: Weapon;
+  /** The character's weapon icon. */
+  icon: any;
+}
+const { w, icon: Icon } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<article class="ig-panel ig-weapon">
+  <div class="ig-weapon-head">
+    <Icon class="ig-weapon-mark" aria-hidden="true" />
+    <h3>{w.name}</h3>
+    <span class="ig-weapon-tags">
+      {w.ability && <a class="ig-chip ig-weapon-ability" href={`${baseUrl}/guide/wabil`}><Sparkles aria-hidden="true" />{w.ability}</a>}
+      {w.approx && <span class="ig-chip"><Calculator aria-hidden="true" />Approximated</span>}
+      {w.fixed && <span class="ig-chip"><Ban aria-hidden="true" />Cannot build up</span>}
+      {w.pending && <span class="ig-chip"><Hourglass aria-hidden="true" />Stats pending</span>}
+    </span>
+  </div>
+  {w.max && (
+    <div class="ig-weapon-set">
+      <p class="ig-label">Maximum stats</p>
+      <WeaponBlock stats={w.max} />
+    </div>
+  )}
+  {(w.note || (w.max && w.stats)) ? (
+    <div class="ig-weapon-set">
+      <p class="ig-label">{w.stats ? 'Required stats' : 'How to get it'}</p>
+      {w.note && <p>{w.note}</p>}
+      {w.stats && <WeaponBlock stats={w.stats} />}
+    </div>
+  ) : (
+    w.stats && <WeaponBlock stats={w.stats} />
+  )}
+</article>
