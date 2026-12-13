@@ -1,0 +1,278 @@
+---
+import {
+  Anchor, Banknote, Bug, Cat, Circle, CloudFog, Droplet, Fish, Gem, Hammer, Key, Languages, Layers, Package, Repeat,
+  Sword, User, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+---
+
+<div class="ig">
+  <Section title="Treasure & Items" id="toc-treasure-items" icon="chest">
+    <p>A hodgepodge of contributions from readers, ranging from helpful to zany. Enjoy.</p>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Key aria-hidden="true" />Missing a key item?</h3>
+        <p>You should usually find them in dungeons or dropped by bosses; swell villagers can give them to you too. Re-enter dungeons to find different items: treasure is randomized.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Package aria-hidden="true" />Chests from rebuilt houses</h3>
+        <p>A rebuilt house in each village provides chests with useful, if not valuable, items that help a lot in the current dungeons. Once emptied, they reappear every time you return from the dungeon, each time with a nice item such as a <Term name="Gourd" />.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Package aria-hidden="true" />Guess the trap</h3>
+        <p>No chest key for a large treasure chest? Guess its trap: <strong>Poison, Explosion or Curse</strong> (most of the time it is poison or curse). Guess right and you avoid the trap and get nice prizes.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Repeat aria-hidden="true" />Same trap all trip · thanks to kmathis2</h3>
+        <p>In <Term name="Divine Beast Cave" />, once you guess the trap on a large weapon chest, every other large chest on that trip has the same one. One trip netted ten weapons, all curse traps. It may work in later areas too.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Repeat aria-hidden="true" />The mayor trick · thanks to Steven Bernard</h3>
+        <p>Just beginning? The mayor refills your bag, and not only between dungeon romps. Visit him, take the items, step away, use what you can (water, <Term name="Repair Powder" /> and so on), step over to refill, and repeat until nothing needs repair and your thirst is quenched.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Cat aria-hidden="true" />Potato Cakes · thanks to Calvin Mills</h3>
+        <p>Go to the back part of the first floor of the <Term name="Moon Sea" /> with <Term name="Xiao" /> holding the <Term name="Bandit SlingShot" />. Only <Term name="Moon Digger">Moon Diggers</Term> are there, with Potato Cakes to steal, and she can hit them even underground. Three trips stole at least 12.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="The Trade Chain" id="toc-the-trade-chain" icon="gift">
+    <p>Reader Jon9John was not sure of most of the names. It ends in the <Term name="Sun Gem" />, a badass jewel that goes on a weapon and increases most if not all stats by a lot.</p>
+    <ol class="ig-steps ig-steps--stack">
+      <li class="ig-panel"><h3>Lollipop</h3><p>Finish <Term name="Couscous">CousCous’s</Term> house in <Term name="Matataki Village" /> and tell it you’d like some of its candy.</p></li>
+      <li class="ig-panel"><h3><Term name="Ointment Leaf" /></h3><p>Give the lollipop to the guy in Matataki who lives with the little girl in white fur.</p></li>
+      <li class="ig-panel"><h3><Term name="Foundation" /></h3><p>Give the leaf to the owner of the storage place in <Term name="Queens" />.</p></li>
+      <li class="ig-panel"><h3><Term name="Clay Doll" /></h3><p>Give the Foundation to the guy in <Term name="Muska Lacka" /> who thinks he’s handsome.</p></li>
+      <li class="ig-panel"><h3><Term name="Sun Gem" /></h3><p>Give the doll to one of the <Term name="Moon People" /> outside in <Term name="Yellow Drops" />.</p></li>
+    </ol>
+  </Section>
+
+  <Section title="Dungeon Tricks" id="toc-dungeon-tricks" icon="dungeon">
+    <div class="ig-grid ig-grid--wide">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Repeat aria-hidden="true" />Tram Oil twice · thanks to Steven Bernard</h3>
+        <p>With <Term name="Tram Oil" /> and an easy back room, don’t waste the Abs: clear it, come out, take the tram straight back in and clear it again. No additional chests, but this made 2 synthstones on level 3 of Divine Beast Cave alone.</p>
+        <p>Synthstones are interchangeable: sword synthstones go on slingshots, hammers, rings and so on, and vice versa. Synth what’s easiest and add it to a weapon you don’t use often but need beefed up. And get used to fishing: GEMS are your friends, and even us boys like Dark Cloud Diamonds!</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Banknote aria-hidden="true" />Money back, doubled · thanks to Chris Kramchuck</h3>
+        <p>You need <Term name="Goro" />, his <Term name="Big Bucks Hammer" /> and about 5–7K <Term name="Gilda" />. In <Term name="Wise Owl Forest" />, the little trolls named after the days of the week sometimes take a lot of money when they hit you.</p>
+        <ol class="ig-list">
+          <li><span>Let one hit you, near a waterfall or with lots of healers.</span></li>
+          <li><span>If it says it stole your money, kill it with the hammer.</span></li>
+          <li><span>You should get double the stolen money back, because the hammer has Big Bucks. Chris has got up to 50 Gil just from this trick.</span></li>
+        </ol>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Circle aria-hidden="true" />Magic circles · thanks to Sports4128</h3>
+        <p>The little blue and red circles give random things like “abs of equipped weapon is full” or “status of equipped weapon changed”. Before running into one, equip your default weapon, such as <Term name="Toan">Toan’s</Term> <Term name="Dagger" />: about <strong>99%</strong> of the time you get “pumped with energy” (nothing else so far), at any circle in the game.</p>
+        <p>Entering with a “big bucks” weapon (preferably the Big Bucks Hammer) seems to give a much better chance of “funds increased a little”, aka double money.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Zap aria-hidden="true" />Curing poison · thanks to faceless creation</h3>
+        <p>This clears up a claim by another contributor at the end of the walkthrough, that the game does not recognize more than one status (poison, stamina, curse).</p>
+        <ul class="ig-list">
+          <li><span>Poisoned and you drink a stamina drink: you keep suffering from the poison.</span></li>
+          <li><span>Poisoned and you walk over a magic circle and get “Pumped with Energy”: when the stamina effect wears off, so does the poison.</span></li>
+          <li><span>Done once with no antidote: run for the rejuvenating waterfall, get pumped on a circle and wait it out in the pool.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Droplet aria-hidden="true" />Quench or Thirst? · thanks to Master Oberon</h3>
+        <p>Oberon finds Thirst better: 12 floors without springs and without a single water on the main character, just from the 1 point gained after killing enemies.</p>
+        <p>Their <Term name="Chronicle Sword" /> has max stats with Big Bucks, Steal, Critical, Stop, Thirst and Durable, and is only level 9.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Playing the Allies" id="toc-playing-the-allies" icon="allies">
+    <p>Character by character, thanks to <strong>Keith Polivka-Rohrer</strong>.</p>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Toan</h3>
+        <p>The best defense is a good offense. Run up (don’t necessarily lock on, it slows you a bit), get out of the way if they shoot, and smack them before they finish rearing back to swing. <Term name="Toan" /> has the shortest delay from button press to swing.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Xiao</h3>
+        <p>Shoot the flyers with her, and use her or Ruby against moles. Shooters’ weapons degrade with each shot, but not more against tough-hided monsters.</p>
+        <p>Against enemy shooters: lock on, wait for their shot, <em>then</em> sidestep and return fire. Only against cannon and moon crescents shoot first, dodge second, shoot third.</p>
+        <p>Status Break her spare <Term name="Bandit SlingShot">Bandit Slingshots</Term> and spread them widely, especially to Ruby (unless she already has a status broken Bandit Ring): you often get nice things like fruits (bait!).</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Goro</h3>
+        <p>The block button is your friend, but some things can’t be blocked, so anticipate most opponents’ moves. If you aren’t good with him, Status Break someone else’s spare weapons and Upgrade them into his.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Ruby</h3>
+        <p>To shoot and dodge, don’t tap the button hard: even a brief hard tap gives the slow underhand toss instead of the fast backhand shot.</p>
+        <p>Watch the element a monster is vulnerable to: it radically increases her damage and saves repair powder (at the cost of more time in the Weapon menu).</p>
+        <p>Status Break her Bandit Rings if you haven’t broken enough Bandit Slingshots. Theft chance seems to be per hit, not per monster, so giving them to the shooters helps cash and bait most.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Ungaga</h3>
+        <p>This guy has reach! You may need to lock on for the first swing, which is straight down but also hits directly behind you. The second and third are wide slashes that may hit several monsters even more easily than with Toan.</p>
+        <p>Keep an <Term name="Auto-Repair Powder" /> in an active slot if you do this.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Osmond</h3>
+        <p>Buy him a better gun and take him back to the bottom of the <Term name="Shipwreck" /> to level it up. You don’t need him to win the boss fight, unlike all the other allies, but there are Osmond-only levels.</p>
+        <p>He is good for turning thrown items into Additions, since his single shots do so little damage.</p>
+      </div>
+    </div>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><User aria-hidden="true" />In praise of Osmond · thanks to Master Oberon</h3>
+      <p>He is great to switch to when a lucky hit kills your main character. He can fly over chasms, including the ones you use Xiao to jump over, and can run away and shoot at the same time to get some distance.</p>
+      <p>Once, after dying in the <Term name="Moon Sea" /> to 2 golem types and the weird bug cannon thingy, a simple <Term name="Jackal" /> with no attachments or level ups killed them all for only 3 repair powders, and they dropped 120 <Term name="Gilda" />.</p>
+      <p>Moving while attacking, crossing chasms and jump points, and multi-hits make Xiao obsolete for Oberon, who now uses the others only for opening doors.</p>
+    </div>
+    <Callout title="Charge attacks (thanks to Jon9John)">Not sure whether <Term name="Xiao" /> and <Term name="Osmond" /> have powerup attacks. Osmond certainly doesn’t. His machine guns are worthless, but his lasers are great!</Callout>
+  </Section>
+
+  <Section title="Fishing Tips" id="toc-fishing-tips" icon="fish">
+    <h3 class="ig-label"><Anchor aria-hidden="true" />Hooking a fish</h3>
+    <Callout kind="tip" title="Wait for the bobber to dive">When the fish only nibbles (the floater shakes), never reel in. Press X once when the red and white bobber goes <strong>completely underwater</strong>: the fish is hooked and reeled in automatically, no mashing needed.</Callout>
+    <ul class="ig-list">
+      <li><span><strong>Kathy Melnikoff:</strong> reel in early and 9 times out of 10 you lose your bait. A failed pull has about a 50% chance (depending on the bait) of losing it, and you go buy more.</span></li>
+      <li><span><strong>Simon Chicoine:</strong> the only time the floater is completely underwater is the real bite, so it is easy to tell. Since finding this, Simon gets a fish every time and hasn’t lost a bait.</span></li>
+      <li><span><strong>Chris Stein:</strong> at night, with a poison apple, Chris caught the rare <Term name="Mardan Garayan" /> (mentioned by <Term name="Dike" />) at the <Term name="Matataki Village" /> waterfall. You can also upgrade weapons to the ones sold for FP, and those make great synthspheres.</span></li>
+    </ul>
+
+    <h3 class="ig-label"><Fish aria-hidden="true" />Quamp’s notes</h3>
+    <ol class="ig-steps ig-steps--stack">
+      <li class="ig-panel">
+        <h3>Use the Mardan swords</h3>
+        <p>Equipping <Term name="Mardan Eins" /> (2,500 fishing points, a lot) raises the chance of a <Term name="Mardan Garayan" />; <Term name="Mardan Twei" /> and then <Term name="Arise Mardan" /> raise it further. With Arise Mardan you also get more, larger Mardan and <Term name="Baron Garayan" />; Quamp caught a 185 cm Baron worth 723 points.</p>
+        <p>Upgrading to Twei and Arise needs no attachments: upgrading it three times makes it ready for buildup. Arise Mardan is one of the most powerful swords, comparable to the <Term name="Sword of Zeus" /> or Chronicle Sword, doing up to 400 HP of damage per swing.</p>
+      </li>
+      <li class="ig-panel">
+        <h3>Baron sightings</h3>
+        <p>Rumor says it can be caught in the morning with Arise Mardan equipped (Quamp could not repeat this). A Baron is always a large fish accompanied by three very small fish.</p>
+      </li>
+      <li class="ig-panel">
+        <h3>What a fish is worth</h3>
+        <p>Value depends on type and size. The Niler (Norune and Peanut ponds), only about 50–70 cm, is worth more than the Nonky at 75–120 cm. The top fish (Baron Garayan, Mardan Garayan, Umadakara) tend to be the largest in their areas.</p>
+        <p>A Mardan is only worth 250 points at about 120 cm. Another small fish worth a lot: the Piccoly (Queens docks).</p>
+      </li>
+      <li class="ig-panel">
+        <h3>The Umadakara</h3>
+        <p>Can be caught by the sign in Peanut pond, still only mid-afternoon. It seems to have feet and looks something like an aardvark.</p>
+      </li>
+      <li class="ig-panel">
+        <h3>Fish to avoid</h3>
+        <p><strong>Bon</strong> (Queens docks): a gray spherical fish; the biggest was 90 cm and 12 points, usually about 60 cm and 5 points. It bites Evys, which are expensive, and several other fish do too, so you don’t know what you have until you pull it up.</p>
+        <p><strong>Nonky</strong> (Peanut pond, waterfalls, Norune pond): big, dark golden brown, worth very little; the largest at 133 cm was a mere 15 points.</p>
+      </li>
+    </ol>
+
+    <h3 class="ig-label"><Fish aria-hidden="true" />Three Barons in 8 minutes · thanks to Jason</h3>
+    <div class="ig-panel ig-card">
+      <p>No generalization is true, including this one; the game has a LOT of variables. Jason’s first playthrough, everything done in <Term name="Gallery of Time" /> but the <Term name="Dark Genie" /> battle, with <Term name="Mardan Twei" /> equipped (upgraded after a paltry 10 Mardans, never used or upgraded). After 3 Barons and at least two other Mardans, still no Arise Mardan.</p>
+      <ul class="ig-list">
+        <li><span><strong>When:</strong> immediately after the announcement of Dusk, standing at the fishing sign.</span></li>
+        <li><span><strong>Where:</strong> the <Term name="Muska Lacka" /> oasis.</span></li>
+        <li><span><strong>How:</strong> face the sign so your view looks into the oasis and watch the fish appear (every fishing hole has a starting point for them). The Baron is the largest fish in the game and its graphic is proportional to its size even underwater. No big fish? Quit and try again: you can check the pond about 30 times in one dusk.</span></li>
+        <li><span><strong>Verify:</strong> bait with a Minon and see if the big fish bites. If not, it’s a Baron: use the Potato Cake next.</span></li>
+        <li><span><strong>Result:</strong> no bait lost; all three over 150 cm, 2,100+ points in total. Some FAQs claim well over 200 cm. The next largest fish, the Dem (Jason’s record about 169 cm), can be confusing.</span></li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section title="Weapon-Building Tips" id="toc-weapon-building-tips" icon="hammer">
+    <div class="ig-grid ig-grid--wide">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Repeat aria-hidden="true" />Reset for x2 · thanks to R. Jou</h3>
+        <p>Save, upgrade your weapon (by Abs or Upgrade Powder), and if the next Customize doesn’t give a x2, reset and do it again. It averages about 10 tries but is worth it, especially with something like a <Term name="Diamond" />.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Gem aria-hidden="true" />SynthSpheres early · thanks to &lt;name withheld&gt;</h3>
+        <p>Don’t upgrade a synthsphere into a weapon until you’re ready to turn that weapon into a better synthsphere, then switch it between teammates. This applies to the early game (early <Term name="Goro" /> and Xiao limit zones, which it makes simple enough). From Shipwreck 14 you should be able to make multiple lines and won’t need to switch.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Sword aria-hidden="true" />Build Up vs. Status Break · thanks to Keith Polivka-Rohrer</h3>
+        <ul class="ig-list">
+          <li><span>Status Break weapons with native special abilities (the Bandit Slingshot and Ring): Build Up a Bandit Slingshot and it loses Steal, but make it a SynthSphere and Steal stays on the weapon even when you Build Up that one.</span></li>
+          <li><span>Contrary to what “name withheld” seems to say, <strong>never</strong> upgrade a SynthSphere into a weapon you plan to Status Break, just as you wouldn’t with a gem.</span></li>
+          <li><span>Break weapons separately, then add the spheres to your primary weapon one at a time. The other way gets only 36% (60% of 60%) of the first weapon’s stats instead of 60%.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Layers aria-hidden="true" />Shipwreck 14 · thanks to ScottyJ</h3>
+        <p>For faster Abs, go to the back area of level 14 of the <Term name="Shipwreck" />: only <Term name="Mask of Prajna" /> so far (24 Abs each, they believe), and usually about 3 gems or so in chests.</p>
+        <p>Fishing holes trade different gems: the Queens one has aquamarine, the Muska Laka oasis (raka, a major mess-up on Sony’s part) does not.</p>
+      </div>
+    </div>
+
+    <h3 class="ig-label"><Hammer aria-hidden="true" />SynthSphere method · thanks to Michael Overby</h3>
+    <div class="ig-panel ig-card">
+      <p>A poster said SynthSpheres are not a good way to upgrade; Overby disagrees, if you have the time, patience and know-how.</p>
+      <p>Say you want <Term name="Goro">Goro’s</Term> <Term name="Inferno" /> maxed but built it up early and still have about 150 AT to gain. With four slots, gems give at most 20 AT per upgrade (5 per gem, not counting the Sun Gem or x2 slots), no special abilities, and no progress elsewhere except the one or two elements and few busters gems raise. That is 8 upgrades, and the Inferno’s upgrade cost rises so fast you would soon need several dungeon trips per upgrade.</p>
+      <p><strong>Instead:</strong> build up weapons with special abilities (the switch trick works well, especially in <Term name="Sun & Moon Temple" /> and the <Term name="Shipwreck" />), Status Break them and add them to other paltry weapons, such as <Term name="Last Judgement">Last Judgment</Term>, as you upgrade it to a status break. It takes a lot of time, but weapons max out much faster. Think of the SynthSphere as a big gem.</p>
+      <div class="ig-grid">
+        <Callout title="The Inferno">AT went from 199 to 272, MP to 189, plus Quench, Steal and Poison: all from the Last Judgment SynthSphere alone, no other attachments.</Callout>
+        <Callout title="The Chronicle Sword">Only 3 upgrades and 2 SynthSphere attachments: completely maxed, with Quench, Steal, Stop and Critical.</Callout>
+      </div>
+    </div>
+    <ol class="ig-steps ig-steps--stack">
+      <li class="ig-panel"><h3>No gems on fodder</h3><p>Don’t spend gems on weapons you will status break (the main one or the “special ability” ones). Use the little things, like AT+1, AT+2 or regular busters, to free inventory. Add something as they upgrade for a stronger sphere, and use it with the spheres in the main weapon.</p></li>
+      <li class="ig-panel"><h3>Don’t waste a sphere</h3><p>If it maxes a stat, great, but first make sure you get the most from it: try it in another weapon and do the math. Get every last point.</p></li>
+      <li class="ig-panel"><h3>Rotate for Abs</h3><p>Have a strong weapon first, then switch off weapons for ABS: much faster, and less repair powder.</p></li>
+      <li class="ig-panel"><h3>Sun &amp; Moon Temple 17</h3><p>Strongly recommended:</p>
+        <ul class="ig-list">
+          <li><span>With a <Term name="Secret Path Key">Secret Passage Key</Term> you gain 192 ABS per trip through the Back Route, which always has 8 <Term name="Blue Dragon">Blue Dragons</Term> at 24 each. The floor has <Term name="Steel Giant">Steel Giants</Term> and Blue Dragons at 12, <Term name="Dune">Dunes</Term> at 10, <Term name="King Mimic">King Mimics</Term> at 15.</span></li>
+          <li><span>Large chests hold stronger weapons to status break (Last Judgment, Crystal Ring). The floor usually has two or more weapon chests, one a King Mimic (never yet two weapons in one trip); sometimes you get nothing.</span></li>
+          <li><span>A chance of the <Term name="5 Foot Nail">5ft. Nail</Term>, the only thing seen with Critical, well worth putting on your best weapons.</span></li>
+        </ul>
+      </li>
+      <li class="ig-panel"><h3>Any secondary weapon</h3><p>It need not have a special ability: something like a <Term name="Battle Ax" /> raises its stats so more comes from it on your main weapon.</p></li>
+      <li class="ig-panel"><h3>Lots of repair powder</h3><p>Bring plenty into the Temple, in case your killing weapon isn’t strong enough, and don’t let weapons break. You will never forgive yourself (not speaking from experience; a TV might just end up with a PS2 controller in it after a 1–2 hour project snaps).</p></li>
+    </ol>
+    <Callout kind="tip" title="Recap">Upgrade special-ability weapons and status break them into stronger weapons; upgrade those (adding as you go) and status break them into the main weapon. Stats max out much faster, in fewer upgrades, with abilities to boot. Some abilities, such as Drain, may require building up other weapons: use the authors’ flowcharts (Overby thanks them: it made life so much easier).</Callout>
+    <Callout title="Mardan Eins may not build as described">After catching many Mardans it still wouldn’t build, at least not after first buying it. Overby thinks, without being certain, that the fish must be caught <strong>after</strong> getting the sword: after fishing a long time (including a 233 cm Baron worth 864 points) and likely more than 25 Mardans, it would not upgrade.</Callout>
+    <Callout title="Abilities on weapons with defects">Add the counter to the defect to the target weapon first. A <Term name="Kitchen Knife" /> SynthSphere on a <Term name="Sand Breaker">Sandbreaker</Term> removes Thirst, but upgrading the Kitchen Knife into the Sandbreaker brings Thirst back. Likewise, build the Sandbreaker into the <Term name="Antique Sword" />, break it and put it on a weapon with Quench: Quench disappears until you upgrade the Antique Sword into it. Then Quench returns and you gain Stop. Thirst just disappears.</Callout>
+  </Section>
+
+  <Section title="Glitches & Bugs" id="toc-glitches-bugs" icon="bug">
+    <div class="ig-grid ig-grid--wide">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Languages aria-hidden="true" />Muska Racka · thanks to robyn</h3>
+        <p>Japanese has no “L”, but “R” can be pronounced as L. The translators probably meant Lacka but used the R they need to write it in Japanese.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Languages aria-hidden="true" />Cute misspellings · more thanks to Quamp</h3>
+        <ul class="ig-list">
+          <li><span>In <Term name="Sun & Moon Temple" />, have Xiao equip Steve and face a <Term name="Dune" />. Steve says, “Woah, where did he come from?”</span></li>
+          <li><span>In the Moon craters, set up the <Term name="Bravery Launch">bravery launcher</Term> at the place: the second option is “Whimp out.”</span></li>
+          <li><span>Travel from Queens to Muska Lacka via “Go to other area” in the menu: the title screen says Muska Racka. There are surely others.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Renamed Toan? · thanks to PhantomAcer</h3>
+        <p>In the cut-scene after you defeat the ice princess you are called Toan, whatever your name is.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Bug aria-hidden="true" />Walking on the ceiling · thanks to Kris Walker</h3>
+        <p>In the <Term name="Shipwreck" />, after getting the layer’s map, a hallway met the corner of a cleared room, something never seen before. At the intersection Kris fell through the floor and ended up walking on the ceiling pipes.</p>
+        <p>Walking off only worked in hallways, and led back through the floor onto the pipes. Above a room, Kris could walk on thin air across it. Only a reset and restarting the layer fixed it.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Package aria-hidden="true" />Sun Giant event · thanks to Billy</h3>
+        <p>Assemble all the people and parts <strong>before</strong> putting in the <Term name="Sun Sphere" /> (Pez Sphere, as Osmond calls it), or there will be no event. Billy missed the serious one’s event by putting the sphere in place first and the serious one in their slot after.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Bug aria-hidden="true" />Skipping the Genie · thanks to Mellodee Griffith</h3>
+        <p>Mellodee also fell through floors and had to restart. The favorite glitch: after beating the so-called Genie, “that rat”, Mellodee went on to the <Term name="Gallery of Time" />, finished the first level, came back out into the castle part and found the <Term name="Demon Shaft" /> open, though Mellodee’s son thought the game was finished while the parts were still being placed.</p>
+        <p>Reading the guide, it seems the real Dark Genie was skipped by a simple glitch, and there are no limited areas in the Gallery. Mellodee hadn’t saved after the rat business (standing at the steps) and found themself on the Gallery’s first level: perhaps related, or a reward for not saving after a 20 min film and two duels.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><CloudFog aria-hidden="true" />Lost islands · thanks to &lt;name withheld&gt;</h3>
+        <ul class="ig-list">
+          <li><span>In the back area of <Term name="Wise Owl Forest" /> (perhaps normal, the writer rarely goes there; Shipwreck back areas are so much nicer): dumped in blackness, had to walk to the back area, which had no entrance or exit.</span></li>
+          <li><span>Definitely a glitch, in the Moon Sea: a corridor and room connected to nothing, like a jump point for Xiao (before getting Osmond) but with no exclamation mark, jump point or bridge. The writer had to leave and come back to get two Atla stuck there.</span></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+</div>

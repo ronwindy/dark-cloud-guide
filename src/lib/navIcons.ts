@@ -62,8 +62,7 @@ const PAGE_ICONS: Record<string, any> = {
   bestiary: Skull,
   bosses: Crown,
   items: Package,
-  tips1: Lightbulb,
-  tips2: Lightbulb,
+  tips: Lightbulb,
   faq: CircleHelp,
   outro: Flag,
 };

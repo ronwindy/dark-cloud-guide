@@ -498,22 +498,33 @@
       ]
     },
     {
-      "id": "tips1",
-      "title": "Tips & Tricks (1/2)",
+      "id": "tips",
+      "title": "Tips & Tricks",
       "group": "Miscellaneous",
-      "file": "tips1.txt"
-    },
-    {
-      "id": "tips2",
-      "title": "Tips & Tricks (2/2)",
-      "group": "Miscellaneous",
-      "file": "tips2.txt"
+      "file": "tips.astro",
+      "lead": { "icon": "users", "text": "Readers’ contributions, from helpful to zany." },
+      "toc": [
+        { "id": "toc-treasure-items", "title": "Treasure & Items", "icon": "chest" },
+        { "id": "toc-the-trade-chain", "title": "The Trade Chain", "icon": "gift" },
+        { "id": "toc-dungeon-tricks", "title": "Dungeon Tricks", "icon": "castle" },
+        { "id": "toc-playing-the-allies", "title": "Playing the Allies", "icon": "users" },
+        { "id": "toc-fishing-tips", "title": "Fishing Tips", "icon": "fish" },
+        { "id": "toc-weapon-building-tips", "title": "Weapon-Building Tips", "icon": "hammer" },
+        { "id": "toc-glitches-bugs", "title": "Glitches & Bugs", "icon": "bug" }
+      ]
     },
     {
       "id": "faq",
       "title": "Frequently Asked Questions",
       "group": "Miscellaneous",
-      "file": "faq.txt"
+      "file": "faq.astro",
+      "lead": { "icon": "book", "text": "The questions the authors kept getting, and their answers." },
+      "toc": [
+        { "id": "toc-allies", "title": "Allies", "icon": "users" },
+        { "id": "toc-items-events", "title": "Items & Events", "icon": "potion" },
+        { "id": "toc-dungeons-duels", "title": "Dungeons & Duels", "icon": "swords" },
+        { "id": "toc-villages-weapons", "title": "Villages & Weapons", "icon": "hammer" }
+      ]
     },
     {
       "id": "outro",

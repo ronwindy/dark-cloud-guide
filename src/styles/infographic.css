@@ -996,3 +996,13 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-chip.ig-items-gem > svg { color: var(--tone); }
 .ig-section-body > h3.ig-label { margin-top: 0.5rem; }
 .ig-section-body > h3.ig-label:first-child { margin-top: 0; }
+
+/* Steps with long text read better one per row. */
+.ig-steps.ig-steps--stack { grid-template-columns: minmax(0, 1fr); }
+
+/* Question and answer cards (FAQ). */
+.ig-faq { display: flex; flex-direction: column; gap: 0.75rem; }
+.ig-faq article { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 1.25rem; color: #d9d4ee; }
+.ig-faq h3 { display: flex; gap: 0.6rem; margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: #f6e7b4; }
+.ig-faq h3 > svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: #e6c872; }
+.ig-faq p { margin: 0; }
