@@ -22,7 +22,7 @@ const sectionLabel = getSectionLabel(page);
 /* Icons usable in a page's manifest `lead`. */
 const leadIcons = { 'gamepad': Gamepad2, 'swords': Swords, 'fish': Fish, 'book': BookOpen };
 const LeadIcon = page.lead ? leadIcons[page.lead.icon as keyof typeof leadIcons] : null;
-/* Four-point sparkle, shared by the banner's sparkles. */
+/* Four-point sparkle, shared by the banner's sparkles and the title's glints. */
 const sparkle = 'M7 0C7.4 4.5 9.5 6.6 14 7C9.5 7.4 7.4 9.5 7 14C6.6 9.5 4.5 7.4 0 7C4.5 6.6 6.6 4.5 7 0Z';
 ---
 
@@ -44,7 +44,9 @@ const sparkle = 'M7 0C7.4 4.5 9.5 6.6 14 7C9.5 7.4 7.4 9.5 7 14C6.6 9.5 4.5 7.4 
       <div class="crumb-line crumb-line-low" aria-hidden="true"></div>
     </div>
 
-    <header class="page-banner">
+    <header class="page-banner" style={`--banner-art: url(${baseUrl}/banner-moons.jpg)`}>
+      <span class="page-banner__backdrop" aria-hidden="true"></span>
+      <span class="page-banner__shade" aria-hidden="true"></span>
       <span class="page-banner__stars" aria-hidden="true"></span>
       {['tl', 'tr', 'bl', 'br'].map((at) => (
         <svg class={`page-banner__corner page-banner__corner--${at}`} viewBox="0 0 44 44" aria-hidden="true">
@@ -57,7 +59,12 @@ const sparkle = 'M7 0C7.4 4.5 9.5 6.6 14 7C9.5 7.4 7.4 9.5 7 14C6.6 9.5 4.5 7.4 
         <svg class={`page-banner__spark page-banner__spark--${n}`} viewBox="0 0 14 14" aria-hidden="true"><path d={sparkle} /></svg>
       ))}
       <p class="page-banner__eyebrow">{sectionLabel}</p>
-      <h1 class="page-title" data-title={page.title}>{page.title}</h1>
+      <div class="page-title-wrap" data-title={page.title}>
+        <h1 class="page-title" data-title={page.title}>{page.title}</h1>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <svg class={`page-title__glint page-title__glint--${n}`} viewBox="0 0 14 14" aria-hidden="true"><path d={sparkle} /></svg>
+        ))}
+      </div>
       <div class="page-title-rule" aria-hidden="true"><span></span></div>
       {page.lead && (
         <p class="page-banner__lead">

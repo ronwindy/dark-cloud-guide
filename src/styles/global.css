@@ -70,7 +70,8 @@
 }
 
 /* Page banner: framed night panel holding the section label, title, ornament rule and lead line,
-   with gold corner filigree, stars and sparkles. Static; no motion. */
+   over a blurred, dimmed
+   two-moons screenshot, with gold corner filigree, twinkling stars and pulsing sparkles. */
 .page-banner {
   position: relative;
   display: flex;
@@ -91,21 +92,51 @@
 .page-banner > :not([aria-hidden]),
 .page-banner > .page-title-rule { position: relative; }
 
+/* Backdrop: the screenshot is framed to leave the game HUD and watermark out, blurred, then shaded
+   darkest behind the title. */
+.page-banner__backdrop,
+.page-banner__shade,
 .page-banner__stars {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+.page-banner__backdrop {
+  inset: -12px;
+  background: var(--banner-art) 0% 17% / max(122%, 30rem) auto no-repeat;
+  filter: blur(5px);
+}
+.page-banner__shade {
+  background:
+    radial-gradient(ellipse 48% 66% at 50% 50%, rgba(9, 6, 30, 0.78), transparent),
+    linear-gradient(180deg, rgba(34, 23, 82, 0.55), rgba(15, 11, 38, 0.76));
+}
+
+/* Two layers of stars twinkling out of step; the second is mirrored. */
+.page-banner__stars::before,
+.page-banner__stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  animation: banner-twinkle 3.8s ease-in-out infinite;
+}
+.page-banner__stars::before {
   background:
     radial-gradient(1.5px 1.5px at 8% 22%, #fff, transparent),
-    radial-gradient(1.2px 1.2px at 14% 64%, #e6c872, transparent),
     radial-gradient(1.2px 1.2px at 22% 36%, #b1a2e6, transparent),
-    radial-gradient(1px 1px at 29% 14%, #fff, transparent),
     radial-gradient(1.2px 1.2px at 71% 18%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 80% 52%, #b1a2e6, transparent),
     radial-gradient(1px 1px at 88% 28%, #e6c872, transparent),
+    radial-gradient(1px 1px at 6% 82%, #fff, transparent);
+}
+.page-banner__stars::after {
+  background:
+    radial-gradient(1.2px 1.2px at 14% 64%, #e6c872, transparent),
+    radial-gradient(1px 1px at 29% 14%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 80% 52%, #b1a2e6, transparent),
     radial-gradient(1.2px 1.2px at 93% 70%, #fff, transparent),
-    radial-gradient(1px 1px at 6% 82%, #fff, transparent),
     radial-gradient(1px 1px at 64% 84%, #fff, transparent);
+  transform: scaleX(-1);
+  animation-delay: -1.9s;
 }
 .page-banner__corner {
   position: absolute;
@@ -127,11 +158,12 @@
   fill: #fff4c8;
   filter: drop-shadow(0 0 5px rgba(255, 236, 170, 0.95));
   pointer-events: none;
+  animation: banner-pulse 3.2s ease-in-out infinite;
 }
-.page-banner__spark--1 { left: 17%; top: 30%; width: 22px; height: 22px; }
-.page-banner__spark--2 { left: 82%; top: 22%; width: 16px; height: 16px; }
-.page-banner__spark--3 { left: 86%; top: 60%; width: 24px; height: 24px; }
-.page-banner__spark--4 { left: 12%; top: 66%; width: 12px; height: 12px; }
+.page-banner__spark--1 { left: 13%; top: 30%; width: 22px; height: 22px; }
+.page-banner__spark--2 { left: 82%; top: 22%; width: 16px; height: 16px; animation-delay: -0.8s; }
+.page-banner__spark--3 { left: 86%; top: 60%; width: 24px; height: 24px; animation-delay: -1.6s; }
+.page-banner__spark--4 { left: 12%; top: 66%; width: 12px; height: 12px; animation-delay: -2.4s; }
 
 .page-banner__eyebrow {
   display: flex;
@@ -168,36 +200,105 @@
   .page-banner__eyebrow::after { display: none; }
 }
 
-/* Page title: pearl lettering (Macondo Swash Caps) with a deep violet outline and glow.
-   The <h1> text is the outline; ::after repeats the title (from data-title) as the gradient face. */
-.page-title {
-  margin: 0;
-  padding: 0 0.15em;
-  font-family: 'Macondo Swash Caps', 'Almendra SC', Georgia, serif;
+/* Page title: moonlit chrome lettering (Cinzel Decorative). Five copies of the title stacked on the
+   same box, bottom to top: dark edge and glow (wrap::before), light rim (the <h1> itself), thin
+   inner line, chrome face, and a passing streak of light (wrap::after). The copies come from
+   data-title, so the page holds the title text once. */
+.page-title-wrap {
+  max-width: 100%;
+  font-family: 'Cinzel Decorative', Cinzel, Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
   letter-spacing: 0.02em;
-  line-height: 1.25;
-  text-wrap: balance;
-  color: #1b1145;
-  -webkit-text-stroke: 0.09em #1b1145;
-  text-shadow: 0 0 0.4em rgba(177, 162, 230, 0.7), 0 0.08em 0.12em rgba(0, 0, 0, 0.6);
+  line-height: 1.46;
 }
 
+.page-title {
+  position: relative;
+  margin: 0;
+  padding: 0 0.15em;
+  font: inherit;
+  text-wrap: balance;
+  color: #cfe0ff;
+  -webkit-text-stroke: 0.045em #cfe0ff;
+}
+
+.page-title-wrap::before,
+.page-title-wrap::after,
+.page-title::before,
 .page-title::after {
   content: attr(data-title);
   content: attr(data-title) / "";
   position: absolute;
   inset: 0;
-  padding: inherit;
+  padding: 0 0.15em;
+  text-wrap: balance;
   pointer-events: none;
-  background-image: linear-gradient(180deg, #ffffff 0%, #f3efff 55%, #bdb0ee 100%);
+}
+
+.page-title-wrap::before {
+  color: #0b0824;
+  -webkit-text-stroke: 0.12em #0b0824;
+  text-shadow: 0 0 0.35em rgba(130, 170, 255, 0.75), 0 0 0.8em rgba(150, 110, 255, 0.45), 0 0.1em 0.12em rgba(0, 0, 0, 0.75);
+}
+
+.page-title::before {
+  color: #171450;
+  -webkit-text-stroke: 0.016em #171450;
+}
+
+/* The gradient repeats every line, so a wrapped title keeps its horizon line on each row. */
+.page-title::after {
+  background: linear-gradient(180deg, #ffffff 22%, #e4efff 34%, #93b4ff 48.5%, #1f2266 50%, #4b47a8 58%, #a996ee 70%, #fff8ff 82%, #c9b2ff 90%) 0 0 / 100% 1.46em;
+}
+
+.page-title-wrap::after {
+  background: linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, 0.95) 50%, transparent 56%) 120% 0 / 300% 100% no-repeat;
+  animation: banner-sweep 6s ease-in-out infinite;
+}
+
+.page-title::after,
+.page-title-wrap::after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0;
-  text-shadow: none;
+}
+
+/* Glints flashing on the letters one after another. */
+.page-title__glint {
+  position: absolute;
+  z-index: 1;
+  fill: #fff;
+  opacity: 0;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 4px #bcd2ff);
+  pointer-events: none;
+  animation: banner-glint 4.2s ease-in-out infinite;
+}
+.page-title__glint--1 { left: 4.5%; top: 27%; width: 20px; height: 20px; }
+.page-title__glint--2 { left: 31%; top: 68%; width: 11px; height: 11px; animation-delay: 2.6s; }
+.page-title__glint--3 { left: 58.5%; top: 30%; width: 14px; height: 14px; animation-delay: 1.3s; }
+.page-title__glint--4 { left: 68%; top: 26%; width: 18px; height: 18px; animation-delay: 3.4s; }
+.page-title__glint--5 { left: 96.5%; top: 66%; width: 13px; height: 13px; animation-delay: 0.8s; }
+
+@keyframes banner-glint {
+  0%, 62%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  78% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+@keyframes banner-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes banner-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes banner-halo {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(230, 200, 114, 0.45)); }
+  50% { filter: drop-shadow(0 0 12px rgba(255, 232, 160, 0.95)); }
+}
+@keyframes banner-sweep {
+  0% { background-position: 120% 0; }
+  30%, 100% { background-position: -20% 0; }
 }
 
 /* Ornament rule under the page title: gold scroll flourishes either side of a crescent moon. */
@@ -227,6 +328,16 @@
   aspect-ratio: 70 / 34;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 34'%3E%3Cpath transform='translate(2 12)' d='M5 0C5.3 3.2 6.8 4.7 10 5C6.8 5.3 5.3 6.8 5 10C4.7 6.8 3.2 5.3 0 5C3.2 4.7 4.7 3.2 5 0Z' fill='%23c49e45'/%3E%3Cpath transform='translate(14 0)' d='M24 4.5A13.5 13.5 0 1 0 29.5 24 11 11 0 0 1 24 4.5Z' fill='%23e6c872'/%3E%3Cpath transform='translate(56 13.5)' d='M3.5 0C3.7 2.2 4.8 3.3 7 3.5C4.8 3.7 3.7 4.8 3.5 7C3.3 4.8 2.2 3.7 0 3.5C2.2 3.3 3.3 2.2 3.5 0Z' fill='%23c49e45'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
   filter: drop-shadow(0 0 8px rgba(230, 200, 114, 0.6));
+  animation: banner-halo 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-banner__stars::before,
+  .page-banner__stars::after,
+  .page-banner__spark,
+  .page-title__glint,
+  .page-title-rule > span { animation: none; }
+  .page-title-wrap::after { display: none; }
 }
 
 /* Indigo-ink navigation surface (desktop sidebar + mobile drawer). */
