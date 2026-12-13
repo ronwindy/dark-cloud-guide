@@ -13,8 +13,6 @@ interface Props {
   currentId?: string;
   isWide?: boolean;
   showSidebar?: boolean;
-  /** Home page: no page backdrop or gutters, so the title screen art runs edge to edge. */
-  isHome?: boolean;
 }
 
 const {
@@ -22,8 +20,7 @@ const {
   description = project.defaultDescription,
   currentId = "",
   isWide = true,
-  showSidebar = true,
-  isHome = false
+  showSidebar = true
 } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -155,16 +152,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
   <body data-current-id={currentId || undefined} class="bg-void text-slate-100 flex flex-col min-h-dvh relative selection:bg-violet-500/40 selection:text-lavender-200">
     <!-- Site background: night-village art under a dark violet overlay. Fixed on desktop; on small/touch
          screens it is a static header-height backdrop using the smaller JPG (see global.css). -->
-    {!isHome && (
-      <div
-        class="site-bg pointer-events-none -z-10 overflow-hidden"
-        style={`--bg-desktop: url(${baseUrl}/background.jpg); --bg-mobile: url(${baseUrl}/background-mobile.jpg);`}
-        aria-hidden="true"
-      >
-        <div class="site-bg__img absolute inset-0"></div>
-        <div class="site-bg__veil absolute inset-0"></div>
-      </div>
-    )}
+    <div
+      class="site-bg pointer-events-none -z-10 overflow-hidden"
+      style={`--bg-desktop: url(${baseUrl}/background.jpg); --bg-mobile: url(${baseUrl}/background-mobile.jpg);`}
+      aria-hidden="true"
+    >
+      <div class="site-bg__img absolute inset-0"></div>
+      <div class="site-bg__veil absolute inset-0"></div>
+    </div>
 
     <Navigation />
     <MobileNavDrawer currentId={currentId} />
@@ -194,7 +189,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       )}
       <div class="flex-1 min-w-0 flex flex-col justify-between">
-        <main class={isHome ? 'flex-grow w-full' : `page-main flex-grow w-full mx-auto py-4 sm:py-6 lg:py-8 ${isWide ? 'max-w-[1440px]' : 'max-w-5xl'}`}>
+        <main class={`page-main flex-grow w-full mx-auto py-4 sm:py-6 lg:py-8 ${isWide ? 'max-w-[1440px]' : 'max-w-5xl'}`}>
           <slot />
         </main>
       </div>

@@ -1,79 +1,85 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ig/Section.astro';
+import { emblemDefs, type EmblemName } from '../components/ig/emblems';
 import project from '../../project.config.json';
-import { getPages } from '../lib/guideData';
+import { getPages, getToc } from '../lib/guideData';
+import '../styles/infographic.css';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
-const pages = getPages();
 
-/** Section tiles, in display order. `group` is the sidebar group name in manifest.json. */
-const TILES = [
-  { group: 'Walkthrough', desc: 'Norune to the Gallery of Time, plus the Demon Shaft' },
-  { group: 'Rebuilding the Villages', desc: 'Where every house and villager goes' },
-  { group: 'All Things Weapons', desc: 'Stats, evolutions, flowcharts, attachments' },
-  { group: 'Bestiary', desc: 'Every monster from Alexander to Yammich' },
-  { group: 'Controls & Gameplay', desc: 'Exploring, battling and fishing' },
-  { group: 'Boss Strategies', desc: 'How to bring down each boss' },
-  { group: 'Item List', desc: 'Everything you can pick up' },
-  { group: 'Miscellaneous', desc: 'Tips, tricks and questions' },
-];
+/** Heading emblem and one-line description per sidebar group (`group` in manifest.json). */
+const SECTIONS: Record<string, { emblem: EmblemName; desc: string }> = {
+  'Prologue': { emblem: 'gift', desc: 'What this guide is and what is in it' },
+  'Controls & Gameplay': { emblem: 'controller', desc: 'Exploring, battling and fishing' },
+  'Dark Story': { emblem: 'world', desc: 'The tale so far, and who is in it' },
+  'Walkthrough': { emblem: 'map', desc: 'Norune to the Gallery of Time, plus the Demon Shaft' },
+  'Rebuilding the Villages': { emblem: 'georama', desc: 'Where every house and villager goes' },
+  'All Things Weapons': { emblem: 'swords', desc: 'Stats, evolutions, flowcharts, attachments' },
+  'Bestiary': { emblem: 'bestiary', desc: 'Every monster from Alexander to Yammich' },
+  'Boss Strategies': { emblem: 'duel', desc: 'How to bring down each boss' },
+  'Item List': { emblem: 'chest', desc: 'Everything you can pick up' },
+  'Miscellaneous': { emblem: 'tip', desc: 'Tips, tricks and questions' },
+  'Outro': { emblem: 'news', desc: 'Credits and legal' },
+};
 
 const pageUrl = (id: string) => `${baseUrl}/guide/${id}`;
-const inGroup = (group: string) => pages.filter((p) => p.group === group);
-
-const tiles = TILES.map((t) => ({ ...t, entries: inGroup(t.group) })).filter((t) => t.entries.length);
-// Groups without a tile are linked from the line under the grid.
-const otherGroups = [...new Set(pages.map((p) => p.group))].filter((g) => !TILES.some((t) => t.group === g));
-const firstChapter = inGroup('Walkthrough')[0];
+const firstChapter = getPages().find((p) => p.group === 'Walkthrough');
+const groups = getToc();
 ---
 
-<BaseLayout isHome>
-  <header
-    class="title-screen"
-    style={`--art: url(${baseUrl}/background.jpg); --art-small: url(${baseUrl}/background-mobile.jpg);`}
-  >
-    <div class="title-screen__row">
-      <div class="title-screen__brand">
-        <h1><img src={`${baseUrl}/logo.png`} alt={project.defaultTitle} width="800" height="266" /></h1>
-        <p class="title-screen__tagline">An unofficial strategy guide</p>
-        <p class="title-screen__credit">AdrenalineSL &amp; Azaroth · v2.0 · 14 Aug 2002</p>
-      </div>
+<BaseLayout>
+  <div class="home">
+    <header
+      class="home-hero"
+      style={`--art: url(${baseUrl}/background.jpg); --art-small: url(${baseUrl}/background-mobile.jpg);`}
+    >
+      {['tl', 'tr', 'bl', 'br'].map((at) => (
+        <svg class={`page-banner__corner page-banner__corner--${at}`} viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M2 42V14C2 7 7 2 14 2H42" />
+          <path d="M8 30V16C8 11 11 8 16 8H30" opacity=".55" />
+          <circle cx="14" cy="14" r="2.4" />
+        </svg>
+      ))}
+      <div class="home-hero__row">
+        <div class="home-hero__brand">
+          <h1><img src={`${baseUrl}/logo.png`} alt={project.defaultTitle} width="800" height="266" /></h1>
+          <p class="home-hero__tagline">An unofficial strategy guide</p>
+          <p class="home-hero__credit">AdrenalineSL &amp; Azaroth · v2.0 · 14 Aug 2002</p>
+        </div>
 
-      <nav class="title-menu" aria-label="Start">
-        <a class="title-menu__item title-menu__continue" data-progress-resume href={`${baseUrl}/`} hidden>
-          <span class="title-menu__eyebrow">Continue</span>
-          <span class="title-menu__page" data-resume-title>Continue reading</span>
-        </a>
-        {firstChapter && <a class="title-menu__item" href={pageUrl(firstChapter.id)}>New journey: Chapter One</a>}
-        <a class="title-menu__item" href="#sections">All sections</a>
-        <button type="button" class="title-menu__item" data-qs-open>
-          <span>Search</span>
-          <kbd data-qs-shortcut>Ctrl K</kbd>
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <section class="paths" id="sections" aria-labelledby="paths-title">
-    <h2 class="paths__title" id="paths-title">Choose your path</h2>
-    <ul class="paths__grid">
-      {tiles.map((t) => (
-        <li>
-          <a class="path-tile" href={pageUrl(t.entries[0].id)}>
-            <span class="path-tile__name">{t.group}</span>
-            <span class="path-tile__desc">{t.desc}</span>
-            <span class="path-tile__count">{t.entries.length} {t.entries.length === 1 ? 'page' : 'pages'}</span>
+        <nav class="title-menu" aria-label="Start">
+          <a class="title-menu__item title-menu__continue" data-progress-resume href={`${baseUrl}/`} hidden>
+            <span class="title-menu__eyebrow">Continue</span>
+            <span class="title-menu__page" data-resume-title>Continue reading</span>
           </a>
-        </li>
-      ))}
-    </ul>
-    <p class="paths__more">
-      {otherGroups.map((g, i) => (
-        <>
-          {i > 0 && <span aria-hidden="true">·</span>}
-          <a href={pageUrl(inGroup(g)[0].id)}>{g}</a>
-        </>
-      ))}
-    </p>
-  </section>
+          {firstChapter && <a class="title-menu__item" href={pageUrl(firstChapter.id)}>New journey: Chapter One</a>}
+          <a class="title-menu__item" href="#sections">All sections</a>
+          <button type="button" class="title-menu__item" data-qs-open>
+            <span>Search</span>
+            <kbd data-qs-shortcut>Ctrl K</kbd>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="home-sections" id="sections">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" set:html={emblemDefs} />
+      {groups.map((g) => {
+        const meta = SECTIONS[g.group];
+        return (
+          <Section title={g.group} emblem={meta?.emblem ?? 'contents'}>
+            {meta && <p>{meta.desc}</p>}
+            <ul class:list={['home-pages', { 'home-pages--wide': g.group === 'Walkthrough', 'home-pages--single': g.entries.length === 1 }]}>
+              {g.entries.map((p) => (
+                <li>
+                  <a class="home-row" data-page-id={p.id} href={pageUrl(p.id)}><span>{p.title}</span></a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        );
+      })}
+    </div>
+  </div>
 </BaseLayout>
