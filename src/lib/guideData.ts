@@ -35,17 +35,6 @@ export function getPages(): PageEntry[] {
   return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'manifest.json'), 'utf-8')).pages;
 }
 
-export function readPageFile(file: string): string {
-  return fs.readFileSync(path.join(DATA_DIR, 'pages', file), 'utf-8');
-}
-
-const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** Escapes text for a <pre>. Hides leading/trailing blank lines. */
-export function renderText(text: string): string {
-  return escapeHtml(text.replace(/^\s*\n/, '').trimEnd());
-}
-
 /** Sidebar data: pages grouped by consecutive group name. */
 export function getToc(): TocGroup[] {
   const groups: TocGroup[] = [];

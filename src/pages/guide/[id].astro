@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import project from '../../../project.config.json';
-import { getPages, readPageFile, renderText, getNeighbours, getSectionLabel, isTracked } from '../../lib/guideData';
+import { getPages, getNeighbours, getSectionLabel, isTracked } from '../../lib/guideData';
 import { BookOpen, Check, ChevronLeft, ChevronRight, Fish, Gamepad2, Hammer, Moon, Sparkle, Sword, Swords, Users } from '@lucide/astro';
 import Toc from '../../components/ig/Toc.astro';
 import '../../styles/infographic.css';
@@ -13,10 +13,9 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const { prev, next } = getNeighbours(page.id);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
-/* Converted pages are .astro components; the rest are plain text shown in a <pre>. */
+/* Every page body is an .astro component, picked by the manifest's `file`. */
 const infographics = import.meta.glob<{ default: any }>('../../data/pages/*.astro', { eager: true });
-const Infographic = page.file.endsWith('.astro') ? infographics[`../../data/pages/${page.file}`].default : null;
-const html = Infographic ? '' : renderText(readPageFile(page.file));
+const Infographic = infographics[`../../data/pages/${page.file}`].default;
 const href = (id: string) => `${baseUrl}/guide/${id}`;
 const sectionLabel = getSectionLabel(page);
 /* Icons usable in a page's manifest `lead`. */
@@ -77,7 +76,7 @@ const sparkle = 'M7 0C7.4 4.5 9.5 6.6 14 7C9.5 7.4 7.4 9.5 7 14C6.6 9.5 4.5 7.4 
     <div class={page.toc ? 'ig-with-toc' : undefined}>
       <div class={page.toc ? 'ig-layout' : undefined}>
         <div class="guide-body">
-          {Infographic ? <Infographic /> : <pre class="guide-text font-source-art custom-scrollbar" set:html={html} />}
+          <Infographic />
         </div>
         {page.toc && <Toc entries={page.toc} />}
       </div>
