@@ -1,0 +1,188 @@
+---
+import {
+  Crosshair, DoorOpen, Flame, Hammer, KeyRound, Moon, Orbit, Repeat, Rocket, Shield, Skull, Snowflake, Sun,
+  Swords, TriangleExclamationPoint, User, Wand,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+import Floor from '../../components/ig/Floor.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="ig">
+  <Section title="Muska Lacka" id="toc-muska-lacka" icon="sun">
+    <p>After a short visit to <Term name="Brownboo Village" /> and a failed attempt to call the <Term name="Moon Ship" /> to the village, you’re sent to explore the <Term name="Sun & Moon Temple" /> to find out what happened to the ship.</p>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={`${baseUrl}/ungaga.jpg`} alt="Ungaga, a man in a turban and red sash, holding a long staff" width="960" height="719" loading="lazy" />
+        <figcaption>Ungaga.</figcaption>
+      </figure>
+      <div>
+        <p>At the temple you’ll meet <Term name="Ungaga" />. He tells you the temple is filled with monsters and that the village of <Term name="Muska Lacka" /> has been destroyed by the <Term name="Dark Genie" />. The goal: restore the village and clean out the temple to find the moon ship.</p>
+        <p>As you progress through the temple, a couple of short cut-scenes show your friend from Brownboo Village trying to convince Ungaga that he is strong and should help Toan in his quest to defeat the Genie.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><DoorOpen aria-hidden="true" /><span>Head up the stairs into the temple</span></span></li>
+      <li><span class="ig-chip"><Orbit aria-hidden="true" /><span>Collect some <Term name="Atla" /></span></span></li>
+      <li><span class="ig-chip"><Hammer aria-hidden="true" /><span>Start rebuilding the town</span></span></li>
+    </ol>
+    <p>When you exit the temple you appear near its front; reach the village by walking straight ahead through the arch formed by the two bones.</p>
+  </Section>
+
+  <Section title="Sun & Moon Temple" id="toc-sun-moon-temple" icon="temple">
+    <div class="ig-stats">
+      <StatTile icon={DoorOpen} label="Levels">1 to 18</StatTile>
+      <StatTile icon={KeyRound} label="Way down">King’s Slate</StatTile>
+      <StatTile icon={User} label="Ally">Ungaga</StatTile>
+      <StatTile icon={Skull} label="Boss">The King’s Curse</StatTile>
+    </div>
+    <ul class="ig-list">
+      <li><span>A refreshing change in appearance from the other dungeons; even the chests look different.</span></li>
+      <li><span>The number of Atla on each floor, and whether it’s a Limited Zone, is totally random, except for a couple of floors noted below.</span></li>
+      <li><span>The <Term name="King's Slate" /> opens the way down on each floor and is found after defeating a random enemy.</span></li>
+      <li><span>Some doors need the <Term name="Stone Key" />. The key to the Back Levels is the <Term name="Secret Path Key" />, found in chests.</span></li>
+    </ul>
+
+    <h3 class="ig-label">Levels 1 to 9</h3>
+    <ol class="ig-ch1-floors">
+      <Floor n="1">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Phantoms, Mummies</li></ul>
+        <p>Collect the Atla and treasure and move on: the basic goal of every floor. The <Term name="Phantom">Phantoms</Term> and <Term name="Mummy">Mummies</Term> should go down fairly easily.</p>
+      </Floor>
+      <Floor n="2">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Bomber Heads</li></ul>
+        <p>Same goals. Mummies and Phantoms again, plus a new enemy, the <Term name="Bomber Head">Bomber Heads</Term>.</p>
+      </Floor>
+      <Floor n="3">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />First Mimics</li></ul>
+        <p>Phantoms, Mummies and Bomber Heads, plus the first <Term name="Mimic">Mimics</Term>: they look a little different but go down just as quickly. Assume any chest from this level down could be a Mimic.</p>
+      </Floor>
+      <Floor n="4">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Golems</li></ul>
+        <p>More of the same goals. The opposition expands to include the <Term name="Golem">Golems</Term>.</p>
+      </Floor>
+      <Floor n="5">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li></ul>
+        <p>The same goals and enemies as the previous level. By now your Atla collection should be fairly nice.</p>
+      </Floor>
+      <Floor n="6">
+        <ul class="ig-chips"><li class="ig-chip"><Flame aria-hidden="true" />New: Mr. Blair</li><li class="ig-chip"><Snowflake aria-hidden="true" />Use ice</li></ul>
+        <p>Same goals and enemies, plus <Term name="Mr. Blair" /> and his fireball attacks. Cool him off with ice-based attacks and continue.</p>
+      </Floor>
+      <Floor n="7">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Crabby Hermits?</li></ul>
+        <p>Collect the Atla and treasure and move on. The monsters are the same, with the possible addition of <Term name="Crabby Hermit">Crabby Hermits</Term>.</p>
+      </Floor>
+      <Floor n="8" hot>
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Last key Atla</li><li class="ig-chip ig-ch1-warn"><Hammer aria-hidden="true" />3 Sisters event</li></ul>
+        <p>This floor holds the final Atla you need to complete some key buildings in Muska Lacka. Collect them all and head back to build if you haven’t already. Same monsters as the previous level.</p>
+        <p><strong>You must have placed and activated at least the event at the <Term name="3 Sisters House">3 Sisters’ House</Term> before you can go any deeper.</strong></p>
+      </Floor>
+      <Floor n="9" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><User aria-hidden="true" />Ungaga required</li></ul>
+        <p>A very small floor, meant to make sure you have acquired Ungaga and to introduce his special ability. A short cinema shows the two golem brothers talking, then they attack. Make quick work of them, move to the doorway with the dark fog and use Ungaga’s charge attack to clear the passage.</p>
+      </Floor>
+    </ol>
+  </Section>
+
+  <Section title="The Lower Levels" id="toc-the-lower-levels" icon="floors">
+    <ol class="ig-ch1-floors">
+      <Floor n="10">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Dunes</li></ul>
+        <p>Back to Atla and treasure collecting. The roster grows to include the <Term name="Dune">Dunes</Term>.</p>
+      </Floor>
+      <Floor n="11">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li></ul>
+        <p>Just like the previous one: collect the Atla while fighting the familiar enemies, then head down.</p>
+      </Floor>
+      <Floor n="12">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />First King Mimic</li></ul>
+        <p>The same enemies as the last two levels. Wade through them and collect the Atla. The authors ran into the first <Term name="King Mimic" /> of the dungeon here.</p>
+      </Floor>
+      <Floor n="13" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Always limited: Ungaga only</li></ul>
+        <p>You’re forced to use your newest ally. The biggest challenge is learning to fight with Ungaga if you haven’t used him or built up his weapon (the authors hadn’t: his only weapon was the <Term name="Fighting Stick" />).</p>
+        <p>Take your time and kill enemies until you find the Slate, then run around grabbing the goodies and leave.</p>
+      </Floor>
+      <Floor n="14">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Blue Dragon</li></ul>
+        <p>Pretty much a standard level: collect the Atla and treasure while fighting the monsters, which now include the <Term name="Blue Dragon" />.</p>
+      </Floor>
+      <Floor n="15">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Steel Giants</li></ul>
+        <p>Another standard level, but the monsters now have the <Term name="Steel Giant">Steel Giants</Term>, which you may remember from your brief encounter earlier in the temple.</p>
+      </Floor>
+      <Floor n="16">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Standard level</li></ul>
+        <p>Collect Atla and find the key to move down. No new monsters.</p>
+      </Floor>
+      <Floor n="17">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Standard level</li></ul>
+        <p>Collect Atla and find the key to move down. No new monsters.</p>
+      </Floor>
+    </ol>
+
+    <Callout title="Before level 18: finish Muska Lacka" icon={Hammer}>Go back and complete <a href={`${baseUrl}/guide/muska`}>building Muska Lacka</a>. Get 100% in the Georama Analysis to pick up the <Term name="Mirage" /> for Ungaga and a <Term name="Diamond" /> to help with weapon upgrading. Also activate the event at the Chief’s House, then get the <Term name="Sun Signet" /> and the <Term name="Moon Signet" /> from <Term name="Zabo" /> and <Term name="Enga" />. You are now ready to challenge the boss.</Callout>
+
+    <ol class="ig-ch1-floors">
+      <Floor n="18" hot>
+        <ul class="ig-chips"><li class="ig-chip"><Sun aria-hidden="true" />Sun Signet</li><li class="ig-chip"><Moon aria-hidden="true" />Moon Signet</li></ul>
+        <p>Two statues have impressions that match the two signets you just picked up in town. Walk over and place each signet in its statue to open the doors, and watch the short cinema that leads into the boss fight.</p>
+      </Floor>
+    </ol>
+  </Section>
+
+  <Section title="Boss Fight: The King’s Curse" id="toc-boss-fight-the-kings-curse" icon="boss" class="ig-boss">
+    <div class="ig-boss-hero">
+      <div class="ig-boss-intro">
+        <p>One of the easiest bosses in the authors’ opinion, though that could be because of how far they had built up <Term name="Ruby" />’s weapon. However powerful your weapon is, the strategy is the same.</p>
+      </div>
+      <div class="ig-boss-intro">
+        <div class="ig-boss-def">
+          <p class="ig-boss-shield"><Shield aria-hidden="true" /><strong>✦</strong><span>HOLY</span></p>
+          <div>
+            <h3 class="ig-label">Set your element</h3>
+            <p>Have Holy as the active element on your most powerful weapon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase ig-boss-phase--ungaga">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Ungaga</p>
+        <h4><Swords aria-hidden="true" />Charge the form</h4>
+        <p>As the large man-shaped form approaches, use Ungaga’s charge attack until the smoke flows into a circle around the coffin.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ruby">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Wand aria-hidden="true" />Strongest</p>
+        <h4><Crosshair aria-hidden="true" />Whack the coffin</h4>
+        <p>With the coffin exposed, quickly switch to the character with the most powerful weapon (Holy active) and whack it.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ungaga">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Ungaga</p>
+        <h4><Repeat aria-hidden="true" />Charge again</h4>
+        <p>The smoke reforms and advances. Before it has reformed, switch to Ungaga and start his charge: the body dissipates as soon as it reaches you, allowing another hit.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />A decent weapon makes it quick.</span></p>
+    <p>In the authors’ game, Ruby took him down in two hits, doing around 1100 damage each with her Holy-aligned ring.</p>
+  </Section>
+
+  <Section title="To the Moon" id="toc-to-the-moon" icon="moon">
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><DoorOpen aria-hidden="true" /><span>A passage opens to the <Term name="Moon Ship" /></span></span></li>
+      <li><span class="ig-chip"><Swords aria-hidden="true" /><span>A short duel</span></span></li>
+      <li><span class="ig-chip"><Rocket aria-hidden="true" /><span>You’re on the ship, heading to the moon</span></span></li>
+    </ol>
+    <p>There you’ll visit <Term name="Yellow Drops" />, try to discover a way to seal the Dark Genie away and stop him once and for all.</p>
+  </Section>
+</div>

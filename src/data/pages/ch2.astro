@@ -1,0 +1,288 @@
+---
+import {
+  Apple, Axe, Bird, Bomb, Crosshair, Droplet, Flower, Gift, Hammer, House, KeyRound, Lightbulb, Map as MapIcon,
+  Moon, Music, Nut, Orbit, Repeat, Shield, Skull, Sparkles, Sword, Swords, Trees, TriangleExclamationPoint, User, Wrench,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+import Timeline from '../../components/ig/Timeline.astro';
+import Beat from '../../components/ig/Beat.astro';
+import Floor from '../../components/ig/Floor.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+---
+
+<div class="ig">
+  <Section title="Matataki Village" id="toc-matataki-village" icon="village">
+    <p>Watch the rather short cut-scene. You’ll find <Term name="Matataki Village" /> as decimated as <Term name="Norune Village" /> had started out: there’s still the waterfall, a few broken bridges and the dried up trenches.</p>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('043')} alt="Toan walking through a bare village with a waterfall ahead" width="560" height="420" loading="lazy" />
+        <figcaption>Matataki before rebuilding.</figcaption>
+      </figure>
+      <div>
+        <Timeline>
+          <Beat icon={User} title="A chunky guy">Toan turns to find a chunky-looking guy staring back at him; the guy runs off to the back. When you can control Toan again, pursue him.</Beat>
+          <Beat icon={House} title="The treehouse">You’ll come to a clearing with a massive treehouse in the middle. Approach the ladder and the fat man will plummet to the ground.</Beat>
+          <Beat icon={Swords} title="Duel">He attacks you and a duel commences. It’s easy as long as you watch for a “rotation” button.</Beat>
+          <Beat icon={Gift} title="Goro">Defeated, he reveals his name to be <Term name="Goro" /> and retreats home for a snack. Toan picks up the item the benevolent warrior left behind: the <Term name="Hunter Earrings" />.</Beat>
+          <Beat icon={MapIcon} title="Back to the village">Speak to Goro to find out more about the earrings and <Term name="Great Treant">Treant</Term>, then return the way you came to the main part of the imaginary village.</Beat>
+        </Timeline>
+      </div>
+    </div>
+
+    <Callout kind="tip" title="Goro’s treehouse early · tip from TooCoolSmurf" icon={Lightbulb}>Intentionally miss one of the sequences and you can get all the items in Goro’s treehouse right now, rather than waiting to level 9. Let Goro beat you: he’ll insult you and hop back up. Follow him and you can enter. Talk to him up there and he tells you to come back when you’re a worthy opponent. Leave, head back to the entrance of Matataki Village and let the time change (dawn, dusk and so on). Walk up to the ladder again and Goro jumps down to fight you. Now beat him, get the earrings and continue your quest. It has no effect on the rest of the game; it just gives you a little extra.</Callout>
+
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Trees aria-hidden="true" />Great Treant, in the northwest</h3>
+      <p>The renowned Tree Fairy <Term name="Great Treant" /> dwells here. The <Term name="Fairy King" /> appears next to you and explains: Treant’s water supply has run dry, and it cannot speak or move without water. Restoring its river is the first priority (you’ll need to anyway, to obtain a very important weapon).</p>
+      <p>Now the <Term name="Wise Owl Forest" /> gates to the east are open and waiting for Toan to enter.</p>
+    </div>
+  </Section>
+
+  <Section title="Wise Owl Forest" id="toc-wise-owl-forest" icon="forest">
+    <div class="ig-stats">
+      <StatTile icon={Trees} label="Territories">1 to 17</StatTile>
+      <StatTile icon={User} label="New ally">Goro, T9</StatTile>
+      <StatTile icon={KeyRound} label="Door key">Moustache Key</StatTile>
+      <StatTile icon={Skull} label="Boss">Master Utan</StatTile>
+    </div>
+    <p>Toan enters the forest in a quirky demeanor, and the authors like the music here better than the one in the <Term name="Divine Beast Cave" />. The levels are called “Territories”.</p>
+
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Bird aria-hidden="true" />Getting past the owls</h3>
+      <ul class="ig-chips">
+        <li class="ig-chip"><Apple aria-hidden="true" />Red Berry</li>
+        <li class="ig-chip"><Nut aria-hidden="true" />Pointy Chestnut</li>
+        <li class="ig-chip"><Sparkles aria-hidden="true" />Shiny Stone</li>
+      </ul>
+      <p>All three can be found in each territory, dropped by clumsy but hostile monsters. At the end of each level you reach an owl and must appease it with one of the three before it lets you into the next territory. Each owl may like something different, so it’s best to get prepared.</p>
+    </div>
+
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('062')} alt="Owl eyes in the dark telling Toan to use his head to get in" width="560" height="420" loading="lazy" />
+        <figcaption>A Wise Owl at the gate.</figcaption>
+      </figure>
+      <div>
+        <ul class="ig-list">
+          <li><span>Some territories require you to find the <Term name="Moustache Key" /> to unlock doors that lead to essential <Term name="Atla" /> or other chests. It works the same way the <Term name="Bone Key" /> did in the Divine Beast Cave.</span></li>
+          <li><span>The back floors are a bit harder to find: their key item is the <Term name="Sun Dew" />. Use it in the little pool areas with a shiny leaf floating in the water.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="ig-label">Territories 1 to 8</h3>
+    <ol class="ig-ch1-floors">
+      <Floor n="1">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Atla first</li><li class="ig-chip"><Swords aria-hidden="true" />Wednesday, Thursday, Saturday</li></ul>
+        <p>First collect the Atla scattered through the level. The enemies are three days of the week. Don’t underestimate their size: they are tough and can steal your things. They’re easy to kill with <Term name="Xiao" /> equipped with the <Term name="Bandit SlingShot" />.</p>
+        <p>The <Term name="Cannibal Plant" /> can poison and “goo” you. Keep fighting until you’ve found the Red Berry, Pointy Chestnut and Shiny Stone, then pick ONE of the three for the owl and it should accept it.</p>
+      </Floor>
+      <Floor n="2">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Sunday, Wednesday, Hornet</li></ul>
+        <p><Term name="Sunday" /> and <Term name="Wednesday" /> come carrying little knives and axes, just ready for a massacre. They aren’t too hard if your weapon’s ATK is up to about 35. Seek out the three items again.</p>
+        <p>Don’t forget those Atla. You might want to start rebuilding, and you get to rendezvous with the <Term name="FliFli" /> as well.</p>
+      </Floor>
+      <Floor n="3">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />King Prickly, Tuesday</li></ul>
+        <p>Everything’s the same except you meet the <Term name="King Prickly" /> and <Term name="Tuesday" />, which can blow poison darts at you, so be careful. Look for the items, find the Atla and move on.</p>
+      </Floor>
+      <Floor n="4" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: Xiao only</li></ul>
+        <p>Very similar to the one in the Divine Beast Cave. Plunder all the chests first, then go for the bad guys, and remember you need the three items to move on.</p>
+        <p>Use the most powerful slingshot you have and add a <Term name="PlantBuster" /> to it. As you pick up one of the items, bring it to the Wise Owl and see if it’s the one it wants. If the stubborn owl doesn’t want it, keep at it.</p>
+      </Floor>
+      <Floor n="5">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Haley Holey, Mimic</li></ul>
+        <p>Nothing new: pick up the Atla and scavenge for the Red Berry and the other items. Watch out for the <Term name="Haley Holey" />: use Xiao to attack, as you can’t get close enough with <Term name="Toan" />. Your old friend <Term name="Mimic" /> is here too.</p>
+      </Floor>
+      <Floor n="6">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li><li class="ig-chip"><Swords aria-hidden="true" />Witch Illza</li></ul>
+        <p>Fight your way to the next level, gather any nice treasures and add the Atla to your collection. You may meet a <Term name="Witch Illza" />, who can pelt poison apples at you.</p>
+      </Floor>
+      <Floor n="7" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: ABS drops</li></ul>
+        <p>The authors aren’t sure whether this one is randomized, but using a weapon seems to reduce its ABS, much like one of the handicapped levels in the Divine Beast Cave. Fight sparingly and you should get through with no problem.</p>
+      </Floor>
+      <Floor n="8" hot>
+        <ul class="ig-chips">
+          <li class="ig-chip ig-ch1-warn"><Droplet aria-hidden="true" />Thirsty Limited Zone</li>
+          <li class="ig-chip ig-ch1-warn"><House aria-hidden="true" />Rebuild Cacao’s House</li>
+        </ul>
+        <p>Probably randomized as well: Toan and co. get thirsty a lot quicker, so have water jugs in stock (unless you find pools of water everywhere). Otherwise play it like any other level.</p>
+        <p><strong>Before Territory 9 you must rebuild <Term name="Cacao">Cacao’s</Term> House.</strong></p>
+      </Floor>
+    </ol>
+  </Section>
+
+  <Section title="The Killer Snake" id="toc-the-killer-snake" icon="duel">
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><House aria-hidden="true" /><span>Rebuild Cacao’s House</span></span></li>
+      <li><span class="ig-chip"><Music aria-hidden="true" /><span>Get the <Term name="Odd Tone Flute" /></span></span></li>
+      <li><span class="ig-chip"><Droplet aria-hidden="true" /><span>Re-connect Treant’s river</span></span></li>
+      <li><span class="ig-chip"><Sword aria-hidden="true" /><span>Get the <Term name="Serpent Sword" /></span></span></li>
+      <li><span class="ig-chip"><Trees aria-hidden="true" /><span>Head back to Territory 9</span></span></li>
+    </ol>
+    <p>With his house renovated, Cacao plays a song and tells how <Term name="Fudoh" /> killed the <Term name="White Tiger" />. A rumor says Fudoh was killed by the most ferocious snake of all, the <Term name="Killer Snake" />, and it can kill you if you don’t have the right weapon equipped. Cacao gives you the Odd Tone Flute, used to lure the snake out of the cave in Territory 9. Re-connect the river to Treant if you haven’t already: revitalized, it gives you the Serpent Sword in return.</p>
+
+    <ol class="ig-ch1-floors">
+      <Floor n="9" hot>
+        <ul class="ig-chips">
+          <li class="ig-chip"><Orbit aria-hidden="true" />No Atla</li>
+          <li class="ig-chip ig-ch1-warn"><Swords aria-hidden="true" />Duels</li>
+          <li class="ig-chip"><User aria-hidden="true" />Goro joins</li>
+        </ul>
+        <p>No Atla here, so something must be up. Kill the <Term name="WereWolves" /> in a quick duel. Head towards the seemingly hollow cave, whip out that wannabe-ocarina and play it to lure the Killer Snake out. Have the Serpent Sword equipped: a fairly lengthy duel with the overgrown reptile follows. Press the buttons accordingly and it should be no problem.</p>
+        <p>Toan receives the <Term name="Bone Pendant" />. Go back to Goro’s treehouse and show it to him for a cut-scene about the truth of his father: Fudoh did fall before the Killer Snake, but he did it intentionally. He wanted to do a gallant thing before he died, and the snake seemed a good opponent.</p>
+        <p>Goro hates Toan for telling him, but joins the party with a dream of his own: becoming the mighty hunter of legend. “I’ll do better than you” (than Toan, that is).</p>
+      </Floor>
+    </ol>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('048')} alt="Toan on the wooden deck of a treehouse" width="560" height="420" loading="lazy" />
+        <figcaption>Goro’s treehouse.</figcaption>
+      </figure>
+      <div>
+        <Callout title="Goro’s treehouse is now open" icon={Hammer}>Nice items are inside, such as the <Term name="Fruit of Eden" /> and a <Term name="Pocket" />. When you’re ready, return to the Wise Owl Forest and use Goro’s hammer on the tree stump.</Callout>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="The Upper Territories" id="toc-the-upper-territories" icon="floors">
+    <ol class="ig-ch1-floors">
+      <Floor n="10" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><Droplet aria-hidden="true" />Thirsty Limited Zone?</li><li class="ig-chip"><Swords aria-hidden="true" />Earth Diggers</li></ul>
+        <p>Another possibly randomized Limited Zone: the Thirst Meter whittles away quicker. If your defense isn’t high enough, the <Term name="Earth Digger">Earth Diggers</Term> can really knock your lights out.</p>
+      </Floor>
+      <Floor n="11">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect Atla</li></ul>
+        <p>Much the same: collect the Atla, slog through endless battles finding those darned items and head to the next level.</p>
+      </Floor>
+      <Floor n="12" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: Goro only</li></ul>
+        <p>Almost certainly not randomized. Goro is weak at this point, so don’t engage in too many battles. You still need the three items: pick targets at random and hope one drops what you need, as with Xiao in Territory 4.</p>
+        <p>Fight sparingly, and with Goro always use his Charge Attack; his weak blow can’t even hurt a fly.</p>
+        <Callout kind="tip" title="Bombs for Goro · tip from Stefani W." icon={Bomb}>Territory 12 is indeed a mandatory Goro zone. Since he’s so weak, it’s much MUCH easier to stock up on bombs and use them on most of the major enemies (except the <Term name="Hornet">hornets</Term>, those are fairly easy). If not, against Earth Diggers and Witch Illzas, lock on, charge your weapon and slowly approach. After the Witch Illza throws an apple, or the Earth Digger spits its ice attack, saunter up and nail it, retreat a distance and repeat. It’s easier than getting killed a billion times.</Callout>
+      </Floor>
+      <Floor n="13">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Werewolves</li></ul>
+        <p>The same pattern. You may meet those annoying <Term name="WereWolves">Werewolves</Term>; use Xiao to finish the job if you’re having trouble.</p>
+      </Floor>
+      <Floor n="14">
+        <ul class="ig-chips"><li class="ig-chip"><Sword aria-hidden="true" />Build your weapons</li><li class="ig-chip"><Gift aria-hidden="true" />Good finds</li></ul>
+        <p>If you haven’t been diligently building your weapons, now’s a good time. The authors found a <Term name="Sand Breaker" /> and a <Term name="CrysKnife" /> here, though you may not be that lucky. From here on there are no new enemies.</p>
+      </Floor>
+      <Floor n="15" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: ABS drops?</li></ul>
+        <p>Possibly a Limited Zone where striking with a weapon reduces ABS. Switch to a weapon that doesn’t matter much to you and use it to get to the next level.</p>
+      </Floor>
+      <Floor n="16" hot>
+        <ul class="ig-chips">
+          <li class="ig-chip ig-ch1-warn"><House aria-hidden="true" />Build the Mushroom House</li>
+          <li class="ig-chip"><Flower aria-hidden="true" />Moon Grass Seed</li>
+          <li class="ig-chip"><Droplet aria-hidden="true" />Sun Dew</li>
+        </ul>
+        <p>After this level you should have all the Atla pieces needed to rebuild Matataki Village. If you don’t feel like it now, at least build the <Term name="Mushroom House" />. When it’s finished, <Term name="Ro" /> and <Term name="Annie" /> ask Toan to go up the ladder.</p>
+        <p>Inside, Ro gives you the <Term name="Moon Grass Seed" />, just what you need to confront the boss. Then climb the ladder to the second floor and grab the Sun Dew in the chest. When everything is ready, return to the forest.</p>
+      </Floor>
+      <Floor n="17" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><Skull aria-hidden="true" />Master Utan’s lair</li></ul>
+        <p>Plant the Moon Grass Seed in the fertile soil and speed its growth with the Sun Dew. Now you have access to <Term name="Master Utan">Master Utan’s</Term> lair: meet the overgrown ape-dude who would love to pick your sweatsocks for some love interest.</p>
+      </Floor>
+    </ol>
+  </Section>
+
+  <Section title="Back Rooms" id="toc-back-rooms" icon="key">
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('072')} alt="Toan beside a pool of water in the forest" width="560" height="420" loading="lazy" />
+        <figcaption>A forest pool.</figcaption>
+      </figure>
+      <div>
+        <p>Like the Divine Beast Cave, the back rooms are pretty much the same as the dungeon: you’ll find uncommon treasures, and the monsters are a bit more vicious. The <Term name="Sun Dew" /> is harder to find, but still worthwhile to hunt for.</p>
+      </div>
+    </div>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Droplet aria-hidden="true" /><span>Find the <Term name="Sun Dew" /></span></span></li>
+      <li><span class="ig-chip"><MapIcon aria-hidden="true" /><span>Look for a small pool with a dock on the left</span></span></li>
+      <li><span class="ig-chip"><Flower aria-hidden="true" /><span>Use it on the leaf: it becomes a life-size boat</span></span></li>
+      <li><span class="ig-chip"><KeyRound aria-hidden="true" /><span>Sail into the back rooms</span></span></li>
+    </ol>
+  </Section>
+
+  <Section title="Boss Fight: Master Utan" id="toc-boss-fight-master-utan" icon="boss" class="ig-boss">
+    <div class="ig-boss-hero">
+      <div class="ig-boss-intro">
+        <div class="ig-boss-def">
+          <p class="ig-boss-shield"><Shield aria-hidden="true" /><strong>25+</strong><span>DEF</span></p>
+          <div>
+            <h3 class="ig-label">Before you head off</h3>
+            <p>Have defense above 25 for each character, so you can take more damage.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ig-boss-intro">
+        <p>Rebuild Matataki to 100% in all three categories first: <Term name="Goro" /> receives the <Term name="Battle Ax" /> from Treant, and you can get a <Term name="Turtle Shell" /> from <Term name="Couscous" />. See <a href={`${baseUrl}/guide/matataki1`}>Rebuilding Help</a>.</p>
+        <p>To beat bosses you need a lot of interaction with your allies. Toan and Goro make a good duo here.</p>
+      </div>
+    </div>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase ig-boss-phase--goro">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><Hammer aria-hidden="true" />Goro</p>
+        <h4><Axe aria-hidden="true" />Smash his feet</h4>
+        <p>Use Goro and his chunky weapon on Utan’s feet.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Sword aria-hidden="true" />Slash him</h4>
+        <p>Switch to Toan and slash him, like you did with <Term name="Dran" />, until Utan starts his rampage again.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><Crosshair aria-hidden="true" />Opening</p>
+        <h4><Swords aria-hidden="true" />He sits down</h4>
+        <p>When he sits down, give him an extra blow or two.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Keep it up and he should go down.</span></p>
+
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Wrench aria-hidden="true" />Trouble with his feet?</h3>
+        <p>Give Goro a <Term name="Stamina Potion" /> or <Term name="Dran's Feather" /> to boost his speed and power a bit. Even better if you’ve got his Battle Ax.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Nut aria-hidden="true" />Seed spray</h3>
+        <p>The most annoying thing: he takes a handful of seeds from the nearest tree, stuffs them in his mouth and spits them out at 100 MPH. They’re rather hard to dodge.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Brownboo Village" id="toc-brownboo-village" icon="spirit">
+    <p>Defeated, the forest guardian snaps out of his trance, like Dran. To show his sincerity he removes the boulder blocking the path to <Term name="Brownboo Village" />, then dozes off into a deep slumber. The exit leads to the village of the <Term name="Moon People" />, which becomes part of your world map.</p>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('085')} alt="A village over water at night, lit by fireflies" width="560" height="420" loading="lazy" />
+        <figcaption>Brownboo Village.</figcaption>
+      </figure>
+      <div>
+        <Timeline>
+          <Beat icon={Sparkles} title="Arrival">A radiant village filled with fireflies dancing in the air. A villager informs the chief of your arrival, and they decide to use the same plan again. (They sorta remind you of FFIX’s Vivi.)</Beat>
+          <Beat icon={Nut} title="Conked">Head to the western part of town and you’re conked on the head by a giant chestnut or something. You come to in a pretty bad predicament.</Beat>
+          <Beat icon={Skull} title="The crystal">Toan tries to warn them about the <Term name="Dark Genie" />, to no avail, until another member of the tribe urges the chief to see the crystal. A cut-scene shows the Genie’s castle (it looks like Ultimecia’s from FFVIII), where he kicks back and puffs on a cigar.</Beat>
+          <Beat icon={Moon} title="The plan">The tribe’s own magic has whittled away over time, so they plan for you to go to the moon. You need the <Term name="Moon Orb" />, and it’s in the next destination: <Term name="Queens" />, now a point on your map.</Beat>
+        </Timeline>
+      </div>
+    </div>
+  </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

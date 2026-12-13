@@ -839,3 +839,22 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-village-times li>svg{width:1.4rem;height:1.4rem;color:#f6e7b4}
 .ig-village-times strong{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#e6c872}
 .ig .ig-village-note{font-size:.95rem;color:#bdb6dc}
+
+/* ---------- Walkthrough: more fighters and phases in a boss loop, and the data table ---------- */
+
+.ig-boss-phase--goro{--who:#8fd18a}
+.ig-boss-phase--ruby{--who:#ff7f9c}
+.ig-boss-phase--ungaga{--who:#e6c872}
+.ig-boss-loop--stack{grid-template-columns:minmax(0,1fr);gap:2.25rem}
+.ig-boss-loop--stack .ig-boss-phase{align-items:stretch}
+.ig-boss-loop--stack .ig-boss-phase h4,.ig-boss-loop--stack .ig-boss-who{align-self:center}
+.ig-boss-loop--stack .ig-boss-phase>p{text-align:left}
+.ig-boss-loop--stack .ig-boss-phase:not(:last-child)::after{top:auto;bottom:-.9rem;right:auto;left:50%;margin-left:-.3rem;transform:rotate(135deg)}
+
+.ig .ig-table{width:100%;margin:0;border-collapse:separate;border-spacing:0;border:1px solid rgba(230,200,114,.35);border-radius:12px;overflow:hidden;font-size:.95rem;color:#d9d4ee}
+.ig .ig-table th,.ig .ig-table td{padding:.5rem .75rem;text-align:left;vertical-align:top;border:0;border-top:1px solid rgba(177,162,230,.18)}
+.ig .ig-table thead th{border-top:0;background:rgba(83,56,160,.45);font:600 .72rem 'Cinzel',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#f6e7b4}
+.ig .ig-table tbody th{font:700 1rem 'Cinzel',Georgia,serif;color:#f6e7b4;white-space:nowrap}
+.ig .ig-table tbody tr:nth-child(odd){background:rgba(11,9,25,.45)}
+.ig .ig-table tbody tr.ig-table-hot{background:rgba(150,116,44,.28)}
+@container (max-width:40rem){.ig .ig-table{font-size:.82rem}.ig .ig-table th,.ig .ig-table td{padding:.4rem .4rem}.ig .ig-table thead th{letter-spacing:.04em;font-size:.65rem}.ig .ig-table tbody th{font-size:.85rem}}

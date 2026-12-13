@@ -1,0 +1,17 @@
+---
+/* One floor of a dungeon ladder (.ig-ch1-floors): a round badge on the gold spine beside its panel. */
+interface Props {
+  /** The floor number on the badge. */
+  n: string | number;
+  /** Gold badge: a duel, a Limited Zone or something required. */
+  hot?: boolean;
+}
+const { n, hot } = Astro.props;
+---
+
+<li class:list={{ 'ig-ch1-hot': hot }}>
+  <span class="ig-ch1-badge">{n}</span>
+  <div class="ig-panel ig-card">
+    <slot />
+  </div>
+</li>

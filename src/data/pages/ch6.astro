@@ -1,0 +1,155 @@
+---
+import {
+  Bird, Crosshair, DoorOpen, Feather, Flame, Gem, Hand, Hourglass, KeyRound, Layers, Lightbulb, Orbit, Repeat,
+  Shield, Skull, Store, Sword, User, Wand, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+import Timeline from '../../components/ig/Timeline.astro';
+import Beat from '../../components/ig/Beat.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
+/* Years ago, new monsters [name, ABS], comment, gold row. */
+type Row = { years: number; monsters?: [string, number][]; none?: string; note?: string; hot?: boolean };
+const chest = 'There was a weapon chest on this level.';
+const rows: Row[] = [
+  { years: 5, monsters: [['Evil Bat', 4], ['Curse Dancer', 5], ['Dark Flower', 5]], note: 'This was a Limited Level (ABS Down) in the authors’ game.', hot: true },
+  { years: 18, monsters: [['Billy', 6]], note: 'This was a Limited Level (Thirst) in the authors’ game.', hot: true },
+  { years: 23, monsters: [['Living Armor', 6]], note: chest },
+  { years: 38, monsters: [['Mimic', 6]] },
+  { years: 51, monsters: [['Rash Dasher', 6]] },
+  { years: 66, monsters: [['Club', 6]], note: chest },
+  { years: 102, monsters: [['Heart', 6]] },
+  { years: 109, monsters: [['Diamond', 6]] },
+  { years: 122, monsters: [['Spade', 6]], note: chest },
+  { years: 140, monsters: [['Joker', 6]] },
+  { years: 151, none: 'None' },
+  { years: 162, monsters: [['King Mimic', 18]] },
+  { years: 205, monsters: [['Lich', 12]] },
+  { years: 208, monsters: [['Blizzard', 8]], note: chest },
+  { years: 213, monsters: [['Alexander', 15]] },
+  { years: 225, monsters: [['Black Dragon', 20]] },
+  { years: 238, none: 'No new monsters for the rest of the dungeon.', note: chest },
+  { years: 249, note: 'This was a Limited Level (Thirst) in the authors’ game.', hot: true },
+  { years: 300, note: 'Always a Limited Level: Xiao only.', hot: true },
+  { years: 310, note: 'Always a Limited Level: Goro only.', hot: true },
+  { years: 322, note: 'Always a Limited Level: Ruby only.', hot: true },
+  { years: 340, note: 'Always a Limited Level: Ungaga only.', hot: true },
+  { years: 356, note: 'Always a Limited Level: Osmond only.', hot: true },
+  { years: 382, note: chest },
+];
+---
+
+<div class="ig">
+  <Section title="Dark Heaven Castle" id="toc-dark-heaven-castle" icon="dungeon">
+    <Timeline>
+      <Beat icon={Bird} title="The approach">The cinema continues with the approach to <Term name="Dark Heaven Castle" /> and a talk between the <Term name="Fairy King">Faerie King</Term> and <Term name="Seda" /> that reveals a bit more of the story behind the <Term name="Dark Genie" />.</Beat>
+      <Beat icon={Flame} title="Sun Giant vs. Dark Genie">Outside, the battle ends with the <Term name="Sun Giant" /> blasting the Dark Genie.</Beat>
+      <Beat icon={Skull} title="General Flag">Toan and his allies think they’ve won, until <Term name="Colonel Flag">General Flag</Term> explains that what they destroyed was simply a mouse infused with a small amount of the true Genie’s power. The true Dark Genie is inside Flag, and he destroys the Sun Giant.</Beat>
+      <Beat icon={Zap} title="A ruined body">Using such great power ruins Flag’s body; the Genie abandons it and heads back inside the castle.</Beat>
+      <Beat icon={Feather} title="Rescue">Toan and <Term name="Osmond" /> are rescued by <Term name="Dran" /> and dropped off in the castle courtyard. Dran says to hurry inside and confront the Genie while he is weakened.</Beat>
+      <Beat icon={Hourglass} title="The Gallery of Time">Inside, Toan talks to Seda and learns more about the creation of the Dark Genie and Seda’s involvement. Seda opens the <Term name="Gallery of Time" /> and tells Toan to find the fragments of his memory left inside and return to the past to stop the events that led to the Genie’s creation. Sounds easy enough.</Beat>
+    </Timeline>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('005')} alt="Close-up of a grinning purple face with pointed ears" width="560" height="420" loading="lazy" />
+        <figcaption>The Dark Genie.</figcaption>
+      </figure>
+      <div>
+        <p>You rush through the portal and find yourself on the first floor of the Gallery of Time, heading towards your final confrontation with the Dark Genie.</p>
+        <Callout title="The Faerie King’s shop" icon={Store}>When you exit the Gallery, the Faerie King is outside in the hall with a shop: healing items, attachments and even gems at the low price of 3000 each.</Callout>
+      </div>
+    </div>
+    <Callout title="Are your weapons ready?" icon={Sword}>The dungeon should be fairly simple if you’ve built up one long-range and one short-range fighter, each with attack and magic above 100. If not, take the time now: the last boss is one of the more challenging in the game.</Callout>
+  </Section>
+
+  <Section title="Gallery of Time" id="toc-gallery-of-time" icon="kingdom">
+    <div class="ig-stats">
+      <StatTile icon={KeyRound} label="Level key">Clock Hands</StatTile>
+      <StatTile icon={DoorOpen} label="Locked doors">Pitchdark Key</StatTile>
+      <StatTile icon={Layers} label="Back floors">Flapping Duster</StatTile>
+      <StatTile icon={Skull} label="Boss">Dark Genie</StatTile>
+    </div>
+    <p>A random monster drops the <Term name="Clock Hands" /> when defeated. The <Term name="Pitchdark Key" /> opens the locked doors. The <Term name="Flapping Duster" /> is very rare: the authors found one in the whole dungeon. The levels are mostly normal, randomized ones, so here they are in a short format. Every level is a normal one unless marked gold.</p>
+    <table class="ig-table">
+      <thead><tr><th scope="col">Years ago</th><th scope="col">New monsters (ABS)</th><th scope="col">Comments</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class={r.hot ? 'ig-table-hot' : undefined}>
+            <th scope="row">{r.years}</th>
+            <td>
+              {r.monsters?.map(([name, abs], i) => <Fragment>{i > 0 && ', '}<Term name={name} />{` (${abs})`}</Fragment>)}
+              {r.none ?? (r.monsters ? '' : '–')}
+            </td>
+            <td>{r.note}</td>
+          </tr>
+        ))}
+        <tr class="ig-table-hot">
+          <th scope="row">400</th>
+          <td colspan="2"><strong>Night of the Incident.</strong> The final level, only accessible after you have collected all the Georama Parts and viewed all of Seda’s reconstructed memories. Be prepared for a tough battle before coming down: the Dark Genie will be the toughest enemy you have faced, even with powerful weapons.</td>
+        </tr>
+      </tbody>
+    </table>
+  </Section>
+
+  <Section title="Boss Fight: Dark Genie" id="toc-boss-fight-dark-genie" icon="boss" class="ig-boss">
+    <ol class="ig-boss-loop ig-boss-loop--stack">
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><Gem aria-hidden="true" />Match the element</p>
+        <h4><Hand aria-hidden="true" />Phase One: the hands</h4>
+        <p>The Genie’s hands come up out of the floor to attack. Each is only vulnerable to one type of element at a time, never the same as the other hand’s. The gem on the back of a hand shows which, and it only changes when he crosses his hands across his chest and folds his wings in close.</p>
+        <p>Face him, watch which hand he thrusts into the ground and note its gem: then you know when to dodge and which element to set active. The hands take a few thousand points of damage, so be patient.</p>
+        <p>The only damage you should take here is from an almost invisible attack that does around 20 to 30 points and cannot be avoided. If you don’t want to keep changing elements, remove all elemental affinities from the weapon: less damage, but less hassle.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ruby">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Wand aria-hidden="true" />Ranged</p>
+        <h4><Crosshair aria-hidden="true" />Phase Two: the head</h4>
+        <p>He now switches randomly between a powerful beam from his head and the unavoidable attack. Dodge the beam to the side and immediately shoot his head with <Term name="Ruby" /> (or your most powerful ranged attacks).</p>
+        <p>If he keeps using the unavoidable attack, just target his head and fire at will until it’s defeated or he uses the beam again. Keep yourself healed up.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><Orbit aria-hidden="true" />Target the orb</p>
+        <h4><Skull aria-hidden="true" />Phase Three: final form</h4>
+        <p>He shifts to a final form like a big insect and summons two demonic guards. Kill the guards and he opens his mouth to expose an orb, which you must target to damage him. If you don’t kill them, he WILL still open his mouth at random. There are a couple of ways to fight this stage.</p>
+        <p><strong>The beam:</strong> his deadliest attack yet, it tracks you across the screen. Run in a circle away from it and then towards the side of his body. One hit won’t kill you but leaves you severely injured on the ground: have a <Term name="Premium Chicken" /> in an active item slot and use it as soon as you’re back on your feet. Mistime it while the beam is still active and you die; no character can take two hits.</p>
+        <p><strong>The waves:</strong> power travelling over the ground, seemingly only after you hit the gem in his mouth; fairly easy to dodge.</p>
+        <p>Don’t take this form lightly. The authors recommend at least nine Premium Chickens in the active item slot, plus a few <Term name="Stand-in Powder">stand-in</Term> and <Term name="Revival Powder">revive powders</Term> in case your fighter goes down.</p>
+      </li>
+    </ol>
+    <Callout kind="tip" title="The unavoidable attack · thanks to tempt amn and Kevin" icon={Lightbulb}>Use a <Term name="Stamina Potion" /> to “avoid” any damage when the Genie casts it. You’ll still get knocked down, but you’ll lose no HP.</Callout>
+
+    <h3 class="ig-label ig-boss-title">Having problems?</h3>
+    <p>You probably have weaker weapons and should build them up before taking on the final battle. You can win with weaker ones, but expect a longer fight and prepare accordingly.</p>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><User aria-hidden="true" />Toan</h3>
+        <p>Should have a strong weapon by now. He has the easiest time in phase one with an attack rating over 200, magic over 100 and high ratings in all the elements.</p>
+        <p>The authors’ <Term name="Chronicle Sword" />, everything maxed except attack at 220, took out the hands in around six hits.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Wand aria-hidden="true" />Ruby</h3>
+        <p>Phase two needs long-range attacks to hit his head, and phase three is much easier with someone who can attack from range.</p>
+        <p>The authors’ Ruby had the <Term name="Secret Armlet" />, all stats maxed except magic at about 240. With Holy active, the head took four hits from the back of the room and the final form five from medium range.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="After the Battle" id="toc-after-the-battle" icon="sun">
+    <p>Defeat the Dark Genie and you’ll view the end game cinema. No details here: you’ll have to beat him and see the ending for yourself.</p>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Shield aria-hidden="true" /><span>Watch all of the credits</span></span></li>
+      <li><span class="ig-chip"><Repeat aria-hidden="true" /><span>Let the game save the cleared flag to your memory card</span></span></li>
+      <li><span class="ig-chip"><DoorOpen aria-hidden="true" /><span>The <Term name="Demon Shaft" /> opens</span></span></li>
+    </ol>
+    <p>The Demon Shaft is open on any game where you’ve reached Dark Heaven Castle: a 100-level dungeon with most of the enemies from all the other dungeons and a small selection of new ones. See <a href={`${baseUrl}/guide/demon`}>the Demon Shaft</a> for a brief summary.</p>
+  </Section>
+
+  <p class="ig-credit">Screenshot via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

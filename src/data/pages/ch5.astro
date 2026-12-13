@@ -1,0 +1,162 @@
+---
+import {
+  Beer, Bomb, Box, Crosshair, Footprints, Gem, Hammer, Moon, Orbit, Repeat, Rocket, Skull, Store, Swords, Ticket,
+  TriangleExclamationPoint, User,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+import Floor from '../../components/ig/Floor.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="ig">
+  <Section title="Yellow Drops" id="toc-yellow-drops" icon="village">
+    <p>After a brief cinema showing the trip to the moon and <Term name="Toan" /> meeting a couple of the <Term name="Moon People" />, you’re back in control to explore the town of <Term name="Yellow Drops" />. Make a quick trip around to get a feel for the layout.</p>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Box aria-hidden="true" />Samba</h3>
+        <p><Term name="Samba" /> takes care of storing your items in this town.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Store aria-hidden="true" />Ledan’s shop</h3>
+        <p>Inside the house <Term name="Jive" /> is standing outside.</p>
+      </div>
+    </div>
+    <p>Then go inside the large central building to meet <Term name="Ledan" />. He tells you the boss has gone across the <Term name="Moon Sea" /> to enter the games at the <Term name="Coliseum" />, and you’re shown to the entrance of the Moon Sea. Ledan heads back into town; his shop is open from now on and is a good place to stock up. Once you’re stocked, head out.</p>
+    <Callout title="Give the Clay Doll to Marnia" icon={Gem}>Give the <Term name="Clay Doll" /> to <Term name="Marnia" />, standing beside the stone arch at the end of the path you start on when you regain control after the trip to the moon. She gives you a unique gem, <Term name="Sun Stone">Sun</Term>, which adds several stat bonuses when attached to a weapon.</Callout>
+  </Section>
+
+  <Section title="The Moon Sea" id="toc-the-moon-sea" icon="moon">
+    <div class="ig-stats">
+      <StatTile icon={Moon} label="Craters">No. 1 to 15</StatTile>
+      <StatTile icon={Bomb} label="Way on">Gun Powder</StatTile>
+      <StatTile icon={User} label="New ally">Osmond, No. 8</StatTile>
+      <StatTile icon={Skull} label="Boss">Minotaur Joe</StatTile>
+    </div>
+    <ul class="ig-list">
+      <li><span>Unlike any previous dungeon: the paths and rooms are the surface of the moon, wide open with no walls. Missiles can travel where walls would normally block them, which makes long-range monsters more dangerous.</span></li>
+      <li><span>A “normal” level below has no story elements or special events, though it can still be a Limited Zone. The number of Atla per level is random, as before.</span></li>
+      <li><span>To move between levels you need <Term name="Gun Powder" />, dropped by one of the monsters when it dies.</span></li>
+      <li><span>The drawbridges need the <Term name="Handle" />. The Back Levels are reached with the <Term name="Bravery Launch" />, a rare item found in chests.</span></li>
+    </ul>
+
+    <h3 class="ig-label">Craters 1 to 8</h3>
+    <ol class="ig-ch1-floors">
+      <Floor n="1">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Hellpockle, Witch Hellza, Moon Bug</li></ul>
+        <p>Get used to the new surroundings. The <Term name="Hellpockle" />, <Term name="Witch Hellza" /> and <Term name="Moon Bug" /> go down fairly easily if you’ve built up at least one melee and one long-range fighter. Explore, collect all the <Term name="Atla" /> and chests, then activate the big cannon to reach the next crater.</p>
+      </Floor>
+      <Floor n="2">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Space Gyon</li></ul>
+        <p>Same goals: collect all the Atla and treasure. The <Term name="Space Gyon" /> can be annoying but isn’t very dangerous.</p>
+      </Floor>
+      <Floor n="3">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Mimics from here</li></ul>
+        <p>A normal level with the same monsters as the previous one. <Term name="Mimic">Mimics</Term> may show up from level three on: remember that when opening chests.</p>
+      </Floor>
+      <Floor n="4">
+        <p>Also a normal level with the same roster. Collect the Atla and treasure and continue.</p>
+      </Floor>
+      <Floor n="5">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Moon Diggers</li></ul>
+        <p>Get your butt moving and collect the Atla and treasure. The monsters now include the <Term name="Moon Digger">Moon Diggers</Term>, very annoying and possibly dangerous.</p>
+      </Floor>
+      <Floor n="6">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: White Fangs</li></ul>
+        <p>The <Term name="White Fang">White Fangs</Term> start appearing: upgraded <Term name="WereWolves">Werewolves</Term>, and just as easy to defeat.</p>
+      </Floor>
+      <Floor n="7">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Vulcans, immune to fire</li></ul>
+        <p>A normal level. The <Term name="Vulcan">Vulcans</Term> are a more powerful version of the <Term name="Dune">Dunes</Term> of the <Term name="Sun & Moon Temple" />, and are immune to fire.</p>
+      </Floor>
+      <Floor n="8" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><User aria-hidden="true" />Osmond joins</li></ul>
+        <p>The first time you visit, you meet <Term name="Osmond" />, the boss of the moon people. He takes you back to Yellow Drops, explains why he is going to the Coliseum, then joins as your final ally.</p>
+        <p>When you return, switch to Osmond, move past the large gap to the cannon and use it to reach the next level.</p>
+      </Floor>
+    </ol>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={`${baseUrl}/osmond.jpg`} alt="Osmond, a small figure in goggles and a striped scarf, pointing upward" width="1280" height="720" loading="lazy" />
+        <figcaption>Osmond, boss of the moon people.</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section title="The Far Craters" id="toc-the-far-craters" icon="floors">
+    <ol class="ig-ch1-floors">
+      <Floor n="9">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />First King Mimic</li></ul>
+        <p>A normal level. The authors found the first <Term name="King Mimic" /> here, so be careful opening big chests from now on.</p>
+      </Floor>
+      <Floor n="10">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Titans</li></ul>
+        <p>More of the same. The <Term name="Titan">Titans</Term> join: slow enemies that attack just like the <Term name="Golem">Golems</Term> and <Term name="Steel Giant">Steel Giants</Term> of the previous dungeon.</p>
+      </Floor>
+      <Floor n="11" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: Osmond only</li></ul>
+        <p>Probably the most annoying level of the whole dungeon: chances are you haven’t had the time (or inclination) to build up Osmond’s weapons, and he is very weak.</p>
+        <p>Best: buy several bombs and use them on every enemy until you find the Gun Powder. You could also buy one of the guns from Ledan’s shop and fight, but be prepared to use a lot of <Term name="Repair Powder">repair powders</Term>.</p>
+      </Floor>
+      <Floor n="12">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Crescent Barons</li></ul>
+        <p>Back to the normal routine. The roster now includes the <Term name="Crescent Baron">Crescent Barons</Term>, with good long- and short-range attacks.</p>
+      </Floor>
+      <Floor n="13">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />New: Arthur</li></ul>
+        <p><Term name="Arthur" /> appears: probably the most powerful enemy on the Moon Sea, and one of the fastest. Collect the Atla and treasure; only one more level stands between Toan and the Coliseum.</p>
+      </Floor>
+      <Floor n="14" hot>
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Last Sun Giant parts</li><li class="ig-chip ig-ch1-warn"><Hammer aria-hidden="true" />Leave and rebuild</li></ul>
+        <p>Collecting the Atla here gives the last parts to build the <Term name="Sun Giant" />. Then fire the cannon and leave the dungeon for the time being.</p>
+        <p>Go back to the <a href={`${baseUrl}/guide/moonfac1`}>Moon Factory</a> and finish rebuilding the Sun Giant. Only one piece will be missing from its chest, the <Term name="Sun Sphere" /> (a.k.a. Pez Sphere). It is the prize at the Coliseum, and you should now have the ticket required to enter. Stock up well, then head there.</p>
+      </Floor>
+      <Floor n="15" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><Ticket aria-hidden="true" />The Coliseum</li></ul>
+        <p>A <Term name="Hellpockle" /> dressed in red stands outside the gates. Walk up and use the ticket, and he opens the doors. Only one combatant is left inside, and it seems he’s never been defeated. Time to change that.</p>
+      </Floor>
+    </ol>
+  </Section>
+
+  <Section title="Boss Fight: Minotaur Joe" id="toc-boss-fight-minotaur-joe" icon="boss" class="ig-boss">
+    <p>The hardest-hitting boss up to this point... but he should never even get to attack unless you get careless. Select your strongest fighter.</p>
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Strongest</p>
+        <h4><Footprints aria-hidden="true" />Line up a barrel</h4>
+        <p>Move around the ring until one of the barrels is between you and <Term name="Minotaur Joe">Joe</Term>.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Beer aria-hidden="true" />He drinks</p>
+        <h4><Crosshair aria-hidden="true" />One hit</h4>
+        <p>He stops, picks up the barrel and starts drinking. That’s your cue: move in and land one attack.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Strongest</p>
+        <h4><Footprints aria-hidden="true" />Dodge away</h4>
+        <p>Dodge back from Joe and find another barrel.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Repeat until he dies.</span></p>
+    <p>With this pattern you should be able to defeat Joe without taking any damage.</p>
+  </Section>
+
+  <Section title="The Sun Giant" id="toc-the-sun-giant" icon="sun">
+    <p>After you defeat Minotaur Joe you’re taken outside.</p>
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Orbit aria-hidden="true" /><span>Place the <Term name="Sun Sphere" /> in the Moon Giant’s chest at the Moon Factory</span></span></li>
+      <li><span class="ig-chip"><Footprints aria-hidden="true" /><span>Go back into walk mode on the factory floor</span></span></li>
+      <li><span class="ig-chip"><User aria-hidden="true" /><span><Term name="Osmond" /> holds a mission briefing</span></span></li>
+      <li><span class="ig-chip"><Store aria-hidden="true" /><span>Stock up on supplies</span></span></li>
+      <li><span class="ig-chip"><Rocket aria-hidden="true" /><span>Tell Osmond you’re ready</span></span></li>
+    </ol>
+    <p>Osmond tells you to let him know when you’re ready for the attack on <Term name="Dark Heaven Castle" />. When you do, a cinema shows the Sun Giant taking off for the final confrontation with the <Term name="Dark Genie" />.</p>
+  </Section>
+</div>

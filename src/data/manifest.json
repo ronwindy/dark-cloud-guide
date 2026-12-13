@@ -116,37 +116,79 @@
       "id": "ch2",
       "title": "Chapter Two: Matataki Village & Wise Owl Forest",
       "group": "Walkthrough",
-      "file": "ch2.txt"
+      "file": "ch2.astro",
+      "lead": { "icon": "book", "text": "Seventeen territories of owls, a snake, and Master Utan." },
+      "toc": [
+        { "id": "toc-matataki-village", "title": "Matataki Village", "icon": "house" },
+        { "id": "toc-wise-owl-forest", "title": "Wise Owl Forest", "icon": "trees" },
+        { "id": "toc-the-killer-snake", "title": "The Killer Snake", "icon": "alert" },
+        { "id": "toc-the-upper-territories", "title": "The Upper Territories", "icon": "layers" },
+        { "id": "toc-back-rooms", "title": "Back Rooms", "icon": "key" },
+        { "id": "toc-boss-fight-master-utan", "title": "Boss Fight: Master Utan", "icon": "skull" },
+        { "id": "toc-brownboo-village", "title": "Brownboo Village", "icon": "crown" }
+      ]
     },
     {
       "id": "ch3",
       "title": "Chapter Three: Queens & the Shipwreck",
       "group": "Walkthrough",
-      "file": "ch3.txt"
+      "file": "ch3.astro",
+      "lead": { "icon": "book", "text": "A sunken ship, a new ally, and the Ice Queen." },
+      "toc": [
+        { "id": "toc-queens", "title": "Queens", "icon": "waves" },
+        { "id": "toc-the-shipwreck", "title": "The Shipwreck", "icon": "ship" },
+        { "id": "toc-the-lower-layers", "title": "The Lower Layers", "icon": "layers" },
+        { "id": "toc-back-rooms", "title": "Back Rooms", "icon": "key" },
+        { "id": "toc-boss-fight-la-saia", "title": "Boss Fight: La Saia", "icon": "skull" }
+      ]
     },
     {
       "id": "ch4",
       "title": "Chapter Four: Muska Lacka & Sun and Moon Temple",
       "group": "Walkthrough",
-      "file": "ch4.txt"
+      "file": "ch4.astro",
+      "lead": { "icon": "book", "text": "Desert heat, eighteen temple levels, and a cursed coffin." },
+      "toc": [
+        { "id": "toc-muska-lacka", "title": "Muska Lacka", "icon": "sun" },
+        { "id": "toc-sun-moon-temple", "title": "Sun & Moon Temple", "icon": "landmark" },
+        { "id": "toc-the-lower-levels", "title": "The Lower Levels", "icon": "layers" },
+        { "id": "toc-boss-fight-the-kings-curse", "title": "Boss Fight: The King’s Curse", "icon": "skull" },
+        { "id": "toc-to-the-moon", "title": "To the Moon", "icon": "moon" }
+      ]
     },
     {
       "id": "ch5",
       "title": "Chapter Five: Yellow Drops & the Moon Sea",
       "group": "Walkthrough",
-      "file": "ch5.txt"
+      "file": "ch5.astro",
+      "lead": { "icon": "book", "text": "Craters, cannons, and a minotaur with a drinking habit." },
+      "toc": [
+        { "id": "toc-yellow-drops", "title": "Yellow Drops", "icon": "house" },
+        { "id": "toc-the-moon-sea", "title": "The Moon Sea", "icon": "moon" },
+        { "id": "toc-the-far-craters", "title": "The Far Craters", "icon": "layers" },
+        { "id": "toc-boss-fight-minotaur-joe", "title": "Boss Fight: Minotaur Joe", "icon": "skull" },
+        { "id": "toc-the-sun-giant", "title": "The Sun Giant", "icon": "sun" }
+      ]
     },
     {
       "id": "ch6",
       "title": "Chapter Six: Dark Heaven Castle & Gallery of Time",
       "group": "Walkthrough",
-      "file": "ch6.txt"
+      "file": "ch6.astro",
+      "lead": { "icon": "book", "text": "The castle, a journey back through 400 years, and the last fight." },
+      "toc": [
+        { "id": "toc-dark-heaven-castle", "title": "Dark Heaven Castle", "icon": "castle" },
+        { "id": "toc-gallery-of-time", "title": "Gallery of Time", "icon": "hourglass" },
+        { "id": "toc-boss-fight-dark-genie", "title": "Boss Fight: Dark Genie", "icon": "skull" },
+        { "id": "toc-after-the-battle", "title": "After the Battle", "icon": "sun" }
+      ]
     },
     {
       "id": "demon",
       "title": "Bonus Dungeon: The Demon Shaft",
       "group": "Walkthrough",
-      "file": "demon.txt"
+      "file": "demon.astro",
+      "lead": { "icon": "book", "text": "One hundred floors for those who have beaten the game." }
     },
     {
       "id": "norune",

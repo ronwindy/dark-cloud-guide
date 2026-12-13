@@ -1,0 +1,50 @@
+---
+import { DoorOpen, Droplet, Gem, HeartPulse, KeyRound, Layers, Skull, Swords, Wrench } from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+---
+
+<div class="ig">
+  <Section title="The Demon Shaft" id="toc-the-demon-shaft" icon="dungeon">
+    <p>The <Term name="Demon Shaft" /> is your reward for beating the game: a massive one hundred level dungeon filled with treasure and beefed-up versions of the enemies you faced throughout the game, as well as a few new faces. The authors don’t give a walkthrough, only hints and tips on what to expect and how to prepare.</p>
+    <div class="ig-stats">
+      <StatTile icon={Layers} label="Levels">100</StatTile>
+      <StatTile icon={KeyRound} label="Way down">Black Knight Crest</StatTile>
+      <StatTile icon={DoorOpen} label="Locked gates">Silver Key</StatTile>
+      <StatTile icon={Gem} label="Back floors">Crystal Eye</StatTile>
+    </div>
+    <p>The <Term name="Black Knight Crest" /> opens the way down, the <Term name="Silver Key" /> opens the locked gates, and the <Term name="Crystal Eye" /> opens the way to the back floor on any level.</p>
+  </Section>
+
+  <Section title="Survival Tips" id="toc-survival-tips" icon="tip">
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Swords aria-hidden="true" />Every level</h3>
+        <p>There seem to be no Limited Levels, and of course no Atla. Fight until you get the key down, collect all the treasure and avoid combat unless you need to level up a weapon.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Skull aria-hidden="true" />Every 20 levels</h3>
+        <p>The monsters and the dungeon itself change: new monsters are added, and some old ones change their elemental strengths and weaknesses.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Wrench aria-hidden="true" />Weapon wear</h3>
+        <p>The monsters can really drain weapon hit points when you attack with melee weapons. If you use <Term name="Toan" />, <Term name="Goro" /> or <Term name="Ungaga" />, put auto <Term name="Repair Powder">repair powder</Term> in one of your active item slots so you don’t lose your favorite weapon.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><HeartPulse aria-hidden="true" />Healing</h3>
+        <p>Enemies do more damage than anything in the previous dungeons, so bring healing items.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Droplet aria-hidden="true" />Water</h3>
+        <p>Bring a normal supply of water in case you run into a long stretch of levels without underground springs.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Floor 100" id="toc-floor-100" icon="boss">
+    <p>The boss on the 100th level should be easy compared to the <Term name="Dark Genie" />; the authors meant to add strategies for him in a later update. The new monsters shouldn’t pose any challenge you can’t overcome, and the authors don’t plan on adding them to the bestiary.</p>
+    <Callout kind="reward" title="Reward for completing the dungeon">The <Term name="Chronicle2 Sword" />.</Callout>
+  </Section>
+</div>

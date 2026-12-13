@@ -1,0 +1,223 @@
+---
+import {
+  Anchor, Droplet, Fish, Flame, Gift, House, KeyRound, Music, Orbit, Repeat, Shield, Ship, Skull, Snowflake,
+  Sparkles, Sword, Swords, TriangleExclamationPoint, User, Wand, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import StatTile from '../../components/ig/StatTile.astro';
+import Floor from '../../components/ig/Floor.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+---
+
+<div class="ig">
+  <Section title="Queens" id="toc-queens" icon="pond">
+    <p>Like all the other villages you’ve passed through, <Term name="Queens" /> is empty ground here, there and everywhere. It’s a nice seaside village that evolved from a regal city into a commerce province full of merchants and thieves. Except there are none at this point.</p>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('093')} alt="Toan meeting a surprised merchant on the docks" width="560" height="420" loading="lazy" />
+        <figcaption>Meeting Rando.</figcaption>
+      </figure>
+      <div>
+        <p>From the entrance, run toward the vague image of a ship in the distance. Toan reaches the docks and surprisingly finds another human being: meet <Term name="Rando" />, a local merchant who just happens to have escaped the <Term name="Dark Genie">Dark Genie’s</Term> carnage.</p>
+        <p>He takes you to the only shop in town, his. Over a chat about the Genie, Rando discloses information about a sunken ship that holds all the goodies of the merchants, including the <Term name="Moon Orb" />.</p>
+      </div>
+    </div>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('099')} alt="Rando and Toan beside a turtle-shaped submarine at sunset" width="560" height="420" loading="lazy" />
+        <figcaption>The Turtle, ready to dive.</figcaption>
+      </figure>
+      <div>
+        <p>To get there, Rando introduces you to the <Term name="Turtle" />, a submarine disguised as a turtle. He bids farewell and asks you to stop by his shop when you need to refill your inventory (of course, you must pay).</p>
+        <p>When you’re ready, take the submarine down to the ship and enter your third dungeon.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="The Shipwreck" id="toc-the-shipwreck" icon="ship">
+    <div class="ig-stats">
+      <StatTile icon={Ship} label="Layers">1 to 17</StatTile>
+      <StatTile icon={Anchor} label="Way on">The Hook</StatTile>
+      <StatTile icon={Wand} label="New ally">Ruby, layer 8</StatTile>
+      <StatTile icon={Skull} label="Boss">La Saia</StatTile>
+    </div>
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('104')} alt="Toan in the dim wooden hold of a wreck" width="560" height="420" loading="lazy" />
+        <figcaption>Inside the Shipwreck.</figcaption>
+      </figure>
+      <div>
+        <ul class="ig-list">
+          <li><span>You need the <Term name="Hook" /> to latch on to the crane in the hold.</span></li>
+          <li><span>The <Term name="ShipCabin Key" /> unlocks required doors; it works like the <Term name="Bone Key" /> and the <Term name="Moustache Key" />.</span></li>
+          <li><span>Water is harder to come by here (it was for the authors), so stock up.</span></li>
+          <li><span>The back floor entrance is, believe it or not, a giant fish that takes you there. Lure it out with a <Term name="Flapping Fish" />, and remember these spoil unless you keep them refrigerated with ice.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="ig-label">Layers 1 to 8</h3>
+    <ol class="ig-ch1-floors">
+      <Floor n="1">
+        <ul class="ig-chips"><li class="ig-chip"><Anchor aria-hidden="true" />Hunt the Hook</li><li class="ig-chip"><Swords aria-hidden="true" />Corcea, Gunny</li></ul>
+        <p>Everything is new, so get acquainted. This dungeon is perfect for weapon building. You’ll meet a whole mob of <Term name="Corcea">Corceas</Term>, as well as some <Term name="Gunny" />: pretty annoying monsters. The authors found Goro’s <Term name="Trial Hammer" /> here, which isn’t that big of a wowie. You may visit the back floor on this floor if you want.</p>
+      </Floor>
+      <Floor n="2">
+        <p>Standard fare. Same stuff, nothing special. Move along.</p>
+      </Floor>
+      <Floor n="3">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Cursed Rose, Mimic</li><li class="ig-chip"><Sword aria-hidden="true" />100+ damage</li></ul>
+        <p>You may meet those tricksters, <Term name="Mimic">Mimics</Term>, and a lot of <Term name="Cursed Rose">Cursed Roses</Term>. The authors found a few <Term name="Shamshir">Shamshirs</Term>, useless at this point: your weapons should do more than 100 damage each time, and if not, level them up.</p>
+        <p>You may want to concentrate on upgrading the <Term name="Gladius" /> to the <Term name="Chronicle Sword" />. It’s possible at this point, if you didn’t know.</p>
+      </Floor>
+      <Floor n="4">
+        <ul class="ig-chips"><li class="ig-chip"><Droplet aria-hidden="true" />Bring Soap</li></ul>
+        <p>Much like the previous floors. Those Cursed Roses can really get to you; make sure you have some <Term name="Soap" /> handy.</p>
+      </Floor>
+      <Floor n="5" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: Xiao only</li></ul>
+        <p>Use the same methods as before: plunder all the chests, then pick off the bad guys one by one with <Term name="Xiao" />.</p>
+      </Floor>
+      <Floor n="6">
+        <ul class="ig-chips"><li class="ig-chip"><Swords aria-hidden="true" />Gyon</li></ul>
+        <p>You may meet <Term name="Gyon" />. He’s pretty tough in close-range combat because he charges at you (slowly) with his pointy trident. Use Xiao to finish him off, or have plenty of cure items ready.</p>
+      </Floor>
+      <Floor n="7">
+        <ul class="ig-chips"><li class="ig-chip"><Orbit aria-hidden="true" />Collect all Atla</li></ul>
+        <p>Nothing new here: move on, and remember to collect all the <Term name="Atla" />.</p>
+      </Floor>
+      <Floor n="8" hot>
+        <ul class="ig-chips">
+          <li class="ig-chip ig-ch1-warn"><House aria-hidden="true" />King’s Hideout</li>
+          <li class="ig-chip"><Wand aria-hidden="true" />Ruby joins</li>
+          <li class="ig-chip"><Fish aria-hidden="true" />Flapping Fish</li>
+        </ul>
+        <p>After this level you should have everything needed to finish <Term name="King's Hideout" />, which is very important for the upcoming levels. Place his house anywhere for the time being and trigger the event.</p>
+        <p><Term name="King" /> wants to reward you and finally gives you what seems to be a lamp. He says it’s priceless. You gladly take it, accidentally drop it, and after a comical intermission <Term name="Ruby" /> joins your party!</p>
+        <p>Stop by the fish cart (build it, if you haven’t already) and buy some Flapping Fish for those back floors. Don’t forget the ice.</p>
+      </Floor>
+    </ol>
+  </Section>
+
+  <Section title="The Lower Layers" id="toc-the-lower-layers" icon="floors">
+    <ol class="ig-ch1-floors">
+      <Floor n="9" hot>
+        <ul class="ig-chips">
+          <li class="ig-chip ig-ch1-warn"><Swords aria-hidden="true" />Ambush</li>
+          <li class="ig-chip"><Anchor aria-hidden="true" />Hook in a chest</li>
+          <li class="ig-chip"><Flame aria-hidden="true" />Fire seal</li>
+        </ul>
+        <p>A welcome party of a <Term name="Captain" />, a Corcea and the notorious <Term name="Pirate's Chariot" /> greets you with open swords. It isn’t a duel this time, but it’s a fairly difficult fight, especially the Chariot.</p>
+        <p>Take out the moving cannon with a bomb to speed things along, then stab the Captain, and pick off the Corcea with Xiao or whomever. You’ll find the Hook in a chest.</p>
+        <p>Now switch to Ruby and use the Fire attribute on her ring to open the magic-sealed door: press R2, then aim directly at the gem with (X).</p>
+      </Floor>
+      <Floor n="10">
+        <ul class="ig-chips"><li class="ig-chip"><Wand aria-hidden="true" />Train Ruby</li></ul>
+        <p>Nothing new. Experiment with Ruby a bit; she is a fledgling, so you’ll need to power her up. Go into the back floors and level up her weapons: she’ll be the party’s powerhouse later on, and you’ll be so glad you put in the extra time.</p>
+      </Floor>
+      <Floor n="11">
+        <ul class="ig-chips"><li class="ig-chip"><Anchor aria-hidden="true" />Hook</li><li class="ig-chip"><Orbit aria-hidden="true" />Atla</li></ul>
+        <p>Same old stuff. Collect the Hook and the Atla and be on your way.</p>
+      </Floor>
+      <Floor n="12" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: Ruby only</li></ul>
+        <p>If you haven’t built up Ruby yet, you’ll regret it now: pretty hard if she’s only doing 20 damage each time with that <Term name="Gold Ring" />. If you didn’t evolve her weapons and make them stronger, try allocating elements that oppose the monsters’.</p>
+      </Floor>
+      <Floor n="13">
+        <p>Things recycle here and everything is normal.</p>
+      </Floor>
+      <Floor n="14" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><Droplet aria-hidden="true" />Thirsty Limited Zone?</li></ul>
+        <p>A possibly randomized Limited Zone where your thirst depletes rapidly. Hope you have plenty of water in stock.</p>
+      </Floor>
+      <Floor n="15" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><TriangleExclamationPoint aria-hidden="true" />Limited Zone: ABS drops?</li></ul>
+        <p>Another randomized Limited Zone. This time using a weapon can reduce ABS, and what’s worse, you can’t switch to another weapon.</p>
+      </Floor>
+      <Floor n="16" hot>
+        <ul class="ig-chips">
+          <li class="ig-chip ig-ch1-warn"><Sparkles aria-hidden="true" />Yaya’s event</li>
+          <li class="ig-chip"><KeyRound aria-hidden="true" />Music Box Key</li>
+        </ul>
+        <p>After this level you should have most of Queens’ Atla. Go restore the village (use the <a href={`${baseUrl}/guide/queens1`}>authors’ guide</a> if you need to). You might want to do this first, since you must complete the event with <Term name="Yaya" /> to reach the boss.</p>
+        <p>Trigger the event and return to her for a second reading, choosing the third new option. Grab the <Term name="Music Box Key" /> on the counter in Rando’s shop. A touching dialogue follows. Stock up on <Term name="Cheese" /> and <Term name="Stamina Potion" />.</p>
+      </Floor>
+      <Floor n="17" hot>
+        <ul class="ig-chips"><li class="ig-chip ig-ch1-warn"><Music aria-hidden="true" />The music box</li></ul>
+        <p>Collect the remaining Atla and find the exit. Instead of the customary pulley, there’s a music box. Whip out the Music Box Key, watch the sequence and meet your impending doom...</p>
+      </Floor>
+    </ol>
+  </Section>
+
+  <Section title="Back Rooms" id="toc-back-rooms" icon="key">
+    <ol class="ig-flow">
+      <li><span class="ig-chip"><Fish aria-hidden="true" /><span>Keep a <Term name="Flapping Fish" /> chilled</span></span></li>
+      <li><span class="ig-chip"><Anchor aria-hidden="true" /><span>Use it at the open grates</span></span></li>
+      <li><span class="ig-chip"><Ship aria-hidden="true" /><span>Ride in the fish’s mouth</span></span></li>
+      <li><span class="ig-chip"><Gift aria-hidden="true" /><span>Take what you need</span></span></li>
+    </ol>
+    <p>A looney-looking fish in a captain’s hat appears and offers to take you to the back room in his mouth. Will he eat you? Could you trust him? It doesn’t hurt to try: he really does take you there. Get what you need, and use him to return to the main level.</p>
+  </Section>
+
+  <Section title="Boss Fight: La Saia" id="toc-boss-fight-la-saia" icon="boss" class="ig-boss">
+    <div class="ig-boss-hero">
+      <div class="ig-boss-intro">
+        <div class="ig-boss-def">
+          <p class="ig-boss-shield"><Shield aria-hidden="true" /><strong>30+</strong><span>DEF</span></p>
+          <div>
+            <h3 class="ig-label">Before you face her</h3>
+            <p>Be sure your members’ defense is well over 30.</p>
+          </div>
+        </div>
+        <p>The <Term name="La Saia">Ice Queen</Term> has a lot of ice-based attacks. Actually, all of them. Forget the <Term name="Anti-Freeze Amulet" />, it doesn’t work.</p>
+      </div>
+      <div class="ig-boss-intro">
+        <ul class="ig-list">
+          <li><span>Try to develop Ruby’s weapon into <Term name="Athena's Armlet" /> and stick in all the Fire gems you can. Put all the Fire gems on both Toan’s and Ruby’s weapons.</span></li>
+          <li><span>If you’ve completed the town, don’t hesitate to use Toan’s <Term name="Macho Sword" />, unless you have something much stronger. Don’t forget that fire attribute!</span></li>
+          <li><span>Use the BEST weapons you have, with a lot of cure items and <Term name="Stamina Potion">Stamina Potions</Term> or <Term name="Dran's Feather">Dran’s Feathers</Term> to quicken Toan’s movement.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p>At the start the Ice Queen wastes no time casting her first ice spell. Ice blocks pop up everywhere, so don’t waste energy trying to dodge it.</p>
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Zap aria-hidden="true" />Zig-zag in</h4>
+        <p>Use a Stamina Potion on Toan and run in a zig-zag to avoid most of Saia’s attacks.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Sword aria-hidden="true" />Break the shield</h4>
+        <p>Go up to her and slash at her to break her shield temporarily.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ruby">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><Wand aria-hidden="true" />Ruby</p>
+        <h4><Flame aria-hidden="true" />Burn her</h4>
+        <p>Quickly switch to Ruby and blast La Saia silly with fire magic (junction the fire attribute on her weapons).</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Switch back to Toan and repeat.</span></p>
+
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Snowflake aria-hidden="true" />Floundering?</h3>
+        <p>Hide behind the pillar nearest to her until her attacks die off, then jump out and start your assault. She is too difficult a boss to be snoozing through. Good luck.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Gift aria-hidden="true" />Afterwards</h3>
+        <p>You might want to trade in your <Term name="Ointment Leaf" /> to <Term name="Basker" /> for the foundation.</p>
+      </div>
+    </div>
+  </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>
