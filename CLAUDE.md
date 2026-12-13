@@ -1,6 +1,6 @@
 # Dark Cloud Chronicle — Project Notes
 
-Re-presents the unofficial _Dark Cloud_ (PS2) strategy guide by AdrenalineSL & Azaroth (v2.0, 14 Aug 2002, via GameFAQs) as a static Astro site on GitHub Pages (`https://ronwindy.github.io/dark-cloud-guide`). The guide is split into 48 pages; pages are being converted one family at a time from the original fixed-width ASCII text into infographic pages (see the `infographic` skill).
+Re-presents the unofficial _Dark Cloud_ (PS2) strategy guide by AdrenalineSL & Azaroth (v2.0, 14 Aug 2002, via GameFAQs) as a static Astro site on GitHub Pages (`https://ronwindy.github.io/dark-cloud-guide`). The guide is split into 47 pages; pages are being converted one family at a time from the original fixed-width ASCII text into infographic pages (see the `infographic` skill).
 
 ## Structure
 - `raw-sources/dark_cloud_guide_raw.txt` — the untouched original FAQ, kept for reference only. `raw-sources/art/` — the original, unoptimised logo, favicon and background images. Both are gitignored.

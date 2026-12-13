@@ -739,9 +739,9 @@ a.ig-chip:hover { border-color: #e6c872; }
 
 /* ---------- Walkthrough chapters (ch1): the floor ladder ---------- */
 
-.ig-ch1-beside{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1rem}
-.ig-ch1-beside>figure{flex:0 1 21rem;margin:0}
-.ig-ch1-beside>div,.ig-ch1-beside>ul,.ig-ch1-beside>ol{flex:1 1 22rem;min-width:0;display:flex;flex-direction:column;gap:.75rem}
+.ig-beside{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1rem}
+.ig-beside>figure{flex:0 1 21rem;margin:0}
+.ig-beside>div,.ig-beside>ul,.ig-beside>ol{flex:1 1 22rem;min-width:0;display:flex;flex-direction:column;gap:.75rem}
 .ig-ch1-floors{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.75rem}
 .ig-ch1-floors>li{position:relative;display:flex;align-items:flex-start;gap:.9rem}
 .ig-ch1-floors>li:not(:last-child)::before{content:"";position:absolute;top:3rem;bottom:-.75rem;left:calc(1.5rem - 1px);width:2px;background:linear-gradient(180deg,rgba(230,200,114,.6),rgba(177,162,230,.3))}
@@ -794,6 +794,48 @@ a.ig-chip:hover { border-color: #e6c872; }
 .ig-boss-repeat span{position:static;transform:none;width:auto;max-width:none;border-radius:14px}
 .ig-boss-shield{width:4.25rem;height:4.25rem}
 }
-.ig-ch1-beside .ig-shot{margin:0}
+.ig-beside .ig-shot{margin:0}
 .ig-ch1-floors p,.ig-boss p{margin:0}
 .ig-boss-title,.ig-boss-phase h4{margin:0}
+
+/* ---------- Village rebuilding (norune): the map and the build cards ---------- */
+
+.ig-village-map{margin:0 auto;width:100%;max-width:46rem;display:flex;flex-direction:column;gap:.5rem;container-type:inline-size}
+.ig-village-map svg{display:block;width:100%;height:auto;border:1px solid rgba(240,216,138,.55);border-radius:12px}
+.ig-village-map figcaption{text-align:center;font-size:.82rem;color:#a39cc6}
+.ig-village-name{fill:#f3eefc;font-family:'Almendra SC','Cinzel',Georgia,serif;font-size:15px;paint-order:stroke;stroke:#0d0a1f;stroke-width:4px;stroke-linejoin:round}
+.ig-village-small{fill:#cfc8ea;font-size:12px}
+.ig-village-pin circle{fill:#1b1145;stroke:#ffe08a;stroke-width:2}
+.ig-village-pin text{fill:#ffefbf;font:700 17px 'Cinzel',Georgia,serif;text-anchor:middle;dominant-baseline:central}
+.ig-village-pin:hover circle,.ig-village-pin:focus-visible circle{fill:#62491b}
+@container (max-width:34rem){.ig-village-map .ig-village-name{display:none}.ig-village-pin circle{r:21px}.ig-village-pin text{font-size:23px}}
+
+.ig-village-legend{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.25rem;font-size:.875rem;color:#d9d4ee}
+.ig-village-legend li{display:flex;align-items:center;gap:.5rem}
+.ig-village-legend svg{width:1.5rem;height:1.5rem}
+
+.ig-village-key{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr));gap:.5rem}
+.ig-village-key a{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.3rem .6rem;border:1px solid rgba(177,162,230,.3);border-radius:10px;background:rgba(11,9,25,.6);text-decoration:none;font-family:'Almendra SC','Cinzel',Georgia,serif;font-size:1.05rem;line-height:1.2;color:#f6e7b4}
+.ig-village-key a:hover{border-color:#e6c872}
+
+.ig-village-num{flex:none;display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid rgba(230,200,114,.7);border-radius:999px;background:#1b1145;box-shadow:0 0 10px rgba(139,111,216,.55);font:700 .95rem 'Cinzel',Georgia,serif;color:#f6e7b4}
+.ig-village-build{display:flex;flex-direction:column;gap:.75rem;padding:1rem 1.1rem;color:#d9d4ee;scroll-margin-top:4.5rem}
+.ig-village-build p,.ig-village-build h3{margin:0}
+.ig-village-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.ig-village-head h3{font-family:'Almendra SC','Cinzel',Georgia,serif;font-weight:400;font-size:1.45rem;line-height:1.2;color:#f6e7b4}
+.ig .ig-village-spot{margin-left:auto;border-color:rgba(230,200,114,.65);background:rgba(150,116,44,.3);color:#f6e7b4;font-weight:500}
+.ig-village-body{display:flex;flex-wrap:wrap;align-items:flex-start;gap:1rem}
+.ig-village-body>figure{flex:0 1 16rem;margin:0 auto}
+.ig-village-info{flex:1 1 24rem;min-width:0;display:flex;flex-direction:column;gap:.75rem}
+.ig-village-needs{display:flex;flex-direction:column;gap:.4rem}
+.ig-village-needs .ig-chip{min-height:1.85rem}
+.ig .ig-village-who{border-color:rgba(230,200,114,.45);color:#f6e7b4}
+.ig-village-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.75rem}
+.ig-village-pair h4{margin:0;display:flex;align-items:center;gap:.5rem}
+.ig-village-pair>div{display:flex;flex-direction:column;gap:.35rem;padding:.75rem .9rem;border-radius:10px;background:rgba(11,9,25,.45)}
+.ig-village-pair>div.ig-village-reward{background:rgba(230,200,114,.1)}
+.ig-village-times{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.ig-village-times li{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.6rem .4rem;border:1px solid rgba(177,162,230,.3);border-radius:10px;text-align:center;font-size:.9rem;line-height:1.4}
+.ig-village-times li>svg{width:1.4rem;height:1.4rem;color:#f6e7b4}
+.ig-village-times strong{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#e6c872}
+.ig .ig-village-note{font-size:.95rem;color:#bdb6dc}

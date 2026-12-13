@@ -1,0 +1,189 @@
+---
+import {
+  ArrowRightLeft, Castle, Clock, Compass, Eye, Fish, LocateFixed, Map as MapIcon, MessageCircle, Moon,
+  MoveHorizontal, Store, Sun, Sunrise, VolumeX,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import BuildCard from '../../components/ig/BuildCard.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
+/* In the guide's order; the number is the pin on the map and the badge on the build card. */
+const builds = [
+  { slug: 'toan', title: 'Toan’s House', icon: Compass, spot: 'Face east', who: ['Toan’s mother, Renee'], cat: true, parts: ['Chimney', 'Keg', 'Llama', 'Upstairs storage'], shot: '021', caption: 'Home, just how it used to be.', alt: 'Toan talking with a woman upstairs in a house' },
+  { slug: 'alnet', title: 'Alnet’s House', icon: MoveHorizontal, spot: 'Far from the Macho brothers', who: ['Alnet', 'Alnet’s younger brother, Carl'], parts: ['Cabin', 'Lamp', 'Llama', 'Stairway'] },
+  { slug: 'macho', title: 'Macho Brothers’ House', icon: Castle, spot: 'By the cave entrance', who: ['Macho', 'Macho’s big brother, Komacho'], parts: ['Annex Room', 'Barbell', 'Fence', 'Lamp'] },
+  { slug: 'claude', title: 'Claude’s House', icon: ArrowRightLeft, spot: 'Next to Alnet’s', who: ['Claude'], parts: ['Bench', 'Cabin', 'Candy Box', 'Fence', 'Lamp'] },
+  { slug: 'paige', title: 'Paige’s House', icon: Fish, spot: 'Next to the fishing pond', who: ['Paige', 'Paige’s father, Pike'], parts: ['Cabin', 'Fence', 'Lamp', 'Wheels'] },
+  { slug: 'laura', title: 'Laura’s House', icon: VolumeX, spot: 'Away from the Chief', who: ['Auntie Laura', 'Gina'], parts: ['Cabin', 'Fence', 'Lamp', 'Tricycle'] },
+  { slug: 'gaffer', title: 'Gaffer’s Buggy', icon: Store, spot: 'Anywhere with customers', who: ['Gaffer'], parts: ['Light', 'Sign', 'Supplies'], shot: '023', caption: 'Gaffer’s shop screen.', alt: 'The shop menu with items for sale' },
+  { slug: 'hag', title: 'The Hag’s House', icon: Eye, spot: 'View of Dran’s Windmill', who: ['Hag'], parts: ['Bench', 'Cabin', 'Fence', 'Jar', 'Lamp'] },
+  { slug: 'dran', title: 'Dran’s Windmill', icon: LocateFixed, spot: 'Center of the village', who: [], parts: ['Dran’s Blades', 'Dran’s Horn', 'Sign', 'Torch'], shot: '022', caption: 'A windmill in the rebuilt village.', alt: 'Toan in a sunny field with a windmill behind' },
+  { slug: 'windmills', title: 'Windmills', icon: MapIcon, spot: 'Anywhere', who: [], parts: ['Ladder', 'Windmill Vanes'] },
+].map((b, i) => ({ ...b, n: i + 1 }));
+const [toan, alnet, macho, claude, paige, laura, gaffer, hag, dran, windmills] = builds;
+
+/* The village map, redrawn from the authors' ASCII bird's-eye view (720 x 650). */
+const pins: [number, number, number][] = [
+  [1, 141, 296], [2, 80, 76], [3, 664, 442], [4, 249, 63], [5, 588, 61], [6, 401, 63], [7, 114, 527], [8, 391, 541],
+  [9, 446, 266], [10, 262, 570], [10, 694, 326],
+];
+/* x, y, width, height; the fifth value is the roof colour (Toan's stands out). */
+const houses: [number, number, number, number, string?][] = [
+  [30, 48, 100, 56], [190, 36, 118, 54], [352, 36, 98, 54], [94, 252, 94, 88, '#a8782f'], [630, 398, 68, 88],
+  [70, 500, 88, 54], [330, 514, 122, 54],
+];
+const names: [number, number, string][] = [
+  [92, 122, 'Alnet’s'], [249, 108, 'Claude’s'], [401, 108, 'Laura’s'], [588, 110, 'Paige’s'], [52, 362, 'Chief’s'],
+  [141, 358, 'Toan’s'], [652, 504, 'Macho’s'], [114, 573, 'Gaffer’s Buggy'], [391, 587, 'The Hag’s'], [400, 338, 'Dran’s Windmill'],
+];
+const smallNames: [number, number, string][] = [
+  [612, 186, 'Fishing Pond'], [200, 157, 'River'], [500, 62, 'Town Exit'], [670, 644, 'Cave'],
+];
+const trees = [[42, 118], [30, 228], [255, 228], [436, 224], [540, 348], [600, 348], [540, 386], [70, 398], [48, 470]];
+const bridges = [[90, 133], [90, 418], [270, 133], [270, 418]];
+const mills = [[400, 290], [236, 584], [668, 340]];
+---
+
+<div class="ig">
+  <Section title="Rebuilding Norune" id="toc-rebuilding-norune" icon="village">
+    <div class="ig-beside">
+      <figure class="ig-shot">
+        <img src={shot('018')} alt="Thatched village houses under an orange sky" width="560" height="420" loading="lazy" />
+        <figcaption>Norune homes back where they belong.</figcaption>
+      </figure>
+      <div>
+        <ul class="ig-list">
+          <li><span>This is for Georama mode only: where and how to build homes for everyone you come across.</span></li>
+          <li><span>You need the <Term name="Atla" /> you gathered in the <Term name="Divine Beast Cave" />. Don’t have it? Go back and get it, and collect it all first.</span></li>
+          <li><span><Term name="Norune Village" /> must be completely rebuilt before you can move on to another village.</span></li>
+          <li><span>Build in any order. The first couple of Atla you collect could be enough to rebuild <Term name="Macho" />’s home, but just look up whichever house you need help on.</span></li>
+          <li><span>There are various ways to lay out the village, as long as every inhabitant is satisfied. Try different things: this is a quick reference for when you are totally stumped.</span></li>
+        </ul>
+      </div>
+    </div>
+    <Callout kind="reward" title="Reward for 100%">Get 100% in all three categories of the Georama Analysis and you get <Term name="WindMill Slash" />!</Callout>
+  </Section>
+
+  <Section title="Village Map" id="toc-village-map" icon="map">
+    <figure class="ig-village-map">
+      <svg viewBox="0 0 720 650" role="group" aria-label="Bird’s-eye map of the rebuilt Norune Village">
+        <rect width="720" height="650" fill="#17213a" />
+        <g fill="#22304a"><circle cx="190" cy="220" r="70" /><circle cx="600" cy="520" r="80" /><circle cx="250" cy="380" r="60" /></g>
+        <path d="M30 133H506V266H690V304H506V456H30V418H472V171H30Z" fill="#2b5c9e" stroke="#6ea8e8" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M140 152h20M340 152h50M140 437h40M350 437h50M560 285h45" stroke="#9cc8f5" stroke-width="2" stroke-linecap="round" opacity=".6" />
+        {bridges.map(([x, y]) => (
+          <g>
+            <rect x={x - 13} y={y - 5} width="26" height="48" rx="3" fill="#8a6437" />
+            <path d={`M${x - 13} ${y + 5}h26M${x - 13} ${y + 17}h26M${x - 13} ${y + 29}h26`} stroke="#5a3f22" stroke-width="2" />
+          </g>
+        ))}
+        <ellipse cx="612" cy="180" rx="78" ry="46" fill="#2b5c9e" stroke="#6ea8e8" stroke-width="1.5" />
+        {/* The square: the road and Dran's Windmill. */}
+        <rect x="286" y="246" width="180" height="100" rx="8" fill="#2b2250" stroke="#8f7fc4" stroke-dasharray="4 4" />
+        <rect x="294" y="246" width="38" height="100" fill="#6b5a44" />
+        <text class="ig-village-name ig-village-small" transform="translate(318 296) rotate(-90)" text-anchor="middle">Road</text>
+        {houses.map(([x, y, w, h, roof = '#6d4a9e']) => (
+          <g>
+            <rect x={x} y={y} width={w} height={h} rx="6" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+            <path d={`M${x + 6} ${y + h / 2}H${x + w - 6}`} stroke={roof} stroke-width={h * 0.45} stroke-linecap="round" />
+          </g>
+        ))}
+        <path d="M525 46l22-16h82l22 16v30l-22 16h-82l-22-16Z" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+        <path d="M548 61h80" stroke="#6d4a9e" stroke-width="28" stroke-linecap="round" />
+        <circle cx="48" cy="310" r="32" fill="#3a2c63" stroke="#c9b8ff" stroke-width="1.5" />
+        <circle cx="48" cy="310" r="15" fill="#6d4a9e" />
+        {trees.map(([x, y]) => (
+          <g><circle cx={x} cy={y} r="11" fill="#2f6b4f" /><circle cx={x - 3} cy={y - 3} r="5" fill="#4c9470" /></g>
+        ))}
+        {mills.map(([x, y]) => (
+          <g stroke="#e8dcff" stroke-width="3" stroke-linecap="round">
+            <path d={`M${x - 6} ${y + 22}L${x} ${y}L${x + 6} ${y + 22}`} fill="#3a2c63" stroke-width="1.5" />
+            <path d={`M${x - 13} ${y - 13}L${x + 13} ${y + 13}M${x + 13} ${y - 13}L${x - 13} ${y + 13}`} />
+          </g>
+        ))}
+        <path d="M490 22l20 20M510 22l-20 20" stroke="#ff9a86" stroke-width="5" stroke-linecap="round" />
+        <path d="M646 626v-16a24 24 0 0 1 48 0v16Z" fill="#05040d" stroke="#ffc861" stroke-width="2" />
+        {names.map(([x, y, t]) => <text class="ig-village-name" x={x} y={y} text-anchor="middle">{t}</text>)}
+        {smallNames.map(([x, y, t]) => <text class="ig-village-name ig-village-small" x={x} y={y} text-anchor="middle">{t}</text>)}
+        {pins.map(([n, x, y]) => (
+          <a class="ig-village-pin" href={`#build-${builds[n - 1].slug}`} aria-label={`${n}. ${builds[n - 1].title}`}>
+            <circle cx={x} cy={y} r="15" />
+            <text x={x} y={y}>{n}</text>
+          </a>
+        ))}
+      </svg>
+      <figcaption>One layout that works, drawn after the authors’ map. Numbers jump to each build.</figcaption>
+    </figure>
+    <ul class="ig-village-legend">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#ff9a86" stroke-width="3" stroke-linecap="round" /></svg>Town exit</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-7a9 9 0 0 1 18 0v7Z" fill="#05040d" stroke="#ffc861" stroke-width="2" /></svg>Entrance to the cave</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22l3-11 3 11M5 4l14 14M19 4L5 18" fill="none" stroke="#e8dcff" stroke-width="2" stroke-linecap="round" /></svg>Windmill</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2f6b4f" /><circle cx="9.5" cy="9.5" r="4" fill="#4c9470" /></svg>Tree</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="#8a6437" /><path d="M6 7h12M6 12h12M6 17h12" stroke="#5a3f22" stroke-width="2" /></svg>Bridge</li>
+    </ul>
+    <ol class="ig-village-key">
+      {builds.map((b) => <li><a href={`#build-${b.slug}`}><span class="ig-village-num">{b.n}</span>{b.title}</a></li>)}
+    </ol>
+  </Section>
+
+  <Section title="The Houses" id="toc-the-houses" icon="bed">
+    <p>Start with your own house: keeping your mother happy is your number one priority, and <Term name="Toan" /> can count on sleeping in his own bed tonight.</p>
+
+    <BuildCard b={toan}>
+      <Fragment slot="where">Your mother would like the sun shining brightly on her, so make sure the house faces east: the sun is the first thing <Term name="Renee" /> sees when she wakes up.</Fragment>
+      <Fragment slot="reward">If you rescued the Stray Cat back in the <Term name="Divine Beast Cave" />, it follows you home. You can change it into a fearsome feline warrior who joins your party: <Term name="Xiao" /> (“Kittycat” is a nice name too).</Fragment>
+    </BuildCard>
+    <BuildCard b={alnet}>
+      <Fragment slot="where"><Term name="Alnet" /> dislikes the Macho brothers. To keep her happy and comfortable, put her house as far away from theirs as possible.</Fragment>
+      <Fragment slot="reward">Alnet gives you a <Term name="Fishing Rod" /> for being so kind. Too bad you’re too young for her.</Fragment>
+    </BuildCard>
+    <BuildCard b={macho}>
+      <Fragment slot="where">The muscular brothers keep their shapes by working out with the vicious monsters of the Divine Beast Cave. Place their house near the entrance to keep them happy (until they lose a leg).</Fragment>
+      <Fragment slot="reward"><Term name="Komacho" /> offers <Term name="Stone Breaker" /> for your carpentry, effective on one of the floors of the Divine Beast Cave. The Macho brothers leave and square off to settle things once and for all.</Fragment>
+    </BuildCard>
+    <BuildCard b={claude}>
+      <Fragment slot="where"><Term name="Claude" /> loves to eat Alnet’s cooking. Why not make them neighborly neighbors?</Fragment>
+      <Fragment slot="reward">Claude gives gifts, depending on the time of day.</Fragment>
+      <ul class="ig-village-times">
+        <li><Sunrise aria-hidden="true" /><strong>Morning</strong><span>Item <Term name="Candy" /></span></li>
+        <li><Sun aria-hidden="true" /><strong>Afternoon</strong><span>Asleep, don’t bother</span></li>
+        <li><Moon aria-hidden="true" /><strong>Night</strong><span><Term name="Cheese" /> and <Term name="Soap" /></span></li>
+      </ul>
+      <Callout title="Time of day" icon={Clock}>People react differently at different times of the day, so you may want to visit everyone in the morning, the afternoon and the rest of the day. Some of them may give you gifts.</Callout>
+    </BuildCard>
+    <BuildCard b={paige}>
+      <Fragment slot="where">The pond spot is more for <Term name="Pike" /> than for <Term name="Paige" />, since Pike loves to fish. You may learn a few things from him.</Fragment>
+      <Fragment slot="reward">Paige knits a new, bigger pouch for you: it can now hold up to 60 items.</Fragment>
+    </BuildCard>
+    <BuildCard b={laura}>
+      <Fragment slot="where"><Term name="Laura" /> can’t stand the noise from the <Term name="Village Chief" />’s house, so keep it a distance away from him.</Fragment>
+      <Fragment slot="reward">If you’ve got the <Term name="Tricycle" /> just like <Term name="Gina" /> asked for, she’ll love you more than ever and hand over <Term name="Dran's Feather" />.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <Section title="Shop, Storage & Windmills" id="toc-shop-storage-windmills" icon="windmill">
+    <BuildCard b={gaffer}>
+      <Fragment slot="where"><Term name="Gaffer" /> is easy-going: he is content wherever you put him, as long as his shop is swarming with customers.</Fragment>
+      <Fragment slot="reward">Nothing special, but since you’ve reopened his shop he will sell you items, and buy from you. Selling what you find in the cave is a good way to collect <Term name="Gilda" />.</Fragment>
+      <Callout title="Note from David Lanier" icon={MessageCircle}>If you don’t have <Term name="Pike" /> when you finish Gaffer’s buggy, Gaffer will have fewer weak items than normal (he will have a bad back after putting up the sign).</Callout>
+    </BuildCard>
+    <BuildCard b={hag}>
+      <Fragment slot="where">The Hag has an unusual liking for watching the blades of big <Term name="Dran's Windmill" />. It gives her sick pleasure.</Fragment>
+      <Fragment slot="reward">She offers to keep any items you don’t need: a nice place to drop off redundant items, or ones you’d want to use later.</Fragment>
+    </BuildCard>
+    <BuildCard b={dran}>
+      <Fragment slot="where">Placing it in the center of the village makes a nice monument of, uh, something.</Fragment>
+      <Fragment slot="reward">You get to fight the boss!</Fragment>
+    </BuildCard>
+    <BuildCard b={windmills}>
+      <Fragment slot="where">You can place these anywhere in town, as long as no one complains.</Fragment>
+      <Fragment slot="reward">None.</Fragment>
+    </BuildCard>
+  </Section>
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

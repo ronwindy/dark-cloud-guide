@@ -149,16 +149,17 @@
       "file": "demon.txt"
     },
     {
-      "id": "norune1",
-      "title": "Norune Village (1/2)",
+      "id": "norune",
+      "title": "Norune Village",
       "group": "Rebuilding the Villages",
-      "file": "norune1.txt"
-    },
-    {
-      "id": "norune2",
-      "title": "Norune Village (2/2)",
-      "group": "Rebuilding the Villages",
-      "file": "norune2.txt"
+      "file": "norune.astro",
+      "lead": { "icon": "hammer", "text": "Every house, what it needs, where it goes and what you get back." },
+      "toc": [
+        { "id": "toc-rebuilding-norune", "title": "Rebuilding Norune", "icon": "house" },
+        { "id": "toc-village-map", "title": "Village Map", "icon": "map" },
+        { "id": "toc-the-houses", "title": "The Houses", "icon": "bed" },
+        { "id": "toc-shop-storage-windmills", "title": "Shop, Storage & Windmills", "icon": "wind" }
+      ]
     },
     {
       "id": "matataki1",

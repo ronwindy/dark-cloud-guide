@@ -1,0 +1,66 @@
+---
+/* One thing to build in a village: its number on the map, the Atla it needs, where it goes and what it
+   gives back. Slots: `where`, `reward`, and anything extra (notes) below them. */
+import { Cat, Gift, MapPin, Package, User } from '@lucide/astro';
+
+export interface Build {
+  n: number;
+  slug: string;
+  title: string;
+  /** A Lucide icon component for the placement tag. */
+  icon: any;
+  /** Where it goes, in a few words. */
+  spot: string;
+  /** People it needs; `cat` adds the Stray Cat after them. */
+  who: string[];
+  cat?: boolean;
+  parts: string[];
+  /** Screenshot number in public/screenshots, with its caption and alt text. */
+  shot?: string;
+  caption?: string;
+  alt?: string;
+}
+interface Props {
+  b: Build;
+}
+const { b } = Astro.props;
+const Spot = b.icon;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<article class="ig-panel ig-village-build" id={`build-${b.slug}`}>
+  <div class="ig-village-head">
+    <span class="ig-village-num">{b.n}</span>
+    <h3>{b.title}</h3>
+    <span class="ig-chip ig-village-spot"><Spot aria-hidden="true" /><span>{b.spot}</span></span>
+  </div>
+  <div class="ig-village-body">
+    {b.shot && (
+      <figure class="ig-shot">
+        <img src={`${baseUrl}/screenshots/dark-cloud-${b.shot}.jpg`} alt={b.alt} width="560" height="420" loading="lazy" />
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    )}
+    <div class="ig-village-info">
+      <div class="ig-village-needs">
+        <p class="ig-label">Items needed</p>
+        <ul class="ig-chips">
+          {b.who.map((name) => <li class="ig-chip ig-village-who"><User aria-hidden="true" /><span>{name}</span></li>)}
+          {b.cat && <li class="ig-chip"><Cat aria-hidden="true" /><span>Stray Cat</span></li>}
+          {b.parts.map((name) => <li class="ig-chip"><Package aria-hidden="true" /><span>{name}</span></li>)}
+        </ul>
+      </div>
+      <div class="ig-village-pair">
+        <div>
+          <h4 class="ig-label"><MapPin aria-hidden="true" />How to build it</h4>
+          <p><slot name="where" /></p>
+        </div>
+        <div class="ig-village-reward">
+          <h4 class="ig-label"><Gift aria-hidden="true" />Reward</h4>
+          <p><slot name="reward" /></p>
+        </div>
+      </div>
+      <slot />
+    </div>
+  </div>
+</article>
