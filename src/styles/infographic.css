@@ -957,3 +957,18 @@ a.ig-chip:hover { border-color: #e6c872; }
 
 .ig a.ig-link { text-decoration: underline; color: #f6e7b4; }
 .ig-card > .ig-steps { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+
+/* ---------- Bestiary ---------- */
+.ig-bestiary-card { scroll-margin-top: 4.5rem; }
+.ig-bestiary-card:target { border-color: #e6c872; box-shadow: 0 0 18px rgba(230, 200, 114, 0.45); }
+.ig-bestiary-card > header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.ig-bestiary-card h3 { font-family: 'Almendra SC', 'Cinzel', Georgia, serif; font-size: 1.35rem; font-weight: 400; line-height: 1.2; word-spacing: 0.25em; color: #f6e7b4; }
+.ig-bestiary-abs { flex: none; font-size: 0.75rem; letter-spacing: 0.12em; color: #e6c872; }
+.ig-bestiary-abs strong { font-size: 1.15rem; letter-spacing: 0; color: #fff3cc; }
+.ig-bestiary-line .ig-label { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
+.ig-bestiary-card .ig-shot { max-width: 20rem; }
+.ig-bestiary-kin { grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); }
+.ig-chip.ig-bestiary-tag--freeze > svg, .ig-chip.ig-bestiary-tag--ice > svg { color: #9fd8ff; }
+.ig-chip.ig-bestiary-tag--burn > svg { color: #ff9a6b; }
+.ig-chip.ig-bestiary-tag--poison > svg, .ig-chip.ig-bestiary-tag--goo > svg { color: #c79bf2; }
+

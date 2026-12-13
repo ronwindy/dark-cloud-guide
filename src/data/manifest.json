@@ -447,22 +447,21 @@
       ]
     },
     {
-      "id": "bestiary1",
-      "title": "Bestiary: Alexander → Dark Flower",
+      "id": "bestiary",
+      "title": "Bestiary",
       "group": "Bestiary",
-      "file": "bestiary1.txt"
-    },
-    {
-      "id": "bestiary2",
-      "title": "Bestiary: Dasher → Monday",
-      "group": "Bestiary",
-      "file": "bestiary2.txt"
-    },
-    {
-      "id": "bestiary3",
-      "title": "Bestiary: Moon Bug → Yammich",
-      "group": "Bestiary",
-      "file": "bestiary3.txt"
+      "file": "bestiary.astro",
+      "lead": { "icon": "swords", "text": "Every monster by dungeon: what to watch for and how to beat it." },
+      "toc": [
+        { "id": "toc-monster-index", "title": "Monster Index", "icon": "paw" },
+        { "id": "toc-divine-beast-cave", "title": "Divine Beast Cave", "icon": "castle" },
+        { "id": "toc-wise-owl-forest", "title": "Wise Owl Forest", "icon": "trees" },
+        { "id": "toc-shipwreck", "title": "Shipwreck", "icon": "ship" },
+        { "id": "toc-sun-moon-temple", "title": "Sun & Moon Temple", "icon": "landmark" },
+        { "id": "toc-moon-sea", "title": "Moon Sea", "icon": "moon" },
+        { "id": "toc-gallery-of-time", "title": "Gallery of Time", "icon": "hourglass" },
+        { "id": "toc-mimics", "title": "Mimics", "icon": "chest" }
+      ]
     },
     {
       "id": "bosses",

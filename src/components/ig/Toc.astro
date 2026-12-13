@@ -1,12 +1,13 @@
 ---
 /* "On this page": a sticky right sidebar (a list above the body on narrow pages) that highlights
    the section being read. Entries come from the page's `toc` in manifest.json. */
-import { CircleExclamationPoint, Clock, Castle, Droplet, Hammer, KeyRound, Amphora, Crown, Globe, Hourglass, Wheat, Zap, Cat, Gem, Moon, Sun, Sword, Map as MapIcon, MessageCircle, Orbit, Users, Heart, Backpack, Swords, House, Layers, Skull, BedDouble, Wind, Landmark, Ship, Trees, Waves, Anchor, Award, Medal, Shield, Sprout, Star, BookOpen, Sparkles, Flame, Snowflake, Fish, Lightbulb, Gift, FlaskConical, Target, Crosshair } from '@lucide/astro';
+import { CircleExclamationPoint, Clock, Castle, Droplet, Hammer, KeyRound, Amphora, Crown, Globe, Hourglass, Wheat, Zap, Cat, Gem, Moon, Sun, Sword, Map as MapIcon, MessageCircle, Orbit, Users, Heart, Backpack, Swords, House, Layers, Skull, BedDouble, Wind, Landmark, Ship, Trees, Waves, Anchor, Award, Medal, Shield, Sprout, Star, BookOpen, Sparkles, Flame, Snowflake, Fish, Lightbulb, Gift, FlaskConical, Target, Crosshair, PawPrint } from '@lucide/astro';
 import ChestIcon from './ChestIcon.astro';
 import type { TocEntry } from '../../lib/guideData';
 
 const icons: Record<string, any> = {
   castle: Castle,
+  paw: PawPrint,
   orbit: Orbit,
   alert: CircleExclamationPoint,
   users: Users,

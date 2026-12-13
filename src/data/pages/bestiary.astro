@@ -1,0 +1,333 @@
+---
+/* Every monster, one card each, grouped by dungeon; the index at the top is A–Z.
+   In the card texts [[Name]] is a game term, and a monster's name also links to its card. */
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+import { Eye, Swords, Target, Zap, ShieldOff, Droplet, Snowflake, Flame, Users, Spade as SpadeIcon } from '@lucide/astro';
+import type { HeadingIconName } from '../../components/ig/headingIcons';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+
+const tagIcons = { use: Target, weak: Zap, immune: ShieldOff, poison: Droplet, goo: Droplet, freeze: Snowflake, burn: Flame, ice: Snowflake };
+
+interface Monster {
+  name: string;
+  abs?: number;
+  tags?: [keyof typeof tagIcons, string][];
+  /** ABS that differs by dungeon, or dungeons for a monster found in several. */
+  where?: string[];
+  attack?: string;
+  beat?: string;
+  shot?: [string, string];
+}
+
+const cave: Monster[] = [
+  { name: 'Cave Bat', tags: [['poison', 'Poison']],
+    attack: 'The most annoying thing in the cave: it can poison you and make you give up [[Antidote]]s.',
+    beat: 'Typically a weak creature.' },
+  { name: 'Dasher',
+    attack: 'Big, with a massive club. Once you’ve locked on, it tries to hit you and then runs away.',
+    beat: 'Pretty easy. Chase it and slash away.' },
+  { name: 'Dragon',
+    attack: 'Slow, but its attacks hurt a lot, and it can retaliate well against combos.',
+    beat: 'Works much like the [[Statue]]: hit and run. Jump in, attack, get out quickly, and try not to use combos.' },
+  { name: 'Ghost',
+    attack: 'Disappears and reappears elsewhere, and throws purple fireballs (the authors never stayed long enough to learn what those do).',
+    beat: 'Always dodge the fireballs. You can only hurt it while it’s on the ground.' },
+  { name: 'Master Jacket',
+    attack: 'A skeleton in a trenchcoat. Kind of annoying.',
+    beat: 'Simple once you’ve dealt with enough of its brothers, the [[Skeleton Soldier]]s.',
+    shot: ['029', 'Toan facing skeletons in a torch-lit cave, with the Master Jacket name tag overhead'] },
+  { name: 'Opar',
+    attack: 'Probably one of the tougher enemies in the cave. Looks sluggish and harmless, but squashes you flat if you get too close.',
+    beat: 'Just avoid it if you want to save the trouble.' },
+  { name: 'Rockanoff',
+    attack: 'Rolls like a Dodongo from Zelda. Get in its path and its momentum can knock you off your feet.',
+    beat: 'Work around it and poke it in the back.' },
+  { name: 'Skeleton Soldier',
+    attack: 'Undead that love to come in packs. Don’t get surrounded.',
+    beat: 'Slow: you can hack at them before they ever lift their swords.' },
+  { name: 'Statue',
+    attack: 'Slow, but its attacks hurt a lot, and it can retaliate well against combos.',
+    beat: 'Hit and run: jump in, attack, get out quickly. Try not to use combos.' },
+  { name: 'Statue Dog',
+    attack: 'Takes no damage at all until it starts to chase you.',
+    beat: 'Taunt it by letting it see you, then attack.' },
+  { name: 'Yammich',
+    attack: 'A spinning attack that is exceptionally strong, especially while you’re still weak.',
+    beat: 'Never let it use its attacks: keep pounding away.' },
+];
+
+const forest: Monster[] = [
+  { name: 'Cannibal Plant', tags: [['poison', 'Poison'], ['goo', 'Goo']],
+    attack: 'Poisons and “goos” you.',
+    beat: 'Its status attacks are easy enough to dodge; then retaliate with several combos.' },
+  { name: 'Earth Digger', tags: [['freeze', 'Freeze']],
+    attack: 'Digs underground like a mole and jumps out when you least expect it. Hits hard if your defense is low, and puffs out a mist of Freeze smoke.',
+    beat: 'If frozen, quickly switch to another member to avoid dying, or use an Anti-freeze item.' },
+  { name: 'FliFli', tags: [['poison', 'Poison']],
+    attack: 'A clumsy fool that attacks by tripping and falling on its face. Its pollen can poison you, so don’t let it touch you.',
+    beat: 'Better to attack from afar, or just go in slashing like mad.' },
+  { name: 'Halloween', tags: [['burn', 'Burn']],
+    attack: 'Chucks fireballs that set you burning.',
+    beat: 'Get in and slash wildly, or use [[Xiao]] and do it professionally.' },
+  { name: 'Haley Holey', tags: [['use', 'Use Xiao']],
+    attack: 'Its leaves work as propellers, so close-range fighting is dangerous. Can’t be hurt while planted in the ground.',
+    beat: 'Hit it to lure it out. [[Xiao]] and her slingshot are by far the best and easiest way.' },
+  { name: 'Hornet',
+    attack: 'Buzzes like a bee: you can hear it from a mile away.',
+    beat: 'Generally dies to a slash or two.' },
+  { name: 'King Prickly',
+    attack: 'Drops from the thick canopy. You can’t see it in the normal view, but you can see its shadow on the ground and sense it on the map. Walk into its line of attack and it drops on you for a lot of HP.',
+    beat: 'Once it lands, slash away.' },
+  { name: 'Werewolf', tags: [['use', 'Use Xiao']],
+    beat: '[[Xiao]] is the best answer. Stay away and avoid any close combat.' },
+  { name: 'Witch Illza', tags: [['poison', 'Poison'], ['use', 'Use Xiao']],
+    attack: 'A floating ghoul that throws poisonous apples; especially dangerous up close.',
+    beat: 'Use [[Xiao]] and her slingshot.',
+    shot: ['074', 'Xiao facing a hooded witch in the forest, with the Witch Illza name tag overhead'] },
+];
+
+/* The seven dwarves, in week order. */
+const dwarves: Monster[] = [
+  { name: 'Monday', attack: 'Wields a spear like no other.' },
+  { name: 'Tuesday', tags: [['poison', 'Poison']], attack: 'Blows poison darts like no other.' },
+  { name: 'Wednesday', attack: 'Wields an axe like no one else.' },
+  { name: 'Thursday', tags: [['poison', 'Poison']], attack: 'Throws balls of poison, which are easily dodged.' },
+  { name: 'Friday', attack: 'Boxes like no one else.' },
+  { name: 'Saturday', tags: [['poison', 'Poison']], attack: 'Blows poison darts like no other.' },
+  { name: 'Sunday', attack: 'Wields a knife like no other.' },
+];
+
+const wreck: Monster[] = [
+  { name: 'Auntie Medu', tags: [['ice', 'Ice element'], ['weak', 'Weak to fire']],
+    attack: 'Not much of a threat, unless they gang up on you.',
+    beat: 'A fire-attribute weapon brings it down easily.' },
+  { name: 'Captain', tags: [['use', 'Use Ruby']],
+    attack: 'Can do a lot of damage if your defense is low, and tends to back away each time you whack him.',
+    beat: 'Stand still and provoke him, or finish him quickly with [[Ruby]] (if she’s powerful enough).' },
+  { name: 'Corcea', tags: [['use', 'Use Xiao']],
+    attack: 'A typical pirate that lunges at you.',
+    beat: 'Easy with [[Xiao]]: wait for the lunge, then let it have it for over 100 damage.' },
+  { name: 'Cursed Rose', tags: [['goo', 'Gooey'], ['use', 'Use Xiao or Ruby']],
+    attack: 'Not too strong, but annoying: puffs out grimy stuff that causes Gooey status, and whaps you hard up close.',
+    beat: '[[Xiao]] or [[Ruby]] are good bets.' },
+  { name: 'Gunny', tags: [['weak', 'Weak to fire']],
+    attack: 'An oversized clam. Not much of a threat.',
+    beat: 'Put some fire attribute on your weapon and it falls to blade, ax, slingshot or whatever.' },
+  { name: 'Gyon',
+    attack: 'When you’re close enough it charges, trident in hand. Hurts if you’re careless, and is especially dangerous with other monsters on your back.' },
+  { name: 'Mask of Prajna', tags: [['poison', 'Poison']],
+    attack: 'A scary mask with a sword and fan that makes poison gas attacks.',
+    beat: 'Easy: dodge the gas and finish it with relentless slashing.' },
+  { name: "Pirate's Chariot",
+    attack: 'A real pain: one blow can knock you out if your defense isn’t high. He homes in on your moves (he moves when you move), and if you don’t move, he shoots, so [[Toan]] has a hard time.',
+    beat: 'Use throw items such as the [[Bomb]]; he dies rather quickly that way.' },
+  { name: 'Sam', tags: [['ice', 'Ice attack']],
+    attack: 'A decent adversary: blocks 50% of the time, and uses an ice-based attack when it senses an opening.' },
+];
+
+const temple: Monster[] = [
+  { name: 'Blue Dragon', abs: 12,
+    attack: 'Like its weaker brother in the [[Divine Beast Cave]], but its breath is a bit faster and it fires more often.',
+    beat: 'Circle it, darting in to slash right after it fires, or just stand back and shoot.' },
+  { name: 'Bomber Head', abs: 4,
+    attack: 'Approaches slowly for its one melee attack, a quick spinning punch. Explodes when it dies.',
+    beat: 'Hit and dodge back until dead, or blast from long range. The explosion usually catches [[Toan]] if he lands the kill; [[Goro]] and [[Ungaga]] seem to be just out of range.' },
+  { name: 'Crabby Hermit', abs: 4,
+    attack: 'Advances slowly, covers up to block shots and hits hard back with its pinchers.',
+    beat: 'Let it come close, dodge around it and land quick blows or combos while it isn’t defending. Shooting works too if it’s so close it has no time to cover up.' },
+  { name: 'Dune', abs: 10,
+    attack: 'Pretty tough: advances behind a wall-like shield and only lowers it to make its melee attack.',
+    beat: 'Slash while the shield is down and step back before it attacks (the timing may take a couple of fights). Shooting is easiest.' },
+  { name: 'Golem', abs: 4,
+    attack: 'Slow to move and to attack: a swing or a ground pound. The pound hurts if you’re too close.',
+    beat: 'Slash, then dance back far enough. Goes down very easily under a missile barrage, at no risk to you.' },
+  { name: 'Mr. Blair', abs: 5, tags: [['immune', 'Immune to fire'], ['weak', 'Use Ice']],
+    attack: 'A fire creature that rears back to throw fireballs. Totally immune to fire damage from weapons.',
+    beat: 'Switch your weapon attribute to Ice, walk in as it rears back, dodge around and slash its side or back. With missiles, advance to lure it into attacking, then fire; otherwise it usually defends.' },
+  { name: 'Mummy', abs: 4,
+    attack: 'The easiest enemy in the temple: comes straight at you with only a short-range attack. Can revive with about 1/3 of its HP any time it would be slain (one came back three times in a row).',
+    beat: 'Slash or shoot as it approaches, and make sure it’s dead.' },
+  { name: 'Phantom', abs: 4,
+    attack: 'A large insect that flies at you, rises, then lunges downward.',
+    beat: 'Melee: as it starts to climb, circle it and slash from behind after the lunge. Long range: just shoot as it approaches.' },
+  { name: 'Steel Giant', abs: 12,
+    attack: 'A tougher [[Golem]]: just as slow. Its ground pound hurts if you’re too close.',
+    beat: 'As easy as a Golem: slash, dance back out of range of the swing or pound. A missile barrage works at no risk.' },
+];
+
+const sea: Monster[] = [
+  { name: 'Arthur', abs: 15,
+    attack: 'Perhaps the hardest melee monster so far: fast, rushing in to stab with a drill-shaped right arm that out-ranges [[Toan]] and [[Goro]].',
+    beat: 'Long-range weapons are preferred. Up close, use [[Ungaga]]’s spears or charge attacks with Toan or Goro; anything else gets you hit before you’re in range.' },
+  { name: 'Crescent Baron', abs: 12,
+    attack: 'Fires from long range with decent attack speed, and uses a spinning whip attack at melee range.',
+    beat: 'Stay back, dodge the missiles and shoot back. With melee fighters, move in while dodging, score a hit or two, dodge back from the spin, and repeat.' },
+  { name: 'Hellpockle', abs: 5,
+    attack: 'Probably the easiest enemy here: walks toward you. If it survives a hit it usually rushes in with its shovel, but does little damage by now.',
+    beat: 'A slash or two from your best melee or ranged fighter.' },
+  { name: 'Moon Bug', abs: 5,
+    attack: 'Shoots from long range with a cannon under its shell; up close, curls into a ball and rolls at you, like a [[Rockanoff]] but easier to dodge since it corners badly. Probably the hardest kill on the first couple of levels, and it wears down weapon HP quickly.',
+    beat: 'Dodge the roll and slash with your best melee fighter, or trade shots with your best ranged one.' },
+  { name: 'Moon Digger', abs: 6,
+    attack: 'A stronger [[Earth Digger]], with the same attack pattern.',
+    beat: 'Long range is easiest; a charge attack from your best melee fighter is also quick.' },
+  { name: 'Space Gyon', abs: 5,
+    attack: 'Like the [[Gyon]], but it can turn during its charge instead of only going in a straight line.',
+    beat: 'The turning doesn’t matter to ranged fighters; melee fighters will get hit at least once closing in.' },
+  { name: 'Titan', abs: 12,
+    attack: 'Very like the [[Golem]] and [[Steel Giant]]: slow swing and ground pound.',
+    beat: 'Slash, then move back far enough. A missile barrage works at no risk.' },
+  { name: 'Vulcan', abs: 12,
+    attack: 'A stronger [[Dune]], with a shield and the same pattern.',
+    beat: 'Attack with your best melee fighter when the shield is down, then dodge back; or shoot from long range at no risk.' },
+  { name: 'White Fang', abs: 10,
+    attack: 'A stronger [[Werewolf]]: short-range melee only, advances as soon as it spots you.',
+    beat: 'A couple of hits from your best melee or ranged fighter as soon as it’s in range.' },
+  { name: 'Witch Hellza', abs: 5, tags: [['burn', 'Fireballs']],
+    attack: 'Like the [[Witch Illza]], but throws fireballs instead of poison apples, with a high attack speed.',
+    beat: 'Easiest from long range. Your best melee fighter needs one or two hits if you can dodge in.' },
+];
+
+const gallery: Monster[] = [
+  { name: 'Alexander', abs: 15,
+    attack: 'Similar to the [[Mask of Prajna]] from the [[Shipwreck]]: moves its shield aside to swing its sword or launch a fireball.',
+    beat: 'Let it approach, then slash or blast as the shield moves out of the way.' },
+  { name: 'Billy', abs: 6,
+    attack: 'A more powerful [[Mr. Blair]], without the immunity to fire.',
+    beat: 'Same strategy as Mr. Blair.' },
+  { name: 'Black Dragon', abs: 20,
+    attack: 'The latest dragon variant, with the same attack pattern as the earlier ones.',
+    beat: 'Circle to avoid its long-range attack, then use a missile weapon while it recharges; or rush in with a melee fighter and dodge back if it doesn’t go down.' },
+  { name: 'Blizzard', abs: 8,
+    attack: 'The latest [[Golem]], with the same attack and defense patterns.',
+    beat: 'Shoot from long range, or cut it up with your best short-range fighter, dodging far enough back from the ground pound.' },
+  { name: 'Curse Dancer', abs: 5,
+    attack: 'Approaches, draws back and jumps at you.',
+    beat: 'Shoot it as it approaches, or dodge and kill it with your best melee fighter (a couple of hits at most).' },
+  { name: 'Dark Flower', abs: 5,
+    attack: 'A higher-powered version of the other flower enemies.',
+    beat: 'Trimming these weeds should be second nature by now.' },
+  { name: 'Evil Bat', abs: 4,
+    attack: 'An upgraded [[Cave Bat]] and the easiest enemy in the Gallery.',
+    beat: 'The same strategies as for Cave Bats.' },
+  { name: 'Lich', abs: 12,
+    attack: 'An upgraded [[Ghost]] with the same attack pattern.',
+    beat: 'Take it down as it approaches with your best ranged fighter, or slash it before it starts to rise into the air.' },
+  { name: 'Living Armor', abs: 6,
+    attack: 'An upgraded [[Statue]] with the same slow attack speed.',
+    beat: 'Dance around it and pick it apart.' },
+  { name: 'Rash Dasher', abs: 6,
+    attack: 'An upgraded [[Dasher]] with the same patterns; heads straight for you.',
+    beat: 'One or two hits should be all it takes.' },
+];
+
+/* The playing-card soldiers, in the order you meet them. */
+const soldiers: Monster[] = [
+  { name: 'Club', abs: 6, attack: 'The first you’ll meet. Short range only.', beat: 'Let it get close, then cut it apart.' },
+  { name: 'Heart', abs: 6, attack: 'The second. Has a missile attack.', beat: 'Pick it apart at range, or rush in with your best melee weapon.' },
+  { name: 'Diamond', abs: 6, attack: 'The third. Short range only.', beat: 'Let it approach and slash it with your superior speed, or blast it from range.' },
+  { name: 'Spade', abs: 6, attack: 'The fourth. Short range only.', beat: 'Shoot it from range, or rush up and slash.' },
+  { name: 'Joker', abs: 6, attack: 'The last. Short range only.', beat: 'Take it out with extreme prejudice.' },
+];
+
+const mimics: Monster[] = [
+  { name: 'King Mimic',
+    where: ['Divine Beast Cave', 'Wise Owl Forest', 'Shipwreck', 'Sun & Moon Temple · 15 ABS', 'Moon Sea · 12 ABS'],
+    attack: 'Can suddenly lunge at you, especially while you’re opening weapon chests.',
+    beat: 'Dance around it and strike when its guard is down.' },
+  { name: 'Mimic',
+    where: ['Divine Beast Cave', 'Wise Owl Forest', 'Shipwreck', 'Sun & Moon Temple · 6 ABS', 'Moon Sea · 6 ABS'],
+    attack: 'A smaller, weaker King Mimic. Lunges at you, especially while you’re opening item chests.',
+    beat: 'Dance around it and strike when its guard is down.' },
+];
+
+interface Group { label: string; icon: any; note: string; shot?: [string, string, string]; monsters: Monster[] }
+interface Area { title: string; icon: HeadingIconName; monsters: Monster[]; group?: Group }
+
+const areas: Area[] = [
+  { title: 'Divine Beast Cave', icon: 'dungeon', monsters: cave },
+  { title: 'Wise Owl Forest', icon: 'forest', monsters: forest,
+    group: { label: 'The seven dwarves', icon: Users, monsters: dwarves,
+      note: 'One per weekday, all fought the same way: strike when its guard is down. They usually run away and attack again, so catch up before you can deliver a few slashes.',
+      shot: ['070', 'Toan facing two dwarves in the forest, with the Wednesday name tag overhead', 'Toan squares up to Wednesday.'] } },
+  { title: 'Shipwreck', icon: 'ship', monsters: wreck },
+  { title: 'Sun & Moon Temple', icon: 'temple', monsters: temple },
+  { title: 'Moon Sea', icon: 'moon', monsters: sea },
+  { title: 'Gallery of Time', icon: 'kingdom', monsters: gallery,
+    group: { label: 'The playing-card soldiers', icon: SpadeIcon, monsters: soldiers,
+      note: 'None of them will prove a real challenge.' } },
+  { title: 'Mimics', icon: 'chest', monsters: mimics },
+];
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const all = areas.flatMap((a) => [...a.monsters, ...(a.group?.monsters ?? [])]);
+const names = new Set(all.map((m) => m.name));
+const index = [...names].sort((a, b) => a.localeCompare(b));
+/* Odd entries are the [[terms]]. */
+const parts = (text: string) => text.split(/\[\[(.+?)\]\]/);
+---
+
+<div class="ig">
+  <Section title="Monster Index" id="toc-monster-index" icon="bestiary">
+    <p>All {index.length} monsters, A to Z. Pick a name to jump to its card. <strong>ABS</strong> is shown where the guide lists it.</p>
+    <ul class="ig-chips">
+      {index.map((name) => <li><a class="ig-chip" href={`#m-${slug(name)}`}>{name}</a></li>)}
+    </ul>
+  </Section>
+
+  {areas.map((area) => (
+    <Section title={area.title} id={`toc-${slug(area.title)}`} icon={area.icon}>
+      {[area.monsters, area.group?.monsters].map((list, at) => list && (
+        <Fragment>
+          {at === 1 && area.group && (
+            <Callout title={area.group.label} icon={area.group.icon}>{area.group.note}</Callout>
+          )}
+          {at === 1 && area.group?.shot && (
+            <figure class="ig-shot">
+              <img src={shot(area.group.shot[0])} alt={area.group.shot[1]} width="560" height="420" loading="lazy" />
+              <figcaption>{area.group.shot[2]}</figcaption>
+            </figure>
+          )}
+          <div class:list={['ig-grid', at === 1 && 'ig-bestiary-kin']}>
+            {list.map((m) => (
+              <article class="ig-panel ig-card ig-bestiary-card" id={`m-${slug(m.name)}`}>
+                <header>
+                  <h3>{m.name}</h3>
+                  {m.abs && <p class="ig-bestiary-abs"><strong>{m.abs}</strong> ABS</p>}
+                </header>
+                {(m.tags || m.where) && (
+                  <ul class="ig-chips">
+                    {m.where?.map((w) => <li class="ig-chip">{w}</li>)}
+                    {m.tags?.map(([kind, label]) => {
+                      const Icon = tagIcons[kind];
+                      return <li class={`ig-chip ig-bestiary-tag--${kind}`}><Icon aria-hidden="true" />{label}</li>;
+                    })}
+                  </ul>
+                )}
+                {m.shot && (
+                  <figure class="ig-shot">
+                    <img src={shot(m.shot[0])} alt={m.shot[1]} width="560" height="420" loading="lazy" />
+                  </figure>
+                )}
+                {([[Eye, 'Watch for', m.attack], [Swords, 'Beat it', m.beat]] as const).map(([Icon, label, text]) => text && (
+                  <div class="ig-bestiary-line">
+                    <p class="ig-label"><Icon aria-hidden="true" />{label}</p>
+                    <p>{parts(text).map((part, i) => i % 2 === 0 ? part
+                      : names.has(part) ? <a href={`#m-${slug(part)}`}><Term name={part} /></a>
+                      : <Term name={part} />)}</p>
+                  </div>
+                ))}
+              </article>
+            ))}
+          </div>
+        </Fragment>
+      ))}
+    </Section>
+  ))}
+
+  <p class="ig-credit">Screenshots via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>
