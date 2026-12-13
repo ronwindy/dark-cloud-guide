@@ -26,6 +26,7 @@ Night-only theme (deep indigo/violet ink, lavender-silver headings, moon-gold or
 - Unconverted (`.txt`) pages render as `<pre class="guide-text font-source-art">`; keep that so ASCII maps stay aligned. Converted pages redraw all ASCII art as HTML/SVG.
 - Links between pages are base-aware (`${baseUrl}/guide/<id>`, base from `project.config.json`); keep that for GitHub Pages.
 - Build: `cmd /c npm run build` (output `dist/`). One-off scripts go in `scratch/` (gitignored).
+- Git: commit directly on `main`; no feature branches needed. Pushing still needs a request, since it deploys.
 - Deploy: push to `main`; `.github/workflows/deploy.yml` builds and publishes to GitHub Pages.
 - Ask before adding new components or features beyond the list above.
 - Out of scope: map/progress trackers, per-chapter cards, highlight or reader layers, light mode, crawling, backends.
