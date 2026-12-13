@@ -467,7 +467,16 @@
       "id": "bosses",
       "title": "Boss Strategies",
       "group": "Boss Strategies",
-      "file": "bosses.txt"
+      "file": "bosses.astro",
+      "lead": { "icon": "swords", "text": "Six bosses: what to bring, how to beat them and what readers tried." },
+      "toc": [
+        { "id": "toc-divine-beast-dran", "title": "Divine Beast Dran", "icon": "bird" },
+        { "id": "toc-forest-guardian-master-utan", "title": "Forest Guardian Master Utan", "icon": "trees" },
+        { "id": "toc-ice-queen-la-saia", "title": "Ice Queen La Saia", "icon": "snowflake" },
+        { "id": "toc-kings-curse", "title": "King’s Curse", "icon": "pyramid" },
+        { "id": "toc-minotaur-joe", "title": "Minotaur Joe", "icon": "beer" },
+        { "id": "toc-dark-genie", "title": "Dark Genie", "icon": "flame" }
+      ]
     },
     {
       "id": "items",

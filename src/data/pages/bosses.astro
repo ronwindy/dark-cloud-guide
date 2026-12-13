@@ -1,0 +1,309 @@
+---
+import {
+  Apple, Axe, Beer, Bug, Cat, Crosshair, Flame, FlaskConical, Footprints, Gem, Hammer, Hand, Heart, Lightbulb,
+  Lock, Repeat, Shield, Snowflake, Sword, Swords, User, Wand, Wrench, Zap,
+} from '@lucide/astro';
+import Section from '../../components/ig/Section.astro';
+import Term from '../../components/ig/Term.astro';
+import Callout from '../../components/ig/Callout.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n: string) => `${baseUrl}/screenshots/dark-cloud-${n}.jpg`;
+---
+
+<div class="ig">
+  <Section title="Divine Beast Dran" id="toc-divine-beast-dran" icon="bird" class="ig-boss">
+    <div class="ig-boss-hero">
+      <figure class="ig-boss-art ig-bosses-art">
+        <img src={`${baseUrl}/dran.jpg`} alt="Dran, a winged beast, in a dark cavern lit by floating crystals" width="520" height="360" loading="lazy" />
+        <figcaption>Dran.</figcaption>
+      </figure>
+      <div class="ig-boss-intro">
+        <p class="ig-bosses-tag">He’s tough and kickin’...</p>
+        <p>For a first boss he’s tough if you don’t know what to do. The trick is to make this lil puppy prowl with <Term name="Xiao" />, then switch to <Term name="Toan" />.</p>
+        <ul class="ig-chips">
+          <li><span class="ig-chip"><span><Term name="Xiao" /> and her slingshot</span></span></li>
+          <li><span class="ig-chip"><span><Term name="Toan" /></span></span></li>
+          <li><span class="ig-chip"><span><Term name="Repair Powder" /></span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><Cat aria-hidden="true" />Xiao</p>
+        <h4><Lock aria-hidden="true" />Lock on, wait</h4>
+        <p>Make sure Xiao is locked on before you shoot, or she’ll miss. Wait until he’s facing you or flying in your direction.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Cat aria-hidden="true" />Xiao</p>
+        <h4><Crosshair aria-hidden="true" />Hail him with stones</h4>
+        <p>Fling your slingshot at his face. He gets irritated and drops to the ground to lick his wound.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Sword aria-hidden="true" />Poke him</h4>
+        <p>Switch to Toan and give him a few pokes in the butt. He recovers so fast that you’ll likely land only a hit before getting up knocks Toan down. Hitting his leg can prevent any damage to you.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Repeat several times over and the possessed Dran will finally give in.</span></p>
+
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><FlaskConical aria-hidden="true" />Struggling?</h3>
+        <p>If you have surplus <Term name="Stamina Potion">Stamina Potions</Term> in stock, don’t hesitate to use them.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Cat aria-hidden="true" />Protect Xiao</h3>
+        <p>Keep her a good distance away from him to avoid any damage to her.</p>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Wrench aria-hidden="true" />Weapon wear</h3>
+        <p>Use <Term name="Repair Powder" /> if you need to.</p>
+      </div>
+    </div>
+
+    <h3 class="ig-label ig-boss-title">Help from readers</h3>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Cat aria-hidden="true" />An easier way: a maxed slingshot · thanks to Ryan Chroust</h3>
+      <p>Ryan finds Xiao very weak in her weaponry, but offers this as a much easier way than risking almost getting yourself killed with the tactic above (no offense to anyone, the guide’s owner included).</p>
+      <ol class="ig-list">
+        <li><span>Collect Old <Term name="Gaffer">Gaffer’s</Term> <Term name="Atlamillia" /> and do not build it.</span></li>
+        <li><span>After Xiao joins your quest, build her <Term name="Wooden SlingShot">Wooden SlingShot’s</Term> stats up to MAX. It takes a LONG time, but it’s worth it, and your attack should end up pretty high. If you don’t want MAX, get very close to it: the slingshot should be attacking for at least 60 or so.</span></li>
+        <li><span>Go to Floor 15, “Divine Beast Dran’s Chamber”, and shoot him. He should come back down in distress.</span></li>
+        <li><span>Once he is down, move away and fire again. He should prowl, turn around and all but burst straight at you.</span></li>
+        <li><span>Right after your last shot, move right: he misses you and rams the wall. Hit him again.</span></li>
+        <li><span>As long as you keep doing that he will not touch you. Just repair your weapon when needed and quench your thirst when it’s low.</span></li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section title="Forest Guardian Master Utan" id="toc-forest-guardian-master-utan" icon="forest" class="ig-boss">
+    <p class="ig-bosses-tag">Run when you see flying things...</p>
+    <p>As in the last waltz with <Term name="Dran" />, you’ll need your newest team member, <Term name="Goro" />, to get the job done right.</p>
+    <ul class="ig-chips">
+      <li><span class="ig-chip"><span><Term name="Goro" /></span></span></li>
+      <li><span class="ig-chip"><span><Term name="Battle Ax" />, highly suggested: much easier, less strain on your fingers</span></span></li>
+    </ul>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><Apple aria-hidden="true" />His volley</p>
+        <h4><Shield aria-hidden="true" />Dodge the berries</h4>
+        <p><Term name="Master Utan">Utan</Term> grabs a handful of berries from the stockpile above, stuffs them in his mouth and spits them at you at 100 MPH. They come like a wall of embers, but they are easy to dodge.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--goro">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Hammer aria-hidden="true" />Goro</p>
+        <h4><Axe aria-hidden="true" />Nail his feet</h4>
+        <p>When you feel he has eased down on the offensive, quickly switch to Goro and nail the ape in the feet.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--goro">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><Hammer aria-hidden="true" />Goro</p>
+        <h4><Swords aria-hidden="true" />Keep hacking</h4>
+        <p>Either switch to <Term name="Toan" />, slash away and alternate between the two, or keep hacking at his feet with Goro until he dies. The authors go with the second: hammer his feet and he can’t start another attack.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Keep at it until he falls.</span></p>
+
+    <Callout kind="tip" title="Block the seeds · thanks to DJ Brookshire" icon={Shield}>When Master Utan spits the seeds, you can block them 100% by holding the block button.</Callout>
+  </Section>
+
+  <Section title="Ice Queen La Saia" id="toc-ice-queen-la-saia" icon="snowflake" class="ig-boss">
+    <p class="ig-bosses-tag">Just chillin’ and beatin’ the crap outta you...</p>
+    <ul class="ig-chips">
+      <li><span class="ig-chip"><Heart aria-hidden="true" /><span>A lot of cure items</span></span></li>
+      <li><span class="ig-chip"><span><Term name="Stamina Potion">Stamina Potions</Term> / <Term name="Dran's Feather">Dran’s Feathers</Term> to quicken Toan</span></span></li>
+      <li><span class="ig-chip"><Sword aria-hidden="true" /><span>Your BEST weapons</span></span></li>
+      <li><span class="ig-chip"><Flame aria-hidden="true" /><span>All your Fire gems on <Term name="Toan">Toan’s</Term> and <Term name="Ruby">Ruby’s</Term> weapons</span></span></li>
+    </ul>
+    <p>At the start the Ice Queen wastes no time casting her first ice spell. Ice blocks pop up everywhere, so it’s no use wasting energy trying to dodge it.</p>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Zap aria-hidden="true" />Zig-zag in</h4>
+        <p>Use a Stamina Potion on Toan and run in a zig-zag to avoid most of <Term name="La Saia">Saia’s</Term> attacks.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Toan</p>
+        <h4><Sword aria-hidden="true" />Slash her</h4>
+        <p>Go up to her and slash at her to break her shield temporarily.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ruby">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><Wand aria-hidden="true" />Ruby</p>
+        <h4><Flame aria-hidden="true" />Burn her</h4>
+        <p>Quickly switch to good ol’ Ruby and blast La Saia silly with fire magic (remember to junction the fire attribute on her weapons).</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Switch back to Toan and repeat.</span></p>
+
+    <Callout kind="tip" title="Really floundering?" icon={Snowflake}>Hide behind the pillar nearest to her until her attacks die off, then jump out and start your assault. She is too difficult a boss to be snoozing through. Good luck. You’ll need it.</Callout>
+
+    <h3 class="ig-label ig-boss-title">Help from readers</h3>
+    <div class="ig-grid">
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Cat aria-hidden="true" />Pillars · thanks to Mark Michaels</h3>
+        <ul class="ig-list">
+          <li><span>Alternate between Cat-Girl (<Term name="Xiao" />) and Genie (<Term name="Ruby" />).</span></li>
+          <li><span>Run to the right-hand side of the screen and use the pillars to dodge the queen’s spells.</span></li>
+          <li><span>You have a couple of moments after she casts, so hop out with Xiao and hit her shield a couple of times to knock it down.</span></li>
+          <li><span>Once it’s down, switch to Ruby and zap her with magic.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Wand aria-hidden="true" />Xiao &amp; Ruby only · thanks to Damien Brown</h3>
+        <p>Unless your weapons are powerful and your characters have a lot of health, this battle can be long and tough. With this strategy it’s more long than tough, and very, very easy if you follow it.</p>
+        <ul class="ig-list">
+          <li><span>Stand behind a pillar near the wall, the one closest to her. When she shoots her homing ice ball that freezes you, keep the pillar between you and it.</span></li>
+          <li><span>After it hits, jump out and shoot her with Xiao’s slingshot.</span></li>
+          <li><span>Her shield is down when the game says no effect instead of showing damage. Switch to Ruby and launch a fireball: select the fire attribute on one of her rings (it helps if it’s powered up).</span></li>
+          <li><span>Repeat the cycle until she’s dead.</span></li>
+          <li><span>Don’t let the ice ball hit you: while you’re frozen she drops another on your head. At 120 health it came close to killing Damien every time, even from full.</span></li>
+        </ul>
+      </div>
+      <div class="ig-panel ig-card">
+        <h3 class="ig-label"><Sword aria-hidden="true" />Toan &amp; Ruby · thanks to John</h3>
+        <ul class="ig-list">
+          <li><span>Hiding behind the pillar works really well. If she is in the middle of the room, it’s really hard to hit her and not get frozen, so try to drive her toward a pillar to save time and energy.</span></li>
+          <li><span>As soon as you see an ice beam shatter on the pillar, run in with Toan and slash her force-field to make it disappear, then get back behind the pillar before she can freeze you.</span></li>
+          <li><span>Take as much time as you want: her force-field doesn’t come back until you hit her with Ruby’s Fire Blast. Heal if you need to.</span></li>
+          <li><span>Don’t lock on to her with Toan: he runs slower when locked onto something.</span></li>
+          <li><span>Avoid the ice blocks: they really, REALLY hurt. Don’t stay close to her too long either, as she can surround herself with an expanding blizzard.</span></li>
+          <li><span>The <Term name="Anti-Freeze Amulet">anti-freeze amulets</Term> don’t work against her freezing attacks. Carry lots of healing items; a few <Term name="Stand-in Powder">Stand-In</Term> and <Term name="Revival Powder">Revival Powders</Term> wouldn’t hurt.</span></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="King’s Curse" id="toc-kings-curse" icon="pyramid" class="ig-boss">
+    <p class="ig-bosses-tag">Not as tough as he seems...</p>
+    <p>One of the easiest bosses in the authors’ opinion, though that could be because of the level they had built <Term name="Ruby">Ruby’s</Term> weapon to by the last level of the <Term name="Sun & Moon Temple" />. However powerful your weapon is, the strategy is the same.</p>
+    <ul class="ig-chips">
+      <li><span class="ig-chip"><span><Term name="Ungaga">Ungaga’s</Term> charge attack</span></span></li>
+      <li><span class="ig-chip"><span><Term name="Holy" /> as the active element on your strongest weapon</span></span></li>
+    </ul>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase ig-boss-phase--ungaga">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Ungaga</p>
+        <h4><Swords aria-hidden="true" />Charge the form</h4>
+        <p>As the large man-shaped form approaches, use Ungaga’s charge attack until you see the smoke flow into a circle around the coffin.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ruby">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Wand aria-hidden="true" />Strongest</p>
+        <h4><Crosshair aria-hidden="true" />Whack the coffin</h4>
+        <p>With the coffin exposed, quickly switch to the character with the most powerful weapon (Holy active) and whack it.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ungaga">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Ungaga</p>
+        <h4><Repeat aria-hidden="true" />Charge again</h4>
+        <p>The smoke starts reforming the body and advances. Before it has reformed, switch to Ungaga and start his charge: the body dissipates as soon as it comes at you, allowing another hit.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />With a decent weapon it shouldn’t take long.</span></p>
+    <p>In the authors’ game, Ruby took him down in two hits, doing around 1100 damage each with her Holy-aligned ring.</p>
+  </Section>
+
+  <Section title="Minotaur Joe" id="toc-minotaur-joe" icon="beer" class="ig-boss">
+    <p class="ig-bosses-tag">Didn’t anyone ever tell you drinking would get you killed...?</p>
+    <p>The hardest-hitting boss up to this point... too bad he should never even get to attack unless you get careless. Select your strongest fighter.</p>
+
+    <h3 class="ig-label ig-boss-title">The winning loop</h3>
+    <ol class="ig-boss-loop">
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Strongest</p>
+        <h4><Footprints aria-hidden="true" />Line up a barrel</h4>
+        <p>Move around the ring until one of the barrels is between you and <Term name="Minotaur Joe">Joe</Term>.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Beer aria-hidden="true" />He drinks</p>
+        <h4><Crosshair aria-hidden="true" />One hit</h4>
+        <p>He stops, picks up the barrel and starts drinking. That’s your cue: move in and land one attack.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><User aria-hidden="true" />Strongest</p>
+        <h4><Footprints aria-hidden="true" />Dodge back</h4>
+        <p>After the attack, dodge back away from Joe and find another barrel.</p>
+      </li>
+    </ol>
+    <p class="ig-boss-repeat"><span><Repeat aria-hidden="true" />Repeat until he dies.</span></p>
+    <p>With this pattern you should be able to defeat Joe without taking any damage.</p>
+  </Section>
+
+  <Section title="Dark Genie" id="toc-dark-genie" icon="flame" class="ig-boss">
+    <div class="ig-boss-hero">
+      <figure class="ig-boss-art ig-bosses-art">
+        <img src={shot('005')} alt="The Dark Genie, a huge purple figure with pointed ears, tusks and gold earrings" width="560" height="420" loading="lazy" />
+        <figcaption>The Dark Genie.</figcaption>
+      </figure>
+      <div class="ig-boss-intro">
+        <p class="ig-bosses-tag">Surprise! He proves to be the most powerful boss in the game...</p>
+        <p>The fight has three phases: his hands, his head, then his final form.</p>
+      </div>
+    </div>
+
+    <ol class="ig-boss-loop ig-boss-loop--stack">
+      <li class="ig-boss-phase ig-boss-phase--toan">
+        <span class="ig-boss-num"><span>1</span></span>
+        <p class="ig-boss-who"><Gem aria-hidden="true" />Match the element</p>
+        <h4><Hand aria-hidden="true" />Phase One: the hands</h4>
+        <p>The <Term name="Dark Genie">Genie’s</Term> hands come up out of the floor to attack. His right and left hand are each vulnerable to only one type of elemental attack, and never to the same element as each other.</p>
+        <p>The color of the gem on the back of a hand shows its current element. It only changes when he crosses his hands across his chest and folds his wings in close.</p>
+        <p>Face him, watch which hand he thrusts into the ground and note its gem: that tells you when to start moving to dodge and which element to set active. The hands take a few thousand points of damage, so be patient.</p>
+        <p>The only damage you should take here is from an almost invisible attack that does around 20 to 30 points and cannot be avoided.</p>
+      </li>
+      <li class="ig-boss-phase ig-boss-phase--ruby">
+        <span class="ig-boss-num"><span>2</span></span>
+        <p class="ig-boss-who"><Wand aria-hidden="true" />Ranged</p>
+        <h4><Crosshair aria-hidden="true" />Phase Two: the head</h4>
+        <p>He now switches randomly between a powerful beam from his head and the unavoidable attack. Dodge the beam to the side and immediately shoot his head with <Term name="Ruby" /> (or your most powerful ranged attacks).</p>
+        <p>If he starts using the unavoidable attack repeatedly, just target his head and fire at will until it’s defeated or he uses the beam again. Keep yourself healed up.</p>
+      </li>
+      <li class="ig-boss-phase">
+        <span class="ig-boss-num"><span>3</span></span>
+        <p class="ig-boss-who"><Bug aria-hidden="true" />Target the orb</p>
+        <h4><Swords aria-hidden="true" />Phase Three: final form</h4>
+        <p>He shifts to his final form, which looks like a big insect of some type, and summons two demonic-looking guards. There are a couple of strategies: kill both guards and he opens his mouth to expose an orb you target to damage him, or leave them, and he WILL still open his mouth at random.</p>
+        <p><strong>The beam:</strong> the deadliest attack you’ve met, it tracks you across the screen. Run in a circle away from it and then towards the side of his body. If that fails, one hit won’t kill you but leaves you severely injured on the ground: have a <Term name="Premium Chicken" /> in an active item slot and use it as soon as you’re back on your feet. Mistime it while the beam is still active and you die; no character can take two hits.</p>
+        <p><strong>The waves:</strong> power travelling over the ground, seemingly only after you hit the gem inside his mouth. Fairly easy to dodge.</p>
+        <p>Don’t take this form lightly. Bring at least nine Premium Chickens in the active item slot, plus a few <Term name="Stand-in Powder">stand-in</Term> and <Term name="Revival Powder">revive powders</Term> in case your fighter goes down.</p>
+      </li>
+    </ol>
+
+    <Callout kind="tip" title="“Avoiding” the unavoidable · thanks to tempt amn and Kevin" icon={Lightbulb}>In phase two, use a <Term name="Stamina Potion" /> to “avoid” any damage when the Genie casts that attack. You’ll still get knocked down, but you’ll lose no HP.</Callout>
+
+    <h3 class="ig-label ig-boss-title">Help from readers</h3>
+    <div class="ig-panel ig-card">
+      <h3 class="ig-label"><Hand aria-hidden="true" />Hands and death ray · thanks to IEtErNaLArkI</h3>
+      <p>The Dark Genie is pretty hard.</p>
+      <ul class="ig-list">
+        <li><span>He sticks his hand in the ground and it pops up under you: run to avoid it, then come back and hack at the exposed hand.</span></li>
+        <li><span>One way: don’t give <Term name="Toan">Toan’s</Term> sword an attribute, so that you hurt him. Otherwise the attack has no effect.</span></li>
+        <li><span>The other: as the hand pops up, take a quick glance at its gem and switch your weapon’s attribute to that color. It does more damage, but you have to be quick.</span></li>
+        <li><span>He also flaps his wings and the gust hurts you. No way to avoid it found yet.</span></li>
+        <li><span>After that form he changes into something else, with some kind of death ray that kills you in one shot.</span></li>
+      </ul>
+    </div>
+  </Section>
+
+  <p class="ig-credit">Screenshot via <a href="https://www.rpgfan.com/gallery/dark-cloud-screenshots/?album_id=144093" target="_blank" rel="noopener noreferrer">RPGFan</a></p>
+</div>

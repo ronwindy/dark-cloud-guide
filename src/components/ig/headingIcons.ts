@@ -3,7 +3,7 @@
 import {
   Amphora, Backpack, BedDouble, BookOpen, Castle, CircleExclamationPoint, Clock, Crown, Droplet, Fish, Gamepad2,
   Gem, Gift, Globe, Hammer, Heart, Hourglass, House, KeyRound, Landmark, Layers, Lightbulb, Map as MapIcon, Megaphone, MessageCircle,
-  Anchor, Award, Cat, Medal, Shield, Sprout, Star, Moon, Orbit, PawPrint, Ship, Skull, Sun, Sword, Swords, Trees, Users, Waves, Wheat, Wind, Zap,
+  Anchor, Award, Beer, Bird, Flame, Pyramid, Snowflake, Cat, Medal, Shield, Sprout, Star, Moon, Orbit, PawPrint, Ship, Skull, Sun, Sword, Swords, Trees, Users, Waves, Wheat, Wind, Zap,
 } from '@lucide/astro';
 import ChestIcon from './ChestIcon.astro';
 
@@ -18,6 +18,11 @@ export const headingIcons = {
   star: Star,
   atla: Orbit,
   bed: BedDouble,
+  beer: Beer,
+  bird: Bird,
+  flame: Flame,
+  pyramid: Pyramid,
+  snowflake: Snowflake,
   bestiary: PawPrint,
   boss: Skull,
   cat: Cat,
